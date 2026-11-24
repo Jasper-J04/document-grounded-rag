@@ -1,0 +1,732 @@
+{
+  "method": [
+    {
+      "request_id": "896c3fc9b342",
+      "settings": {
+        "question": "In a Django template, how do I render the first item of a context list named items and the value at key title in a dictionary named page?",
+        "scope": "django",
+        "method": "bm25",
+        "top_k": 3,
+        "backend": "local",
+        "verify": false,
+        "collections": {
+          "django": "5.2.19"
+        },
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "candidate_limit": 30,
+        "context_chars_per_passage": 650,
+        "embedding_model": null,
+        "rrf_constant": null
+      },
+      "timings": {
+        "embedding_ms": 0.0,
+        "retrieval_ms": 14.79,
+        "generation_ms": 37900.52,
+        "verification_ms": 0.0
+      },
+      "answer_ready_ms": 37919.22,
+      "reference": {
+        "question_id": "django-12",
+        "answer": "Use {{ items.0 }} for the first list item and {{ page.title }} for the dictionary value.",
+        "answerable": true,
+        "spans": 1,
+        "retrieved_spans": 0,
+        "context_spans": 0,
+        "cited_spans": 0
+      },
+      "status": "insufficient_evidence",
+      "claims": [],
+      "issues": [],
+      "missing_information": "The excerpts do not provide any information on how to render the first item of a context list named `items` or the value at key `title` in a dictionary named `page` within a Django template. The relevant template syntax or rendering logic is not described in the provided excerpts.",
+      "passages": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 22.597452,
+          "id": "d98f704adf8ef7c54828",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/request-response.txt",
+          "section": "Methods",
+          "start_line": 686,
+          "end_line": 707,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/request-response.txt#L686-L707",
+          "retrieved_start_line": 679,
+          "retrieved_end_line": 715
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 21.383718,
+          "id": "fff6ceaa59d81e0af5a9",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/templates.txt",
+          "section": "Built-in backends",
+          "start_line": 511,
+          "end_line": 524,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/templates.txt#L511-L524",
+          "retrieved_start_line": 511,
+          "retrieved_end_line": 544
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 19.754394,
+          "id": "76b5459a9c59c8f4f9a7",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/intro/tutorial03.txt",
+          "section": "A shortcut: :func:`~django.shortcuts.render`",
+          "start_line": 264,
+          "end_line": 275,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/intro/tutorial03.txt#L264-L275",
+          "retrieved_start_line": 248,
+          "retrieved_end_line": 277
+        }
+      ]
+    },
+    {
+      "request_id": "d4f47c981db2",
+      "settings": {
+        "question": "In a Django template, how do I render the first item of a context list named items and the value at key title in a dictionary named page?",
+        "scope": "django",
+        "method": "rrf",
+        "top_k": 3,
+        "backend": "local",
+        "verify": false,
+        "collections": {
+          "django": "5.2.19"
+        },
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "candidate_limit": 30,
+        "context_chars_per_passage": 650,
+        "embedding_model": "nomic-embed-text-v1.5",
+        "rrf_constant": 60
+      },
+      "timings": {
+        "embedding_ms": 637.33,
+        "retrieval_ms": 31.54,
+        "generation_ms": 32558.58,
+        "verification_ms": 0.0
+      },
+      "answer_ready_ms": 33233.14,
+      "reference": {
+        "question_id": "django-12",
+        "answer": "Use {{ items.0 }} for the first list item and {{ page.title }} for the dictionary value.",
+        "answerable": true,
+        "spans": 1,
+        "retrieved_spans": 1,
+        "context_spans": 1,
+        "cited_spans": 1
+      },
+      "status": "answered",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "text": "In a Django template, the first item of a context list named items can be rendered using {{ items.0 }}.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "status": "unverified",
+          "reason": ""
+        },
+        {
+          "claim_id": "C2",
+          "text": "The value at key title in a dictionary named page can be rendered using {{ page.title }}.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "status": "unverified",
+          "reason": ""
+        }
+      ],
+      "issues": [],
+      "missing_information": "",
+      "passages": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.03125,
+          "id": "7891e2efd243b4122f1b",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/templates.txt",
+          "section": "Variables",
+          "start_line": 70,
+          "end_line": 97,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/templates.txt#L70-L97",
+          "retrieved_start_line": 70,
+          "retrieved_end_line": 99
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.031025,
+          "id": "76b5459a9c59c8f4f9a7",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/intro/tutorial03.txt",
+          "section": "A shortcut: :func:`~django.shortcuts.render`",
+          "start_line": 264,
+          "end_line": 275,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/intro/tutorial03.txt#L264-L275",
+          "retrieved_start_line": 248,
+          "retrieved_end_line": 277
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.029387,
+          "id": "f6233e80319bdaa3c3d6",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/templates.txt",
+          "section": "Usage",
+          "start_line": 426,
+          "end_line": 440,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/templates.txt#L426-L440",
+          "retrieved_start_line": 417,
+          "retrieved_end_line": 449
+        }
+      ]
+    }
+  ],
+  "top_k": [
+    {
+      "request_id": "fd3586716a99",
+      "settings": {
+        "question": "In the Flask logging guide, where does the automatically added handler write during a request and outside a request?",
+        "scope": "flask",
+        "method": "dense",
+        "top_k": 3,
+        "backend": "local",
+        "verify": false,
+        "collections": {
+          "flask": "3.1.3"
+        },
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "candidate_limit": 30,
+        "context_chars_per_passage": 650,
+        "embedding_model": "nomic-embed-text-v1.5",
+        "rrf_constant": null
+      },
+      "timings": {
+        "embedding_ms": 108.96,
+        "retrieval_ms": 4.5,
+        "generation_ms": 50342.99,
+        "verification_ms": 0.0
+      },
+      "answer_ready_ms": 50462.69,
+      "reference": {
+        "question_id": "flask-05",
+        "answer": "During a request it writes to the WSGI server's environ['wsgi.errors'] stream, which is usually sys.stderr. Outside a request it writes to sys.stderr.",
+        "answerable": true,
+        "spans": 1,
+        "retrieved_spans": 0,
+        "context_spans": 0,
+        "cited_spans": 0
+      },
+      "status": "answered",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "text": "The automatically added handler in Flask writes request information, such as the URL, during a request when using a custom RequestFormatter that checks for a request context.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "status": "unverified",
+          "reason": ""
+        },
+        {
+          "claim_id": "C2",
+          "text": "The automatically added handler does not write logs outside of a request context because the request context is not available.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "status": "unverified",
+          "reason": ""
+        },
+        {
+          "claim_id": "C3",
+          "text": "Flask's default handler logs messages through the app.logger, which is configured to use standard Python logging and can be added to specific loggers like the root logger or application-specific loggers.",
+          "evidence_ids": [
+            "S3",
+            "S2"
+          ],
+          "status": "unverified",
+          "reason": ""
+        },
+        {
+          "claim_id": "C4",
+          "text": "Werkzeug logs basic request/response information to the 'werkzeug' logger, which is separate from Flask's default handler.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "status": "unverified",
+          "reason": ""
+        }
+      ],
+      "issues": [],
+      "missing_information": "",
+      "passages": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.767404,
+          "id": "b925d393573600007d84",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/logging.rst",
+          "section": "Injecting Request Information",
+          "start_line": 114,
+          "end_line": 129,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/logging.rst#L114-L129",
+          "retrieved_start_line": 114,
+          "retrieved_end_line": 142
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.764038,
+          "id": "5bf7579a50a958f445af",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/logging.rst",
+          "section": "Other Libraries",
+          "start_line": 152,
+          "end_line": 173,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/logging.rst#L152-L173",
+          "retrieved_start_line": 145,
+          "retrieved_end_line": 183
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.760313,
+          "id": "05e8e5d6b26bbc82932c",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/logging.rst",
+          "section": "Logging",
+          "start_line": 1,
+          "end_line": 19,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/logging.rst#L1-L19",
+          "retrieved_start_line": 1,
+          "retrieved_end_line": 24
+        }
+      ]
+    },
+    {
+      "request_id": "045600bf6fae",
+      "settings": {
+        "question": "In the Flask logging guide, where does the automatically added handler write during a request and outside a request?",
+        "scope": "flask",
+        "method": "dense",
+        "top_k": 8,
+        "backend": "local",
+        "verify": false,
+        "collections": {
+          "flask": "3.1.3"
+        },
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "candidate_limit": 30,
+        "context_chars_per_passage": 650,
+        "embedding_model": "nomic-embed-text-v1.5",
+        "rrf_constant": null
+      },
+      "timings": {
+        "embedding_ms": 109.97,
+        "retrieval_ms": 8.4,
+        "generation_ms": 71328.99,
+        "verification_ms": 0.0
+      },
+      "answer_ready_ms": 71451.85,
+      "reference": {
+        "question_id": "flask-05",
+        "answer": "During a request it writes to the WSGI server's environ['wsgi.errors'] stream, which is usually sys.stderr. Outside a request it writes to sys.stderr.",
+        "answerable": true,
+        "spans": 1,
+        "retrieved_spans": 1,
+        "context_spans": 1,
+        "cited_spans": 1
+      },
+      "status": "answered",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "text": "During a request, the automatically added handler writes to the stream specified by the WSGI server in environ['wsgi.errors'], which is usually sys.stderr. Outside a request, it writes to sys.stderr.",
+          "evidence_ids": [
+            "S4"
+          ],
+          "status": "unverified",
+          "reason": ""
+        },
+        {
+          "claim_id": "C2",
+          "text": "The automatically added handler is a StreamHandler that is configured by Flask if logging is not manually configured.",
+          "evidence_ids": [
+            "S4"
+          ],
+          "status": "unverified",
+          "reason": ""
+        }
+      ],
+      "issues": [],
+      "missing_information": "",
+      "passages": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.767404,
+          "id": "b925d393573600007d84",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/logging.rst",
+          "section": "Injecting Request Information",
+          "start_line": 114,
+          "end_line": 129,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/logging.rst#L114-L129",
+          "retrieved_start_line": 114,
+          "retrieved_end_line": 142
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.764038,
+          "id": "5bf7579a50a958f445af",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/logging.rst",
+          "section": "Other Libraries",
+          "start_line": 152,
+          "end_line": 173,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/logging.rst#L152-L173",
+          "retrieved_start_line": 145,
+          "retrieved_end_line": 183
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.760313,
+          "id": "05e8e5d6b26bbc82932c",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/logging.rst",
+          "section": "Logging",
+          "start_line": 1,
+          "end_line": 19,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/logging.rst#L1-L19",
+          "retrieved_start_line": 1,
+          "retrieved_end_line": 24
+        },
+        {
+          "evidence_id": "S4",
+          "rank": 4,
+          "score": 0.75026,
+          "id": "140774c1801ede310ced",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/logging.rst",
+          "section": "Basic Configuration",
+          "start_line": 52,
+          "end_line": 73,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/logging.rst#L52-L73",
+          "retrieved_start_line": 52,
+          "retrieved_end_line": 78
+        },
+        {
+          "evidence_id": "S5",
+          "rank": 5,
+          "score": 0.74675,
+          "id": "348e7b8a2b267f097aa9",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/errorhandling.rst",
+          "section": "Error Handlers",
+          "start_line": 75,
+          "end_line": 88,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/errorhandling.rst#L75-L88",
+          "retrieved_start_line": 75,
+          "retrieved_end_line": 112
+        },
+        {
+          "evidence_id": "S6",
+          "rank": 6,
+          "score": 0.745283,
+          "id": "a9f66bdc8b4e13cc7a67",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/quickstart.rst",
+          "section": "Logging",
+          "start_line": 846,
+          "end_line": 860,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/quickstart.rst#L846-L860",
+          "retrieved_start_line": 846,
+          "retrieved_end_line": 873
+        },
+        {
+          "evidence_id": "S7",
+          "rank": 7,
+          "score": 0.733442,
+          "id": "95b5d5d5b1dbcfda9c98",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/tutorial/views.rst",
+          "section": "Login",
+          "start_line": 208,
+          "end_line": 218,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/tutorial/views.rst#L208-L218",
+          "retrieved_start_line": 203,
+          "retrieved_end_line": 234
+        },
+        {
+          "evidence_id": "S8",
+          "rank": 8,
+          "score": 0.731944,
+          "id": "e051da6e38b1c5c65cb4",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/cli.rst",
+          "section": "Plugins",
+          "start_line": 444,
+          "end_line": 466,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/cli.rst#L444-L466",
+          "retrieved_start_line": 444,
+          "retrieved_end_line": 471
+        }
+      ]
+    }
+  ],
+  "checking": [
+    {
+      "request_id": "8551dedd77ee",
+      "settings": {
+        "question": "A Django page renders differently by User-Agent. How should the view tell caches about that without erasing an existing Vary entry, and where should UpdateCacheMiddleware be listed relative to middleware that also adds Vary values?",
+        "scope": "django",
+        "method": "bm25",
+        "top_k": 3,
+        "backend": "local",
+        "verify": false,
+        "collections": {
+          "django": "5.2.19"
+        },
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "candidate_limit": 30,
+        "context_chars_per_passage": 650,
+        "embedding_model": null,
+        "rrf_constant": null
+      },
+      "timings": {
+        "embedding_ms": 0.0,
+        "retrieval_ms": 11.37,
+        "generation_ms": 32967.77,
+        "verification_ms": 0.0
+      },
+      "answer_ready_ms": 32985.18,
+      "reference": {
+        "question_id": "django-24",
+        "answer": "Decorate the view with vary_on_headers('User-Agent'). The decorator adds to Vary. List UpdateCacheMiddleware before middleware that adds Vary values so it runs after that middleware on the response.",
+        "answerable": true,
+        "spans": 3,
+        "retrieved_spans": 2,
+        "context_spans": 2,
+        "cited_spans": 1
+      },
+      "status": "answered",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "text": "The `vary_on_headers` decorator adds to the `Vary` header without erasing existing entries, ensuring that caching mechanisms can distinguish between different User-Agent values while preserving prior `Vary` headers.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "status": "unverified",
+          "reason": ""
+        },
+        {
+          "claim_id": "C2",
+          "text": "The `vary_on_headers` decorator can be used with multiple headers, such as `\"User-Agent\"` and `\"Cookie\"`, to indicate that page content varies based on those request headers.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "status": "unverified",
+          "reason": ""
+        },
+        {
+          "claim_id": "C3",
+          "text": "The `vary_on_headers(\"User-Agent\")` decorator is functionally equivalent to `vary_on_cookie` when used to indicate variation based on cookies or user-agent headers.",
+          "evidence_ids": [
+            "S3"
+          ],
+          "status": "unverified",
+          "reason": ""
+        }
+      ],
+      "issues": [],
+      "missing_information": "",
+      "passages": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 32.369738,
+          "id": "c3bbfdb6927458e426ff",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+          "section": "Using ``Vary`` headers",
+          "start_line": 1349,
+          "end_line": 1362,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1349-L1362",
+          "retrieved_start_line": 1349,
+          "retrieved_end_line": 1380
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 30.116218,
+          "id": "253e966d346182a1a056",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+          "section": "Using ``Vary`` headers",
+          "start_line": 1337,
+          "end_line": 1351,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1337-L1351",
+          "retrieved_start_line": 1325,
+          "retrieved_end_line": 1352
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 27.591155,
+          "id": "850e8b4c5ca70c176827",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+          "section": "Using ``Vary`` headers",
+          "start_line": 1372,
+          "end_line": 1393,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1372-L1393",
+          "retrieved_start_line": 1372,
+          "retrieved_end_line": 1410
+        }
+      ]
+    },
+    {
+      "request_id": "8551dedd77ee",
+      "settings": {
+        "question": "A Django page renders differently by User-Agent. How should the view tell caches about that without erasing an existing Vary entry, and where should UpdateCacheMiddleware be listed relative to middleware that also adds Vary values?",
+        "scope": "django",
+        "method": "bm25",
+        "top_k": 3,
+        "backend": "local",
+        "verify": true,
+        "collections": {
+          "django": "5.2.19"
+        },
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "candidate_limit": 30,
+        "context_chars_per_passage": 650,
+        "embedding_model": null,
+        "rrf_constant": null
+      },
+      "timings": {
+        "embedding_ms": 0.0,
+        "retrieval_ms": 11.37,
+        "generation_ms": 32967.77,
+        "verification_ms": 44311.89
+      },
+      "answer_ready_ms": 77300.91,
+      "reference": {
+        "question_id": "django-24",
+        "answer": "Decorate the view with vary_on_headers('User-Agent'). The decorator adds to Vary. List UpdateCacheMiddleware before middleware that adds Vary values so it runs after that middleware on the response.",
+        "answerable": true,
+        "spans": 3,
+        "retrieved_spans": 2,
+        "context_spans": 2,
+        "cited_spans": 1
+      },
+      "status": "partial",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "text": "The `vary_on_headers` decorator adds to the `Vary` header without erasing existing entries, ensuring that caching mechanisms can distinguish between different User-Agent values while preserving prior `Vary` headers.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "status": "supported",
+          "reason": "The decorator adds to Vary without erasing existing entries."
+        },
+        {
+          "claim_id": "C2",
+          "text": "The `vary_on_headers` decorator can be used with multiple headers, such as `\"User-Agent\"` and `\"Cookie\"`, to indicate that page content varies based on those request headers.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "status": "supported",
+          "reason": "Example shows usage with 'User-Agent' and 'Cookie'."
+        }
+      ],
+      "issues": [
+        {
+          "claim_id": "C3",
+          "text": "The `vary_on_headers(\"User-Agent\")` decorator is functionally equivalent to `vary_on_cookie` when used to indicate variation based on cookies or user-agent headers.",
+          "evidence_ids": [
+            "S3"
+          ],
+          "status": "conflicting",
+          "reason": "vary_on_cookie and vary_on_headers('Cookie') are equivalent, but not equivalent to each other in general."
+        }
+      ],
+      "missing_information": "",
+      "passages": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 32.369738,
+          "id": "c3bbfdb6927458e426ff",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+          "section": "Using ``Vary`` headers",
+          "start_line": 1349,
+          "end_line": 1362,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1349-L1362",
+          "retrieved_start_line": 1349,
+          "retrieved_end_line": 1380
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 30.116218,
+          "id": "253e966d346182a1a056",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+          "section": "Using ``Vary`` headers",
+          "start_line": 1337,
+          "end_line": 1351,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1337-L1351",
+          "retrieved_start_line": 1325,
+          "retrieved_end_line": 1352
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 27.591155,
+          "id": "850e8b4c5ca70c176827",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+          "section": "Using ``Vary`` headers",
+          "start_line": 1372,
+          "end_line": 1393,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1372-L1393",
+          "retrieved_start_line": 1372,
+          "retrieved_end_line": 1410
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "retrieval_records": 99,
+  "main_pairs": 11,
+  "cross_diagnostics": [
+    {
+      "question_id": "pilot-09",
+      "scope": "both",
+      "category": "cross_framework",
+      "method": "rrf",
+      "top_k": 5,
+      "expected_answerable": true,
+      "question": "For Django 5.2.19 and Flask 3.1.3, what do the respective manuals recommend replacing each framework's built-in development server with for a production deployment?",
+      "gold_spans": 2,
+      "evidence": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.032266,
+          "id": "5f75c55e2ff3b7d2dbfd",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/intro/tutorial01.txt",
+          "section": "The development server",
+          "start_line": 145,
+          "end_line": 155,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/intro/tutorial01.txt#L145-L155",
+          "retrieved_start_line": 145,
+          "retrieved_end_line": 165
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.032002,
+          "id": "56945c731520bcabfa00",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/cli.rst",
+          "section": "Run the Development Server",
+          "start_line": 68,
+          "end_line": 82,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/cli.rst#L68-L82",
+          "retrieved_start_line": 68,
+          "retrieved_end_line": 86
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.032266,
+          "id": "9da6072c8bfbe03c4a9f",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/howto/deployment/checklist.txt",
+          "section": "Deployment checklist",
+          "start_line": 2,
+          "end_line": 15,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/howto/deployment/checklist.txt#L2-L15",
+          "retrieved_start_line": 2,
+          "retrieved_end_line": 30
+        },
+        {
+          "evidence_id": "S4",
+          "rank": 4,
+          "score": 0.032002,
+          "id": "abd77f0ef8d92c72709a",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/config.rst",
+          "section": "Development / Production",
+          "start_line": 744,
+          "end_line": 754,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/config.rst#L744-L754",
+          "retrieved_start_line": 728,
+          "retrieved_end_line": 758
+        },
+        {
+          "evidence_id": "S5",
+          "rank": 5,
+          "score": 0.032258,
+          "id": "1b7bb436d822c8d90509",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/intro/tutorial01.txt",
+          "section": "The development server",
+          "start_line": 133,
+          "end_line": 145,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/intro/tutorial01.txt#L133-L145",
+          "retrieved_start_line": 112,
+          "retrieved_end_line": 147
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "For Django 5.2.19, the manual recommends not using the built-in development server in production and instead using a production WSGI or ASGI server.",
+            "evidence_ids": [
+              "S1",
+              "S5"
+            ]
+          },
+          {
+            "text": "For Flask 3.1.3, the manual explicitly warns against using the development server in production and directs users to consult the deploying documentation for production deployment.",
+            "evidence_ids": [
+              "S2"
+            ]
+          }
+        ],
+        "missing_information": ""
+      },
+      "retrieval_ms": 347.36,
+      "generation": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"claims\": [\n    {\n      \"text\": \"For Django 5.2.19, the manual recommends not using the built-in development server in production and instead using a production WSGI or ASGI server.\",\n      \"evidence_ids\": [\"S1\", \"S5\"]\n    },\n    {\n      \"text\": \"For Flask 3.1.3, the manual explicitly warns against using the development server in production and directs users to consult the deploying documentation for production deployment.\",\n      \"evidence_ids\": [\"S2\"]\n    }\n  ],\n  \"missing_information\": \"\"\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 1158,
+        "completion_tokens": 125,
+        "elapsed_ms": 45604.94
+      },
+      "verification": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C1\",\n      \"status\": \"supported\",\n      \"reason\": \"Both excerpts explicitly warn against using the development server in production.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"status\": \"supported\",\n      \"reason\": \"The Flask excerpt explicitly warns against production use and directs to deploying documentation.\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 885,
+        "completion_tokens": 88,
+        "elapsed_ms": 35915.69
+      },
+      "unchecked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "For Django 5.2.19, the manual recommends not using the built-in development server in production and instead using a production WSGI or ASGI server.",
+            "evidence_ids": [
+              "S1",
+              "S5"
+            ],
+            "status": "unverified",
+            "reason": ""
+          },
+          {
+            "claim_id": "C2",
+            "text": "For Flask 3.1.3, the manual explicitly warns against using the development server in production and directs users to consult the deploying documentation for production deployment.",
+            "evidence_ids": [
+              "S2"
+            ],
+            "status": "unverified",
+            "reason": ""
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": false,
+        "cited_gold_hits": 0
+      },
+      "checked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "For Django 5.2.19, the manual recommends not using the built-in development server in production and instead using a production WSGI or ASGI server.",
+            "evidence_ids": [
+              "S1",
+              "S5"
+            ],
+            "status": "supported",
+            "reason": "Both excerpts explicitly warn against using the development server in production."
+          },
+          {
+            "claim_id": "C2",
+            "text": "For Flask 3.1.3, the manual explicitly warns against using the development server in production and directs users to consult the deploying documentation for production deployment.",
+            "evidence_ids": [
+              "S2"
+            ],
+            "status": "supported",
+            "reason": "The Flask excerpt explicitly warns against production use and directs to deploying documentation."
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": true,
+        "cited_gold_hits": 0
+      }
+    }
+  ],
+  "retrieval": [
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 3,
+      "n": 11,
+      "answerable_n": 8,
+      "evidence_recall": 0.8182,
+      "all_evidence_hit": 0.875,
+      "median_ms": 2.36,
+      "p95_ms": 4.25
+    },
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 5,
+      "n": 11,
+      "answerable_n": 8,
+      "evidence_recall": 0.8182,
+      "all_evidence_hit": 0.875,
+      "median_ms": 1.82,
+      "p95_ms": 5.03
+    },
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 8,
+      "n": 11,
+      "answerable_n": 8,
+      "evidence_recall": 0.8182,
+      "all_evidence_hit": 0.875,
+      "median_ms": 1.7,
+      "p95_ms": 5.44
+    },
+    {
+      "scope": "all",
+      "method": "dense",
+      "top_k": 3,
+      "n": 11,
+      "answerable_n": 8,
+      "evidence_recall": 0.6364,
+      "all_evidence_hit": 0.625,
+      "median_ms": 158.79,
+      "p95_ms": 216.66
+    },
+    {
+      "scope": "all",
+      "method": "dense",
+      "top_k": 5,
+      "n": 11,
+      "answerable_n": 8,
+      "evidence_recall": 0.7273,
+      "all_evidence_hit": 0.75,
+      "median_ms": 158.52,
+      "p95_ms": 212.0
+    },
+    {
+      "scope": "all",
+      "method": "dense",
+      "top_k": 8,
+      "n": 11,
+      "answerable_n": 8,
+      "evidence_recall": 0.8182,
+      "all_evidence_hit": 0.875,
+      "median_ms": 158.58,
+      "p95_ms": 211.62
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 3,
+      "n": 11,
+      "answerable_n": 8,
+      "evidence_recall": 0.8182,
+      "all_evidence_hit": 0.875,
+      "median_ms": 159.57,
+      "p95_ms": 216.94
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 5,
+      "n": 11,
+      "answerable_n": 8,
+      "evidence_recall": 0.8182,
+      "all_evidence_hit": 0.875,
+      "median_ms": 159.59,
+      "p95_ms": 214.91
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 8,
+      "n": 11,
+      "answerable_n": 8,
+      "evidence_recall": 0.8182,
+      "all_evidence_hit": 0.875,
+      "median_ms": 159.58,
+      "p95_ms": 214.13
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 3,
+      "n": 6,
+      "answerable_n": 4,
+      "evidence_recall": 1.0,
+      "all_evidence_hit": 1.0,
+      "median_ms": 2.58,
+      "p95_ms": 4.97
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 5,
+      "n": 6,
+      "answerable_n": 4,
+      "evidence_recall": 1.0,
+      "all_evidence_hit": 1.0,
+      "median_ms": 2.26,
+      "p95_ms": 6.22
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 8,
+      "n": 6,
+      "answerable_n": 4,
+      "evidence_recall": 1.0,
+      "all_evidence_hit": 1.0,
+      "median_ms": 1.96,
+      "p95_ms": 6.95
+    },
+    {
+      "scope": "django",
+      "method": "dense",
+      "top_k": 3,
+      "n": 6,
+      "answerable_n": 4,
+      "evidence_recall": 0.6,
+      "all_evidence_hit": 0.5,
+      "median_ms": 151.88,
+      "p95_ms": 224.27
+    },
+    {
+      "scope": "django",
+      "method": "dense",
+      "top_k": 5,
+      "n": 6,
+      "answerable_n": 4,
+      "evidence_recall": 0.8,
+      "all_evidence_hit": 0.75,
+      "median_ms": 151.13,
+      "p95_ms": 221.77
+    },
+    {
+      "scope": "django",
+      "method": "dense",
+      "top_k": 8,
+      "n": 6,
+      "answerable_n": 4,
+      "evidence_recall": 1.0,
+      "all_evidence_hit": 1.0,
+      "median_ms": 151.04,
+      "p95_ms": 221.53
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 3,
+      "n": 6,
+      "answerable_n": 4,
+      "evidence_recall": 1.0,
+      "all_evidence_hit": 1.0,
+      "median_ms": 153.81,
+      "p95_ms": 225.58
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 5,
+      "n": 6,
+      "answerable_n": 4,
+      "evidence_recall": 1.0,
+      "all_evidence_hit": 1.0,
+      "median_ms": 153.21,
+      "p95_ms": 224.41
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 8,
+      "n": 6,
+      "answerable_n": 4,
+      "evidence_recall": 1.0,
+      "all_evidence_hit": 1.0,
+      "median_ms": 152.99,
+      "p95_ms": 224.14
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 3,
+      "n": 5,
+      "answerable_n": 4,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.75,
+      "median_ms": 1.59,
+      "p95_ms": 1.65
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 5,
+      "n": 5,
+      "answerable_n": 4,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.75,
+      "median_ms": 1.23,
+      "p95_ms": 1.4
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 8,
+      "n": 5,
+      "answerable_n": 4,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.75,
+      "median_ms": 1.31,
+      "p95_ms": 1.58
+    },
+    {
+      "scope": "flask",
+      "method": "dense",
+      "top_k": 3,
+      "n": 5,
+      "answerable_n": 4,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.75,
+      "median_ms": 158.79,
+      "p95_ms": 188.52
+    },
+    {
+      "scope": "flask",
+      "method": "dense",
+      "top_k": 5,
+      "n": 5,
+      "answerable_n": 4,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.75,
+      "median_ms": 158.52,
+      "p95_ms": 188.18
+    },
+    {
+      "scope": "flask",
+      "method": "dense",
+      "top_k": 8,
+      "n": 5,
+      "answerable_n": 4,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.75,
+      "median_ms": 158.58,
+      "p95_ms": 188.15
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 3,
+      "n": 5,
+      "answerable_n": 4,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.75,
+      "median_ms": 159.57,
+      "p95_ms": 189.57
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 5,
+      "n": 5,
+      "answerable_n": 4,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.75,
+      "median_ms": 159.59,
+      "p95_ms": 189.46
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 8,
+      "n": 5,
+      "answerable_n": 4,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.75,
+      "median_ms": 159.58,
+      "p95_ms": 189.4
+    }
+  ],
+  "paired": [
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "unchecked",
+      "n": 11,
+      "answerable_n": 8,
+      "insufficient_n": 3,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 1.0,
+      "cited_evidence_recall": 0.5455,
+      "shown_claims": 18,
+      "flagged_claims": 0,
+      "median_ms": 34413.01,
+      "p95_ms": 49942.11,
+      "generation_output_tokens": 1188,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "checked",
+      "n": 11,
+      "answerable_n": 8,
+      "insufficient_n": 3,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 1.0,
+      "cited_evidence_recall": 0.5455,
+      "shown_claims": 16,
+      "flagged_claims": 2,
+      "median_ms": 59341.66,
+      "p95_ms": 87812.73,
+      "generation_output_tokens": 1188,
+      "verification_output_tokens": 812
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "unchecked",
+      "n": 6,
+      "answerable_n": 4,
+      "insufficient_n": 2,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 1.0,
+      "cited_evidence_recall": 0.8,
+      "shown_claims": 10,
+      "flagged_claims": 0,
+      "median_ms": 34475.63,
+      "p95_ms": 50000.21,
+      "generation_output_tokens": 668,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "checked",
+      "n": 6,
+      "answerable_n": 4,
+      "insufficient_n": 2,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 1.0,
+      "cited_evidence_recall": 0.8,
+      "shown_claims": 9,
+      "flagged_claims": 1,
+      "median_ms": 62773.52,
+      "p95_ms": 88984.56,
+      "generation_output_tokens": 668,
+      "verification_output_tokens": 436
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "unchecked",
+      "n": 5,
+      "answerable_n": 4,
+      "insufficient_n": 1,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 1.0,
+      "cited_evidence_recall": 0.3333,
+      "shown_claims": 8,
+      "flagged_claims": 0,
+      "median_ms": 32171.46,
+      "p95_ms": 37987.3,
+      "generation_output_tokens": 520,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "checked",
+      "n": 5,
+      "answerable_n": 4,
+      "insufficient_n": 1,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 1.0,
+      "cited_evidence_recall": 0.3333,
+      "shown_claims": 7,
+      "flagged_claims": 1,
+      "median_ms": 53355.67,
+      "p95_ms": 78151.8,
+      "generation_output_tokens": 520,
+      "verification_output_tokens": 376
+    }
+  ]
+}

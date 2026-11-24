@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Grounded QA · Django and Flask</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/compare.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Grounded QA home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        Grounded QA
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Workspace">
+        <button type="button" role="tab" id="ask-tab" aria-controls="ask-panel" aria-selected="true">Ask</button>
+        <button type="button" role="tab" id="compare-tab" aria-controls="compare-panel" aria-selected="false" tabindex="-1">Compare</button>
+        <button type="button" role="tab" id="debug-tab" aria-controls="debug-panel" aria-selected="false" tabindex="-1">Debug <span id="event-count" hidden>0</span></button>
+      </nav>
+      <div class="service-status" id="service-status" data-state="loading"><span class="status-dot"></span><span>Checking model</span></div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="ask-panel" role="tabpanel" aria-labelledby="ask-tab">
+      <div class="page-title">
+        <h1>Ask the documentation.</h1>
+        <p>Get an answer from the Django and Flask manuals, then check the exact lines behind it.</p>
+      </div>
+
+      <div class="ask-grid">
+        <div class="question-column">
+          <form id="question-form" class="panel composer">
+            <label for="question">Your question</label>
+            <textarea id="question" name="question" rows="3" minlength="3" maxlength="1200" required placeholder="How does Django choose between two matching URL patterns?"></textarea>
+            <div class="settings">
+              <label for="scope">Manual
+                <select id="scope" name="scope">
+                  <option value="django">Django 5.2.19</option>
+                  <option value="flask">Flask 3.1.3</option>
+                  <option value="both">Both manuals</option>
+                </select>
+              </label>
+              <label for="method">Search
+                <select id="method" name="method">
+                  <option value="bm25">Keyword · BM25</option>
+                  <option value="dense" disabled>Semantic</option>
+                  <option value="rrf" disabled>Hybrid · RRF</option>
+                </select>
+              </label>
+              <label for="top-k">Passages
+                <select id="top-k" name="top_k">
+                  <option value="3">3 passages</option>
+                  <option value="5" selected>5 passages</option>
+                  <option value="8">8 passages</option>
+                </select>
+              </label>
+              <label for="backend">Model service
+                <select id="backend" name="backend">
+                  <option value="local">Local CPU</option>
+                  <option value="hosted" disabled>Hosted API</option>
+                </select>
+              </label>
+            </div>
+            <div class="composer-footer">
+              <label class="switch-label"><input id="verify" name="verify" type="checkbox" checked> Check claims against evidence</label>
+              <button type="submit" class="primary" id="submit">Ask with evidence</button>
+            </div>
+          </form>
+
+          <section id="answer-panel" class="panel answer-panel" aria-labelledby="answer-heading" hidden>
+            <div class="panel-heading">
+              <h2 id="answer-heading">Answer</h2>
+              <span id="answer-state" class="answer-state" aria-live="polite"></span>
+            </div>
+            <div id="answer-content"></div>
+          </section>
+
+          <section id="examples" class="examples" aria-labelledby="example-heading">
+            <h2 id="example-heading">Try a question</h2>
+            <div class="example-grid">
+              <button type="button" data-scope="django" data-question="In Django 5.2.19, if two URL patterns both match an incoming request, which pattern wins and which request attribute does the URL dispatcher match against?"><span>Django</span>Which matching URL pattern wins?</button>
+              <button type="button" data-scope="flask" data-question="In Flask, where does the framework look for templates when the application is a module or a package?"><span>Flask</span>Where are templates stored?</button>
+              <button type="button" data-scope="both" data-question="What do the Django and Flask manuals recommend replacing their development servers with in production?"><span>Both manuals</span>How should I deploy to production?</button>
+            </div>
+          </section>
+        </div>
+
+        <aside id="evidence-panel" class="panel evidence-panel" aria-labelledby="evidence-heading">
+          <div class="panel-heading">
+            <h2 id="evidence-heading">Evidence</h2>
+            <span class="count" id="source-count">0 passages</span>
+          </div>
+          <div id="retrieval-settings" class="retrieval-settings" hidden></div>
+          <div id="sources">
+            <div class="evidence-empty">
+              <span aria-hidden="true">§</span>
+              <p>Retrieved passages and their original line links will appear here.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="compare-panel" role="tabpanel" aria-labelledby="compare-tab" hidden>
+      <div class="page-title">
+        <h1>Compare RAG settings.</h1>
+        <p>Change one setting and compare the evidence, answers, and response times for the same question.</p>
+      </div>
+      <form id="compare-form" class="panel composer compare-form">
+        <fieldset id="compare-controls" class="compare-controls" aria-label="Comparison settings">
+          <label for="compare-question">Question for both runs</label>
+          <textarea id="compare-question" rows="2" minlength="3" maxlength="1200" required placeholder="Ask a question about the selected manual"></textarea>
+          <div class="settings compare-settings">
+            <label for="compare-factor">Compare
+              <select id="compare-factor"><option value="method">Retrieval method</option><option value="top_k">Top-k</option><option value="checking">Evidence checking</option></select>
+            </label>
+            <label for="compare-scope">Manual
+              <select id="compare-scope"><option value="django">Django 5.2.19</option><option value="flask">Flask 3.1.3</option><option value="both">Both manuals</option></select>
+            </label>
+            <label for="compare-backend">Model service
+              <select id="compare-backend"><option value="local">Local CPU</option><option value="hosted" disabled>Hosted API</option></select>
+            </label>
+            <label id="compare-common-method" for="compare-method" hidden>Shared method
+              <select id="compare-method" data-method-options></select>
+            </label>
+            <label id="compare-common-k" for="compare-k">Shared Top-k
+              <select id="compare-k" data-k-options></select>
+            </label>
+          </div>
+          <div class="compare-variants settings" id="compare-variants">
+            <label id="compare-method-a-field" for="compare-method-a">Run A method<select id="compare-method-a" data-method-options></select></label>
+            <label id="compare-method-b-field" for="compare-method-b">Run B method<select id="compare-method-b" data-method-options></select></label>
+            <label id="compare-k-a-field" for="compare-k-a" hidden>Run A Top-k<select id="compare-k-a" data-k-options></select></label>
+            <label id="compare-k-b-field" for="compare-k-b" hidden>Run B Top-k<select id="compare-k-b" data-k-options></select></label>
+          </div>
+          <div class="composer-footer compare-footer">
+            <label id="compare-verify-field" class="switch-label"><input id="compare-verify" type="checkbox"> Check evidence in both runs</label>
+            <span id="compare-shared-draft" class="count" hidden>Run A is checking off. Run B checks the same draft.</span>
+            <div class="compare-actions">
+              <button type="button" class="text-button" id="compare-example">Load study question</button>
+              <button type="submit" class="primary" id="compare-submit">Run comparison</button>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+      <p id="compare-feedback" class="compare-feedback" role="status" hidden></p>
+      <section id="compare-results" aria-labelledby="compare-results-heading" hidden>
+        <div class="comparison-heading">
+          <h2 id="compare-results-heading">Results</h2>
+          <span class="count" id="compare-state" aria-live="polite"></span>
+          <p id="compare-ran-question"></p>
+          <p id="compare-overlap" hidden></p>
+        </div>
+        <details id="compare-reference" class="compare-reference" hidden>
+          <summary id="compare-reference-label">Annotated reference</summary>
+          <p id="compare-reference-answer"></p>
+        </details>
+        <div class="compare-grid" id="compare-runs"></div>
+      </section>
+      <template id="compare-run-template">
+        <article class="panel compare-run">
+          <div class="panel-heading"><h3></h3><span class="answer-state compare-run-state"></span></div>
+          <div class="retrieval-settings compare-run-settings" hidden></div>
+          <dl class="compare-measures" hidden></dl>
+          <div class="compare-run-answer" hidden></div>
+          <details class="compare-evidence" hidden>
+            <summary></summary>
+            <div class="compare-sources"></div>
+          </details>
+        </article>
+      </template>
+    </section>
+
+    <section id="debug-panel" role="tabpanel" aria-labelledby="debug-tab" hidden>
+      <div class="page-title">
+        <h1>Request debug.</h1>
+        <p>Inspect live retrieval, generation and verification events for the current question.</p>
+        <a class="text-button debug-tool" href="/chat" target="_blank" rel="noopener" aria-label="Local model chat (opens in a new tab)">Local model chat <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="debug-grid">
+        <section class="panel trace" aria-labelledby="trace-heading">
+          <div class="panel-heading"><h2 id="trace-heading">Timeline</h2><span class="count" id="trace-state" aria-live="polite">Idle</span></div>
+          <div id="trace-list" class="trace-list">
+            <p class="empty-copy">Ask a question to see the stages run here in real time.</p>
+          </div>
+        </section>
+        <section class="panel payload" aria-labelledby="payload-heading">
+          <div class="panel-heading"><h2 id="payload-heading">Service payload</h2><button type="button" class="text-button" id="follow" hidden>Follow latest</button></div>
+          <pre id="payload" tabindex="0">Select a timeline event to inspect its request details and response.</pre>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

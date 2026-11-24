@@ -1,0 +1,86 @@
+# Grounded QA
+
+AIMS5701 文档问答原型。语料固定为 Django 5.2.19 和 Flask 3.1.3 的 47 份官方手册章节。Ask 页面支持英文提问、选择手册、检索方式和模型。Debug 页面实时显示每个请求的检索命中、模型返回、逐条核验和阶段耗时。 [实施方案](IMPLEMENTATION_PLAN.md) · [语料说明](data/README.md)
+
+## 启动
+
+运行环境为 Linux x86-64、Python 3.12 或更新版本、`uv` 和 SQLite FTS5。首次安装需要访问 PyPI、GitHub Releases 和 Docker Hub，模型和 CPU 运行时的下载总量约为 2.8 GB。安装脚本会校验制品，权重存放在本地 `.local-model/`。本地模型服务可以直接使用公开权重运行。
+
+```sh
+UV_CACHE_DIR=/tmp/dgr-uv-cache uv sync --locked
+.venv/bin/python scripts/local_model.py install
+.venv/bin/python scripts/local_model.py install-embedding
+```
+
+在各自的终端启动聊天与嵌入服务。两个模型服务分别绑定本机 8081 和 8082。 [模型部署与制品校验](docs/local-model.md)
+
+```sh
+.venv/bin/python scripts/local_model.py serve
+```
+
+```sh
+.venv/bin/python scripts/local_model.py serve-embedding
+```
+
+先建立稠密索引，再启动问答页面。有 BM25 需求时可直接启动，应用会自动建立文本索引。完成稠密索引后，界面中的 Semantic 与 Hybrid 选项可用。
+
+```sh
+.venv/bin/python -m rag index --dense
+.venv/bin/python -m rag serve --port 3000
+```
+
+在运行服务器的机器上打开 `http://127.0.0.1:3000`。云机预览可用时，在平台中转发应用端口，并用 `--host 0.0.0.0` 启动应用。模型端口保持本机绑定。
+
+## 使用
+
+1. 在 Ask 选择 Django、Flask 或 Both manuals，填写英文问题，也可从建议问题开始。
+2. 点击 **Ask with evidence**。展开 Evidence 中的片段，或从回答点击证据编号。Open 链接定位到固定上游提交的原文行。
+3. 发出请求后切到 **Debug**，在 Timeline 查看开始、完成、跳过或失败事件。选择一条事件可查看入参摘要及返回。页面区分执行错误、证据不足与相互冲突的陈述。
+4. 对照设置可关闭 **Check claims against evidence**，查看经过引文结构校验的未核验草稿。
+
+### 对照检索与证据核验
+
+在 **Compare** 中选择 **Retrieval method**、**Top-k** 或 **Evidence checking**。输入同一个问题，或点击 **Load study question** 载入标注题，然后运行对比。前两种设置每次改变一个检索参数，核验对照复用同一组检索结果和同一份草稿。结果显示本次的配置、检索排名和分数、原文行号、引文、被标记的陈述及耗时。匹配标注题时，也会显示命中的参考证据范围。 [实测记录](docs/evaluation.md#交互式对照验收)
+
+### 本地模型调试
+
+在 **Debug** 中点 **Local model chat**，在新标签页打开 `/chat`。聊天页沿用应用端口，直接向本地 `llama.cpp` 模型发送消息，支持流式回复、停止和清空。对话存于当前页面，刷新会开始新会话。模型按实际分词使用最近的完整轮次，裁剪时页面会显示本次保留的轮数。
+
+## 托管模型
+
+启动应用的进程可以配置以下环境变量。服务端用 OpenAI 兼容的 `/chat/completions`，所选模型需要支持结构化输出和确定性的温度参数。密钥由运行环境注入。可用 `RAG_HOSTED_MAX_CALLS` 限制单次应用进程的调用数，并在提供商侧设置金额预算。
+
+| 变量 | 用途 |
+| --- | --- |
+| `RAG_HOSTED_BASE_URL` | 带 `/v1` 的 HTTPS 服务地址 |
+| `RAG_HOSTED_MODEL` | 提供商的准确模型 ID |
+| `RAG_HOSTED_API_KEY` | 应用专用 API 凭证 |
+| `RAG_HOSTED_MAX_CALLS` | 可选的本次进程调用数上限，生成与核验各占一次 |
+
+## 验收与内部实验
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+安装 Playwright 与 Chromium 后，可在服务空闲时运行 `python tests/browser_check.py`。浏览器复核截图保存在 `.rag/screenshots/`。
+
+正式实验使用同一检查点、两个推理槽位。先单独启动实验模型服务，再运行以下环境变量指向它的命令。线上问答服务仍可使用 8081。
+
+```sh
+.venv/bin/python scripts/local_model.py serve --port 8083 --slots 2
+```
+
+```sh
+RAG_LOCAL_BASE_URL=http://127.0.0.1:8083/v1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m rag.benchmark --workers 2 --output results/cpu-local
+```
+
+正式实验读取冻结的 60 道英文主测题和 6 道跨框架题。相同运行配置重复执行时会读取已完成的原子检查点。生成一次草稿后分别评估核验开关，结果记录证据范围、原稿、状态、用量和耗时。人审表使用匿名编号并隐藏实验配置。 [正式题集](data/annotations/test.jsonl) · [实验与验收](docs/evaluation.md)
+
+使用相同实验服务可复跑 12 道试标题。
+
+```sh
+RAG_LOCAL_BASE_URL=http://127.0.0.1:8083/v1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m rag.benchmark --pilot --workers 2 --output results/pilot-local
+```

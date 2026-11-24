@@ -1,0 +1,6 @@
+/.local-model/
+/.rag/
+/.venv/
+__pycache__/
+/results/*/.cases/
+/results/*/.run.lock

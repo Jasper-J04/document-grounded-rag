@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Local model chat · Grounded QA</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/chat.css">
+  <script src="/assets/chat.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner chat-topbar">
+      <a class="brand" href="/" aria-label="Grounded QA home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        Grounded QA
+      </a>
+      <a class="text-button chat-back" href="/">Back to Ask</a>
+    </div>
+  </header>
+
+  <main class="workspace chat-workspace">
+    <div class="page-title">
+      <h1>Local model chat</h1>
+      <p>Test the model directly. Reloading starts a new chat.</p>
+    </div>
+    <section class="panel chat-panel" aria-labelledby="conversation-heading">
+      <div class="panel-heading chat-panel-heading">
+        <div>
+          <h2 id="conversation-heading">Conversation</h2>
+          <div class="service-status chat-model" id="chat-model" data-state="loading" role="status">
+            <span class="status-dot" aria-hidden="true"></span><span>Checking local model</span>
+          </div>
+        </div>
+        <button class="text-button chat-secondary" type="button" id="chat-clear" disabled>Clear chat</button>
+      </div>
+      <div id="chat-history" class="chat-history" role="region" tabindex="0" aria-label="Conversation messages">
+        <p id="chat-empty" class="chat-empty">Send a message to start.</p>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <label for="chat-message">Message</label>
+        <textarea id="chat-message" rows="2" maxlength="32000" autocomplete="off" required placeholder="Message the local model"></textarea>
+        <p id="chat-context" class="chat-context" role="status" hidden></p>
+        <div class="chat-actions">
+          <p id="chat-feedback" class="chat-feedback" role="status"></p>
+          <button class="text-button chat-secondary" id="chat-stop" type="button" hidden>Stop</button>
+          <button class="primary chat-send" id="chat-send" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1866 @@
+{
+  "retrieval_records": 540,
+  "main_pairs": 240,
+  "cross_diagnostics": [
+    {
+      "question_id": "cross-01",
+      "scope": "both",
+      "category": "cross_framework",
+      "method": "rrf",
+      "top_k": 5,
+      "expected_answerable": true,
+      "question": "In Django 5.2.19 and Flask 3.1.3, what is the default HTML autoescaping setting in DjangoTemplates, and which filename extensions does Flask autoescape by default when using render_template?",
+      "gold_spans": 2,
+      "evidence": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.032787,
+          "id": "139dedffb2f8f4aaf02c",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/templates.txt",
+          "section": "Built-in backends",
+          "start_line": 481,
+          "end_line": 501,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/templates.txt#L481-L501",
+          "retrieved_start_line": 481,
+          "retrieved_end_line": 515
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.032018,
+          "id": "0761f665b2e2cf63329d",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/quickstart.rst",
+          "section": "Rendering Templates",
+          "start_line": 434,
+          "end_line": 446,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/quickstart.rst#L434-L446"
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.030798,
+          "id": "115441e3ed03f27c14bf",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/templates.txt",
+          "section": "Usage",
+          "start_line": 354,
+          "end_line": 368,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/templates.txt#L354-L368",
+          "retrieved_start_line": 348,
+          "retrieved_end_line": 381
+        },
+        {
+          "evidence_id": "S4",
+          "rank": 4,
+          "score": 0.032018,
+          "id": "b6bfdb87b3e9a33dad62",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/templating.rst",
+          "section": "Jinja Setup",
+          "start_line": 15,
+          "end_line": 29,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/templating.rst#L15-L29"
+        },
+        {
+          "evidence_id": "S5",
+          "rank": 5,
+          "score": 0.030415,
+          "id": "e073ed5dc479a3477b43",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+          "section": "``TEMPLATES``",
+          "start_line": 2698,
+          "end_line": 2719,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L2698-L2719"
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "In Django 5.2.19, the default HTML autoescaping setting in DjangoTemplates is controlled by the 'autoescape' option, which is a boolean that enables or disables HTML autoescaping.",
+            "evidence_ids": [
+              "S1"
+            ]
+          },
+          {
+            "text": "In Flask 3.1.3, autoescaping is enabled by default for templates with filename extensions .html, .htm, .xml, .xhtml, and .svg when using render_template.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ]
+          }
+        ],
+        "missing_information": ""
+      },
+      "retrieval_ms": 439.58,
+      "generation": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\"claims\":[{\"text\":\"In Django 5.2.19, the default HTML autoescaping setting in DjangoTemplates is controlled by the 'autoescape' option, which is a boolean that enables or disables HTML autoescaping.\",\"evidence_ids\":[\"S1\"]},{\"text\":\"In Flask 3.1.3, autoescaping is enabled by default for templates with filename extensions .html, .htm, .xml, .xhtml, and .svg when using render_template.\",\"evidence_ids\":[\"S2\",\"S4\"]}], \"missing_information\":\"\"}",
+        "finish_reason": "stop",
+        "prompt_tokens": 1221,
+        "completion_tokens": 114,
+        "elapsed_ms": 52574.36
+      },
+      "verification": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C1\",\n      \"status\": \"supported\",\n      \"reason\": \"The excerpt states 'autoescape' is a boolean controlling HTML autoescaping.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"status\": \"supported\",\n      \"reason\": \"The excerpt confirms autoescaping for .html, .htm, .xml, .xhtml, and .svg in render_template.\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 892,
+        "completion_tokens": 103,
+        "elapsed_ms": 34125.03
+      },
+      "unchecked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In Django 5.2.19, the default HTML autoescaping setting in DjangoTemplates is controlled by the 'autoescape' option, which is a boolean that enables or disables HTML autoescaping.",
+            "evidence_ids": [
+              "S1"
+            ],
+            "status": "unverified",
+            "reason": ""
+          },
+          {
+            "claim_id": "C2",
+            "text": "In Flask 3.1.3, autoescaping is enabled by default for templates with filename extensions .html, .htm, .xml, .xhtml, and .svg when using render_template.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ],
+            "status": "unverified",
+            "reason": ""
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": false,
+        "cited_gold_hits": 1
+      },
+      "checked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In Django 5.2.19, the default HTML autoescaping setting in DjangoTemplates is controlled by the 'autoescape' option, which is a boolean that enables or disables HTML autoescaping.",
+            "evidence_ids": [
+              "S1"
+            ],
+            "status": "supported",
+            "reason": "The excerpt states 'autoescape' is a boolean controlling HTML autoescaping."
+          },
+          {
+            "claim_id": "C2",
+            "text": "In Flask 3.1.3, autoescaping is enabled by default for templates with filename extensions .html, .htm, .xml, .xhtml, and .svg when using render_template.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ],
+            "status": "supported",
+            "reason": "The excerpt confirms autoescaping for .html, .htm, .xml, .xhtml, and .svg in render_template."
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": true,
+        "cited_gold_hits": 1
+      }
+    },
+    {
+      "question_id": "cross-02",
+      "scope": "both",
+      "category": "cross_framework",
+      "method": "rrf",
+      "top_k": 5,
+      "expected_answerable": true,
+      "question": "In Django 5.2.19, which middleware layers see the response when a layer returns it without calling get_response? In Flask 3.1.3, what happens when a before_request handler returns a value?",
+      "gold_spans": 2,
+      "evidence": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.032522,
+          "id": "94b6e747ba1bc426ea2c",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/http/middleware.txt",
+          "section": "Middleware order and layering",
+          "start_line": 136,
+          "end_line": 148,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/http/middleware.txt#L136-L148",
+          "retrieved_start_line": 135,
+          "retrieved_end_line": 151
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.032522,
+          "id": "a800d99caf4f4fd3dc3d",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/reqcontext.rst",
+          "section": "Callbacks and Errors",
+          "start_line": 123,
+          "end_line": 137,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/reqcontext.rst#L123-L137",
+          "retrieved_start_line": 118,
+          "retrieved_end_line": 145
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.030835,
+          "id": "f4197b6848e7764795f3",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/http/middleware.txt",
+          "section": "Exception handling",
+          "start_line": 282,
+          "end_line": 291,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/http/middleware.txt#L282-L291",
+          "retrieved_start_line": 276,
+          "retrieved_end_line": 298
+        },
+        {
+          "evidence_id": "S4",
+          "rank": 4,
+          "score": 0.031778,
+          "id": "10877209b2d17c338727",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/lifecycle.rst",
+          "section": "How a Request is Handled",
+          "start_line": 128,
+          "end_line": 135,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/lifecycle.rst#L128-L135",
+          "retrieved_start_line": 128,
+          "retrieved_end_line": 147
+        },
+        {
+          "evidence_id": "S5",
+          "rank": 5,
+          "score": 0.03055,
+          "id": "6c375c7cd3554175f49b",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/http/middleware.txt",
+          "section": "``__init__(get_response)``",
+          "start_line": 80,
+          "end_line": 91,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/http/middleware.txt#L80-L91"
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "In Django 5.2.19, if a middleware layer returns a response without calling get_response, the response does not pass through the subsequent middleware layers on the way back out.",
+            "evidence_ids": [
+              "S1"
+            ]
+          },
+          {
+            "text": "In Flask 3.1.3, if a before_request handler returns a value, the other request handlers are skipped and the returned value is treated as the response, preventing the view function from being called.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ]
+          }
+        ],
+        "missing_information": ""
+      },
+      "retrieval_ms": 412.31,
+      "generation": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"claims\": [\n    {\n      \"text\": \"In Django 5.2.19, if a middleware layer returns a response without calling get_response, the response does not pass through the subsequent middleware layers on the way back out.\",\n      \"evidence_ids\": [\"S1\"]\n    },\n    {\n      \"text\": \"In Flask 3.1.3, if a before_request handler returns a value, the other request handlers are skipped and the returned value is treated as the response, preventing the view function from being called.\",\n      \"evidence_ids\": [\"S2\", \"S4\"]\n    }\n  ],\n  \"missing_information\": \"\"\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 1150,
+        "completion_tokens": 138,
+        "elapsed_ms": 47109.92
+      },
+      "verification": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C1\",\n      \"status\": \"supported\",\n      \"reason\": \"The excerpt states that if middleware returns a response without calling get_response, it short-circuits and doesn't pass through subsequent layers.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"status\": \"supported\",\n      \"reason\": \"The excerpt confirms that a before_request handler returning a value skips other handlers and treats it as the response.\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 862,
+        "completion_tokens": 110,
+        "elapsed_ms": 41002.71
+      },
+      "unchecked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In Django 5.2.19, if a middleware layer returns a response without calling get_response, the response does not pass through the subsequent middleware layers on the way back out.",
+            "evidence_ids": [
+              "S1"
+            ],
+            "status": "unverified",
+            "reason": ""
+          },
+          {
+            "claim_id": "C2",
+            "text": "In Flask 3.1.3, if a before_request handler returns a value, the other request handlers are skipped and the returned value is treated as the response, preventing the view function from being called.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ],
+            "status": "unverified",
+            "reason": ""
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": false,
+        "cited_gold_hits": 0
+      },
+      "checked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In Django 5.2.19, if a middleware layer returns a response without calling get_response, the response does not pass through the subsequent middleware layers on the way back out.",
+            "evidence_ids": [
+              "S1"
+            ],
+            "status": "supported",
+            "reason": "The excerpt states that if middleware returns a response without calling get_response, it short-circuits and doesn't pass through subsequent layers."
+          },
+          {
+            "claim_id": "C2",
+            "text": "In Flask 3.1.3, if a before_request handler returns a value, the other request handlers are skipped and the returned value is treated as the response, preventing the view function from being called.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ],
+            "status": "supported",
+            "reason": "The excerpt confirms that a before_request handler returning a value skips other handlers and treats it as the response."
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": true,
+        "cited_gold_hits": 0
+      }
+    },
+    {
+      "question_id": "cross-03",
+      "scope": "both",
+      "category": "cross_framework",
+      "method": "rrf",
+      "top_k": 5,
+      "expected_answerable": true,
+      "question": "What initializes the Django 5.2.19 application registry in a plain Python script, and why does Flask 3.1.3 require application setup to finish before handling requests?",
+      "gold_spans": 3,
+      "evidence": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.032787,
+          "id": "549ad74c2db1208c7ca5",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/applications.txt",
+          "section": "How applications are loaded",
+          "start_line": 420,
+          "end_line": 443,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/applications.txt#L420-L443",
+          "retrieved_start_line": 416,
+          "retrieved_end_line": 458
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.032787,
+          "id": "45411ef191f77315853c",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/lifecycle.rst",
+          "section": "Application Setup",
+          "start_line": 31,
+          "end_line": 40,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/lifecycle.rst#L31-L40",
+          "retrieved_start_line": 10,
+          "retrieved_end_line": 48
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.032258,
+          "id": "4b326de3037decd94273",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/applications.txt",
+          "section": "Application registry",
+          "start_line": 386,
+          "end_line": 398,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/applications.txt#L386-L398",
+          "retrieved_start_line": 386,
+          "retrieved_end_line": 411
+        },
+        {
+          "evidence_id": "S4",
+          "rank": 4,
+          "score": 0.032002,
+          "id": "45bcffca7d73c5e6b2c8",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/lifecycle.rst",
+          "section": "Application Setup",
+          "start_line": 45,
+          "end_line": 54,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/lifecycle.rst#L45-L54",
+          "retrieved_start_line": 45,
+          "retrieved_end_line": 61
+        },
+        {
+          "evidence_id": "S5",
+          "rank": 5,
+          "score": 0.03125,
+          "id": "35dbe47ce30a6ac480b9",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/applications.txt",
+          "section": "Troubleshooting",
+          "start_line": 493,
+          "end_line": 505,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/applications.txt#L493-L505",
+          "retrieved_start_line": 483,
+          "retrieved_end_line": 513
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "In a plain Python script, the Django 5.2.19 application registry is initialized by explicitly calling django.setup().",
+            "evidence_ids": [
+              "S1",
+              "S5"
+            ]
+          },
+          {
+            "text": "Flask 3.1.3 requires application setup to finish before handling requests because WSGI servers distribute work across multiple workers, and inconsistent configuration between workers can occur if setup is not complete.",
+            "evidence_ids": [
+              "S2"
+            ]
+          }
+        ],
+        "missing_information": ""
+      },
+      "retrieval_ms": 312.76,
+      "generation": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"claims\": [\n    {\n      \"text\": \"In a plain Python script, the Django 5.2.19 application registry is initialized by explicitly calling django.setup().\",\n      \"evidence_ids\": [\"S1\", \"S5\"]\n    },\n    {\n      \"text\": \"Flask 3.1.3 requires application setup to finish before handling requests because WSGI servers distribute work across multiple workers, and inconsistent configuration between workers can occur if setup is not complete.\",\n      \"evidence_ids\": [\"S2\"]\n    }\n  ],\n  \"missing_information\": \"\"\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 1128,
+        "completion_tokens": 124,
+        "elapsed_ms": 52195.2
+      },
+      "verification": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C1\",\n      \"status\": \"supported\",\n      \"reason\": \"S1 states setup must be called explicitly in plain Python scripts.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"status\": \"supported\",\n      \"reason\": \"S2 states setup must complete before handling requests due to worker consistency.\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 818,
+        "completion_tokens": 89,
+        "elapsed_ms": 31783.87
+      },
+      "unchecked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In a plain Python script, the Django 5.2.19 application registry is initialized by explicitly calling django.setup().",
+            "evidence_ids": [
+              "S1",
+              "S5"
+            ],
+            "status": "unverified",
+            "reason": ""
+          },
+          {
+            "claim_id": "C2",
+            "text": "Flask 3.1.3 requires application setup to finish before handling requests because WSGI servers distribute work across multiple workers, and inconsistent configuration between workers can occur if setup is not complete.",
+            "evidence_ids": [
+              "S2"
+            ],
+            "status": "unverified",
+            "reason": ""
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": false,
+        "cited_gold_hits": 2
+      },
+      "checked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In a plain Python script, the Django 5.2.19 application registry is initialized by explicitly calling django.setup().",
+            "evidence_ids": [
+              "S1",
+              "S5"
+            ],
+            "status": "supported",
+            "reason": "S1 states setup must be called explicitly in plain Python scripts."
+          },
+          {
+            "claim_id": "C2",
+            "text": "Flask 3.1.3 requires application setup to finish before handling requests because WSGI servers distribute work across multiple workers, and inconsistent configuration between workers can occur if setup is not complete.",
+            "evidence_ids": [
+              "S2"
+            ],
+            "status": "supported",
+            "reason": "S2 states setup must complete before handling requests due to worker consistency."
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": true,
+        "cited_gold_hits": 2
+      }
+    },
+    {
+      "question_id": "cross-04",
+      "scope": "both",
+      "category": "cross_framework",
+      "method": "rrf",
+      "top_k": 5,
+      "expected_answerable": true,
+      "question": "When rotating SECRET_KEY in Django 5.2.19, where should the previous key go in SECRET_KEY_FALLBACKS? Which end of that list does Flask 3.1.3’s default implementation check first?",
+      "gold_spans": 2,
+      "evidence": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.032787,
+          "id": "b680e43df4a987d351bc",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+          "section": "``SECRET_KEY_FALLBACKS``",
+          "start_line": 2322,
+          "end_line": 2337,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L2322-L2337",
+          "retrieved_start_line": 2322,
+          "retrieved_end_line": 2348
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.032522,
+          "id": "38c309366d42a6532d40",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/config.rst",
+          "section": "Builtin Configuration Values",
+          "start_line": 131,
+          "end_line": 148,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/config.rst#L131-L148",
+          "retrieved_start_line": 130,
+          "retrieved_end_line": 171
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.032002,
+          "id": "a51064a3d55ea322159d",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+          "section": "``SECRET_KEY``",
+          "start_line": 2301,
+          "end_line": 2310,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L2301-L2310",
+          "retrieved_start_line": 2291,
+          "retrieved_end_line": 2320
+        },
+        {
+          "evidence_id": "S4",
+          "rank": 4,
+          "score": 0.032018,
+          "id": "866b8268651e5541cb79",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/config.rst",
+          "section": "Builtin Configuration Values",
+          "start_line": 110,
+          "end_line": 129,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/config.rst#L110-L129",
+          "retrieved_start_line": 98,
+          "retrieved_end_line": 135
+        },
+        {
+          "evidence_id": "S5",
+          "rank": 5,
+          "score": 0.031258,
+          "id": "765ab6f54ea7c8debfd6",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+          "section": "``SECRET_KEY``",
+          "start_line": 2269,
+          "end_line": 2286,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L2269-L2286",
+          "retrieved_start_line": 2269,
+          "retrieved_end_line": 2295
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "When rotating SECRET_KEY in Django 5.2.19, the previous key should be moved to the beginning of SECRET_KEY_FALLBACKS.",
+            "evidence_ids": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Flask 3.1.3’s default implementation checks the last key in the list first.",
+            "evidence_ids": [
+              "S2"
+            ]
+          }
+        ],
+        "missing_information": ""
+      },
+      "retrieval_ms": 361.53,
+      "generation": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\"claims\":[{\"text\":\"When rotating SECRET_KEY in Django 5.2.19, the previous key should be moved to the beginning of SECRET_KEY_FALLBACKS.\",\"evidence_ids\":[\"S1\"]},{\"text\":\"Flask 3.1.3’s default implementation checks the last key in the list first.\",\"evidence_ids\":[\"S2\"]}], \"missing_information\":\"\"}",
+        "finish_reason": "stop",
+        "prompt_tokens": 1232,
+        "completion_tokens": 79,
+        "elapsed_ms": 41571.26
+      },
+      "verification": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C1\",\n      \"status\": \"supported\",\n      \"reason\": \"Excerpt states to move previous key to beginning of SECRET_KEY_FALLBACKS.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"status\": \"supported\",\n      \"reason\": \"Excerpt states default implementation checks last key in list first.\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 625,
+        "completion_tokens": 90,
+        "elapsed_ms": 39611.35
+      },
+      "unchecked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "When rotating SECRET_KEY in Django 5.2.19, the previous key should be moved to the beginning of SECRET_KEY_FALLBACKS.",
+            "evidence_ids": [
+              "S1"
+            ],
+            "status": "unverified",
+            "reason": ""
+          },
+          {
+            "claim_id": "C2",
+            "text": "Flask 3.1.3’s default implementation checks the last key in the list first.",
+            "evidence_ids": [
+              "S2"
+            ],
+            "status": "unverified",
+            "reason": ""
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": false,
+        "cited_gold_hits": 1
+      },
+      "checked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "When rotating SECRET_KEY in Django 5.2.19, the previous key should be moved to the beginning of SECRET_KEY_FALLBACKS.",
+            "evidence_ids": [
+              "S1"
+            ],
+            "status": "supported",
+            "reason": "Excerpt states to move previous key to beginning of SECRET_KEY_FALLBACKS."
+          },
+          {
+            "claim_id": "C2",
+            "text": "Flask 3.1.3’s default implementation checks the last key in the list first.",
+            "evidence_ids": [
+              "S2"
+            ],
+            "status": "supported",
+            "reason": "Excerpt states default implementation checks last key in list first."
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": true,
+        "cited_gold_hits": 1
+      }
+    },
+    {
+      "question_id": "cross-05",
+      "scope": "both",
+      "category": "cross_framework",
+      "method": "rrf",
+      "top_k": 5,
+      "expected_answerable": true,
+      "question": "Which settings constrain accepted hostnames in Django 5.2.19 and Flask 3.1.3, and what happens when Django’s HttpRequest.get_host() or Flask’s routing rejects a hostname under those settings?",
+      "gold_spans": 4,
+      "evidence": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.031754,
+          "id": "f9655c3c198e1b42df65",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+          "section": "``ALLOWED_HOSTS``",
+          "start_line": 82,
+          "end_line": 94,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L82-L94",
+          "retrieved_start_line": 82,
+          "retrieved_end_line": 102
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.031778,
+          "id": "307a177d41626cc5f193",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/quickstart.rst",
+          "section": "Routing",
+          "start_line": 243,
+          "end_line": 254,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/quickstart.rst#L243-L254",
+          "retrieved_start_line": 241,
+          "retrieved_end_line": 277
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.030777,
+          "id": "96172e3f9cf1adb5c903",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/request-response.txt",
+          "section": "Methods",
+          "start_line": 295,
+          "end_line": 308,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/request-response.txt#L295-L308",
+          "retrieved_start_line": 287,
+          "retrieved_end_line": 325
+        },
+        {
+          "evidence_id": "S4",
+          "rank": 4,
+          "score": 0.031754,
+          "id": "900daaaff228c493a166",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/quickstart.rst",
+          "section": "Routing",
+          "start_line": 315,
+          "end_line": 333,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/quickstart.rst#L315-L333"
+        },
+        {
+          "evidence_id": "S5",
+          "rank": 5,
+          "score": 0.030536,
+          "id": "1670fb9be4ec1bc2a67a",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/topics/auth/default.txt",
+          "section": "All authentication views",
+          "start_line": 1256,
+          "end_line": 1274,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/auth/default.txt#L1256-L1274",
+          "retrieved_start_line": 1256,
+          "retrieved_end_line": 1287
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "In Django 5.2.19, the ``ALLOWED_HOSTS`` setting constrains accepted hostnames; if the ``Host`` header (or ``X-Forwarded-Host`` when ``USE_X_FORWARDED_HOST`` is enabled) does not match any value in this list, the ``HttpRequest.get_host()`` method raises a ``SuspiciousOperation`` exception.",
+            "evidence_ids": [
+              "S1",
+              "S3"
+            ]
+          },
+          {
+            "text": "When Django’s ``HttpRequest.get_host()`` rejects a hostname due to mismatch with ``ALLOWED_HOSTS``, it raises a ``SuspiciousOperation`` exception, and when ``DEBUG`` is ``True`` and ``ALLOWED_HOSTS`` is empty, validation occurs against ``['.localhost', '127.0.0.1', '[::1]']``.",
+            "evidence_ids": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Flask 3.1.3 does not have a setting that directly constrains accepted hostnames in its routing; the provided excerpts do not describe any hostname validation or related settings.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ]
+          },
+          {
+            "text": "The provided excerpts do not specify what happens when Flask’s routing rejects a hostname, as no hostname validation or rejection mechanism is described in the context of Flask 3.1.3 routing.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ]
+          }
+        ],
+        "missing_information": "The excerpts do not specify Flask's hostname validation mechanism or behavior when a hostname is rejected, and thus cannot confirm what happens when Flask's routing rejects a hostname under any settings."
+      },
+      "retrieval_ms": 505.35,
+      "generation": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\"claims\":[{\"text\":\"In Django 5.2.19, the ``ALLOWED_HOSTS`` setting constrains accepted hostnames; if the ``Host`` header (or ``X-Forwarded-Host`` when ``USE_X_FORWARDED_HOST`` is enabled) does not match any value in this list, the ``HttpRequest.get_host()`` method raises a ``SuspiciousOperation`` exception.\",\"evidence_ids\":[\"S1\",\"S3\"]},{\"text\":\"When Django’s ``HttpRequest.get_host()`` rejects a hostname due to mismatch with ``ALLOWED_HOSTS``, it raises a ``SuspiciousOperation`` exception, and when ``DEBUG`` is ``True`` and ``ALLOWED_HOSTS`` is empty, validation occurs against ``['.localhost', '127.0.0.1', '[::1]']``.\",\"evidence_ids\":[\"S1\"]},{\"text\":\"Flask 3.1.3 does not have a setting that directly constrains accepted hostnames in its routing; the provided excerpts do not describe any hostname validation or related settings.\",\"evidence_ids\":[\"S2\",\"S4\"]},{\"text\":\"The provided excerpts do not specify what happens when Flask’s routing rejects a hostname, as no hostname validation or rejection mechanism is described in the context of Flask 3.1.3 routing.\",\"evidence_ids\":[\"S2\",\"S4\"]}], \"missing_information\":\"The excerpts do not specify Flask's hostname validation mechanism or behavior when a hostname is rejected, and thus cannot confirm what happens when Flask's routing rejects a hostname under any settings.\"}",
+        "finish_reason": "stop",
+        "prompt_tokens": 1218,
+        "completion_tokens": 322,
+        "elapsed_ms": 86368.54
+      },
+      "verification": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C1\",\n      \"status\": \"supported\",\n      \"reason\": \"S1 states that mismatch raises SuspiciousOperation.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"status\": \"supported\",\n      \"reason\": \"S1 states validation against ['.localhost', '127.0.0.1', '[::1]'] when DEBUG=True and ALLOWED_HOSTS is empty.\"\n    },\n    {\n      \"claim_id\": \"C3\",\n      \"status\": \"supported\",\n      \"reason\": \"S2 and S4 describe routing but no hostname validation settings.\"\n    },\n    {\n      \"claim_id\": \"C4\",\n      \"status\": \"insufficient_evidence\",\n      \"reason\": \"No mention of hostname rejection or validation in Flask routing excerpts.\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 1283,
+        "completion_tokens": 185,
+        "elapsed_ms": 35387.96
+      },
+      "unchecked": {
+        "status": "partial",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In Django 5.2.19, the ``ALLOWED_HOSTS`` setting constrains accepted hostnames; if the ``Host`` header (or ``X-Forwarded-Host`` when ``USE_X_FORWARDED_HOST`` is enabled) does not match any value in this list, the ``HttpRequest.get_host()`` method raises a ``SuspiciousOperation`` exception.",
+            "evidence_ids": [
+              "S1",
+              "S3"
+            ],
+            "status": "unverified",
+            "reason": ""
+          },
+          {
+            "claim_id": "C2",
+            "text": "When Django’s ``HttpRequest.get_host()`` rejects a hostname due to mismatch with ``ALLOWED_HOSTS``, it raises a ``SuspiciousOperation`` exception, and when ``DEBUG`` is ``True`` and ``ALLOWED_HOSTS`` is empty, validation occurs against ``['.localhost', '127.0.0.1', '[::1]']``.",
+            "evidence_ids": [
+              "S1"
+            ],
+            "status": "unverified",
+            "reason": ""
+          },
+          {
+            "claim_id": "C3",
+            "text": "Flask 3.1.3 does not have a setting that directly constrains accepted hostnames in its routing; the provided excerpts do not describe any hostname validation or related settings.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ],
+            "status": "unverified",
+            "reason": ""
+          },
+          {
+            "claim_id": "C4",
+            "text": "The provided excerpts do not specify what happens when Flask’s routing rejects a hostname, as no hostname validation or rejection mechanism is described in the context of Flask 3.1.3 routing.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ],
+            "status": "unverified",
+            "reason": ""
+          }
+        ],
+        "issues": [],
+        "missing_information": "The excerpts do not specify Flask's hostname validation mechanism or behavior when a hostname is rejected, and thus cannot confirm what happens when Flask's routing rejects a hostname under any settings.",
+        "verify": false,
+        "cited_gold_hits": 1
+      },
+      "checked": {
+        "status": "partial",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In Django 5.2.19, the ``ALLOWED_HOSTS`` setting constrains accepted hostnames; if the ``Host`` header (or ``X-Forwarded-Host`` when ``USE_X_FORWARDED_HOST`` is enabled) does not match any value in this list, the ``HttpRequest.get_host()`` method raises a ``SuspiciousOperation`` exception.",
+            "evidence_ids": [
+              "S1",
+              "S3"
+            ],
+            "status": "supported",
+            "reason": "S1 states that mismatch raises SuspiciousOperation."
+          },
+          {
+            "claim_id": "C2",
+            "text": "When Django’s ``HttpRequest.get_host()`` rejects a hostname due to mismatch with ``ALLOWED_HOSTS``, it raises a ``SuspiciousOperation`` exception, and when ``DEBUG`` is ``True`` and ``ALLOWED_HOSTS`` is empty, validation occurs against ``['.localhost', '127.0.0.1', '[::1]']``.",
+            "evidence_ids": [
+              "S1"
+            ],
+            "status": "supported",
+            "reason": "S1 states validation against ['.localhost', '127.0.0.1', '[::1]'] when DEBUG=True and ALLOWED_HOSTS is empty."
+          },
+          {
+            "claim_id": "C3",
+            "text": "Flask 3.1.3 does not have a setting that directly constrains accepted hostnames in its routing; the provided excerpts do not describe any hostname validation or related settings.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ],
+            "status": "supported",
+            "reason": "S2 and S4 describe routing but no hostname validation settings."
+          }
+        ],
+        "issues": [
+          {
+            "claim_id": "C4",
+            "text": "The provided excerpts do not specify what happens when Flask’s routing rejects a hostname, as no hostname validation or rejection mechanism is described in the context of Flask 3.1.3 routing.",
+            "evidence_ids": [
+              "S2",
+              "S4"
+            ],
+            "status": "insufficient_evidence",
+            "reason": "No mention of hostname rejection or validation in Flask routing excerpts."
+          }
+        ],
+        "missing_information": "The excerpts do not specify Flask's hostname validation mechanism or behavior when a hostname is rejected, and thus cannot confirm what happens when Flask's routing rejects a hostname under any settings.",
+        "verify": true,
+        "cited_gold_hits": 1
+      }
+    },
+    {
+      "question_id": "cross-06",
+      "scope": "both",
+      "category": "cross_framework",
+      "method": "rrf",
+      "top_k": 5,
+      "expected_answerable": true,
+      "question": "An application leaves SESSION_COOKIE_SAMESITE unset in both Django 5.2.19 and Flask 3.1.3. What default value does each framework document?",
+      "gold_spans": 2,
+      "evidence": [
+        {
+          "evidence_id": "S1",
+          "rank": 1,
+          "score": 0.032266,
+          "id": "49b6e66065a1282479e1",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+          "section": "``SESSION_COOKIE_SAMESITE``",
+          "start_line": 3372,
+          "end_line": 3386,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L3372-L3386"
+        },
+        {
+          "evidence_id": "S2",
+          "rank": 2,
+          "score": 0.031545,
+          "id": "cd4182b63e4eaca566d8",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/config.rst",
+          "section": "Builtin Configuration Values",
+          "start_line": 208,
+          "end_line": 230,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/config.rst#L208-L230",
+          "retrieved_start_line": 205,
+          "retrieved_end_line": 248
+        },
+        {
+          "evidence_id": "S3",
+          "rank": 3,
+          "score": 0.031258,
+          "id": "065f7a66d62e5b2f761a",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+          "section": "``LANGUAGE_COOKIE_SAMESITE``",
+          "start_line": 1957,
+          "end_line": 1967,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L1957-L1967"
+        },
+        {
+          "evidence_id": "S4",
+          "rank": 4,
+          "score": 0.031319,
+          "id": "879f9404002af12fa511",
+          "framework": "flask",
+          "version": "3.1.3",
+          "path": "data/raw/flask/3.1.3/docs/config.rst",
+          "section": "Builtin Configuration Values",
+          "start_line": 197,
+          "end_line": 212,
+          "source_url": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/docs/config.rst#L197-L212",
+          "retrieved_start_line": 167,
+          "retrieved_end_line": 212
+        },
+        {
+          "evidence_id": "S5",
+          "rank": 5,
+          "score": 0.03101,
+          "id": "6853bd5037fee48df4be",
+          "framework": "django",
+          "version": "5.2.19",
+          "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+          "section": "``SESSION_COOKIE_SAMESITE``",
+          "start_line": 3344,
+          "end_line": 3360,
+          "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L3344-L3360",
+          "retrieved_start_line": 3344,
+          "retrieved_end_line": 3375
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "In Django 5.2.19, the default value for SESSION_COOKIE_SAMESITE is 'Lax'.",
+            "evidence_ids": [
+              "S5"
+            ]
+          },
+          {
+            "text": "In Flask 3.1.3, the default value for SESSION_COOKIE_SAMESITE is None.",
+            "evidence_ids": [
+              "S2"
+            ]
+          }
+        ],
+        "missing_information": ""
+      },
+      "retrieval_ms": 368.04,
+      "generation": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\"claims\":[{\"text\":\"In Django 5.2.19, the default value for SESSION_COOKIE_SAMESITE is 'Lax'.\",\"evidence_ids\":[\"S5\"]},{\"text\":\"In Flask 3.1.3, the default value for SESSION_COOKIE_SAMESITE is None.\",\"evidence_ids\":[\"S2\"]}], \"missing_information\":\"\"}",
+        "finish_reason": "stop",
+        "prompt_tokens": 1123,
+        "completion_tokens": 75,
+        "elapsed_ms": 28473.5
+      },
+      "verification": {
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "content": "{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C1\",\n      \"status\": \"supported\",\n      \"reason\": \"The excerpt states the default is 'Lax'.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"status\": \"supported\",\n      \"reason\": \"The excerpt states the default is None.\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "prompt_tokens": 667,
+        "completion_tokens": 81,
+        "elapsed_ms": 20758.87
+      },
+      "unchecked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In Django 5.2.19, the default value for SESSION_COOKIE_SAMESITE is 'Lax'.",
+            "evidence_ids": [
+              "S5"
+            ],
+            "status": "unverified",
+            "reason": ""
+          },
+          {
+            "claim_id": "C2",
+            "text": "In Flask 3.1.3, the default value for SESSION_COOKIE_SAMESITE is None.",
+            "evidence_ids": [
+              "S2"
+            ],
+            "status": "unverified",
+            "reason": ""
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": false,
+        "cited_gold_hits": 2
+      },
+      "checked": {
+        "status": "answered",
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "In Django 5.2.19, the default value for SESSION_COOKIE_SAMESITE is 'Lax'.",
+            "evidence_ids": [
+              "S5"
+            ],
+            "status": "supported",
+            "reason": "The excerpt states the default is 'Lax'."
+          },
+          {
+            "claim_id": "C2",
+            "text": "In Flask 3.1.3, the default value for SESSION_COOKIE_SAMESITE is None.",
+            "evidence_ids": [
+              "S2"
+            ],
+            "status": "supported",
+            "reason": "The excerpt states the default is None."
+          }
+        ],
+        "issues": [],
+        "missing_information": "",
+        "verify": true,
+        "cited_gold_hits": 2
+      }
+    }
+  ],
+  "retrieval": [
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 3,
+      "n": 60,
+      "answerable_n": 48,
+      "evidence_recall": 0.6812,
+      "all_evidence_hit": 0.625,
+      "median_ms": 2.06,
+      "p95_ms": 3.03
+    },
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 5,
+      "n": 60,
+      "answerable_n": 48,
+      "evidence_recall": 0.8116,
+      "all_evidence_hit": 0.7708,
+      "median_ms": 1.74,
+      "p95_ms": 2.32
+    },
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 8,
+      "n": 60,
+      "answerable_n": 48,
+      "evidence_recall": 0.8986,
+      "all_evidence_hit": 0.875,
+      "median_ms": 1.56,
+      "p95_ms": 2.48
+    },
+    {
+      "scope": "all",
+      "method": "dense",
+      "top_k": 3,
+      "n": 60,
+      "answerable_n": 48,
+      "evidence_recall": 0.5507,
+      "all_evidence_hit": 0.5,
+      "median_ms": 144.98,
+      "p95_ms": 204.98
+    },
+    {
+      "scope": "all",
+      "method": "dense",
+      "top_k": 5,
+      "n": 60,
+      "answerable_n": 48,
+      "evidence_recall": 0.6957,
+      "all_evidence_hit": 0.625,
+      "median_ms": 144.69,
+      "p95_ms": 204.75
+    },
+    {
+      "scope": "all",
+      "method": "dense",
+      "top_k": 8,
+      "n": 60,
+      "answerable_n": 48,
+      "evidence_recall": 0.7101,
+      "all_evidence_hit": 0.6458,
+      "median_ms": 144.63,
+      "p95_ms": 204.75
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 3,
+      "n": 60,
+      "answerable_n": 48,
+      "evidence_recall": 0.7246,
+      "all_evidence_hit": 0.6667,
+      "median_ms": 147.07,
+      "p95_ms": 206.22
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 5,
+      "n": 60,
+      "answerable_n": 48,
+      "evidence_recall": 0.7826,
+      "all_evidence_hit": 0.75,
+      "median_ms": 146.31,
+      "p95_ms": 206.18
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 8,
+      "n": 60,
+      "answerable_n": 48,
+      "evidence_recall": 0.8406,
+      "all_evidence_hit": 0.8333,
+      "median_ms": 146.25,
+      "p95_ms": 206.22
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 3,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.75,
+      "all_evidence_hit": 0.625,
+      "median_ms": 2.54,
+      "p95_ms": 3.19
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 5,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.8889,
+      "all_evidence_hit": 0.8333,
+      "median_ms": 2.01,
+      "p95_ms": 2.54
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 8,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 1.0,
+      "all_evidence_hit": 1.0,
+      "median_ms": 2.01,
+      "p95_ms": 3.06
+    },
+    {
+      "scope": "django",
+      "method": "dense",
+      "top_k": 3,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.5556,
+      "all_evidence_hit": 0.4167,
+      "median_ms": 146.06,
+      "p95_ms": 210.4
+    },
+    {
+      "scope": "django",
+      "method": "dense",
+      "top_k": 5,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.7222,
+      "all_evidence_hit": 0.5833,
+      "median_ms": 145.31,
+      "p95_ms": 209.93
+    },
+    {
+      "scope": "django",
+      "method": "dense",
+      "top_k": 8,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.75,
+      "all_evidence_hit": 0.625,
+      "median_ms": 145.17,
+      "p95_ms": 209.97
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 3,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.7778,
+      "all_evidence_hit": 0.6667,
+      "median_ms": 148.5,
+      "p95_ms": 213.19
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 5,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.8611,
+      "all_evidence_hit": 0.7917,
+      "median_ms": 147.69,
+      "p95_ms": 212.79
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 8,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.9722,
+      "all_evidence_hit": 0.9583,
+      "median_ms": 147.49,
+      "p95_ms": 212.67
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 3,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.6061,
+      "all_evidence_hit": 0.625,
+      "median_ms": 1.59,
+      "p95_ms": 1.94
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 5,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.7273,
+      "all_evidence_hit": 0.7083,
+      "median_ms": 1.15,
+      "p95_ms": 1.52
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 8,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.7879,
+      "all_evidence_hit": 0.75,
+      "median_ms": 1.14,
+      "p95_ms": 1.46
+    },
+    {
+      "scope": "flask",
+      "method": "dense",
+      "top_k": 3,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.5455,
+      "all_evidence_hit": 0.5833,
+      "median_ms": 144.25,
+      "p95_ms": 202.12
+    },
+    {
+      "scope": "flask",
+      "method": "dense",
+      "top_k": 5,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.6667,
+      "median_ms": 144.07,
+      "p95_ms": 201.88
+    },
+    {
+      "scope": "flask",
+      "method": "dense",
+      "top_k": 8,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.6667,
+      "median_ms": 144.06,
+      "p95_ms": 201.88
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 3,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.6667,
+      "all_evidence_hit": 0.6667,
+      "median_ms": 145.17,
+      "p95_ms": 203.23
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 5,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.697,
+      "all_evidence_hit": 0.7083,
+      "median_ms": 145.14,
+      "p95_ms": 203.9
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 8,
+      "n": 30,
+      "answerable_n": 24,
+      "evidence_recall": 0.697,
+      "all_evidence_hit": 0.7083,
+      "median_ms": 145.16,
+      "p95_ms": 203.26
+    }
+  ],
+  "paired": [
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "unchecked",
+      "n": 60,
+      "answerable_n": 48,
+      "insufficient_n": 12,
+      "answerable_coverage": 0.9792,
+      "false_refusal": 0.0208,
+      "correct_refusal": 0.5,
+      "cited_evidence_recall": 0.3623,
+      "shown_claims": 109,
+      "flagged_claims": 1,
+      "median_ms": 47971.86,
+      "p95_ms": 74364.37,
+      "generation_output_tokens": 6649,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "checked",
+      "n": 60,
+      "answerable_n": 48,
+      "insufficient_n": 12,
+      "answerable_coverage": 0.875,
+      "false_refusal": 0.125,
+      "correct_refusal": 0.5833,
+      "cited_evidence_recall": 0.3333,
+      "shown_claims": 87,
+      "flagged_claims": 23,
+      "median_ms": 74479.26,
+      "p95_ms": 112727.7,
+      "generation_output_tokens": 6649,
+      "verification_output_tokens": 4994
+    },
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 8,
+      "setting": "unchecked",
+      "n": 60,
+      "answerable_n": 48,
+      "insufficient_n": 12,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 0.4167,
+      "cited_evidence_recall": 0.4493,
+      "shown_claims": 117,
+      "flagged_claims": 0,
+      "median_ms": 46681.63,
+      "p95_ms": 73522.92,
+      "generation_output_tokens": 6849,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "all",
+      "method": "bm25",
+      "top_k": 8,
+      "setting": "checked",
+      "n": 60,
+      "answerable_n": 48,
+      "insufficient_n": 12,
+      "answerable_coverage": 0.9375,
+      "false_refusal": 0.0625,
+      "correct_refusal": 0.5,
+      "cited_evidence_recall": 0.4348,
+      "shown_claims": 99,
+      "flagged_claims": 18,
+      "median_ms": 72652.39,
+      "p95_ms": 115416.48,
+      "generation_output_tokens": 6849,
+      "verification_output_tokens": 5467
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 3,
+      "setting": "unchecked",
+      "n": 60,
+      "answerable_n": 48,
+      "insufficient_n": 12,
+      "answerable_coverage": 0.9792,
+      "false_refusal": 0.0208,
+      "correct_refusal": 0.5,
+      "cited_evidence_recall": 0.4058,
+      "shown_claims": 118,
+      "flagged_claims": 3,
+      "median_ms": 40170.35,
+      "p95_ms": 62335.44,
+      "generation_output_tokens": 6650,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 3,
+      "setting": "checked",
+      "n": 60,
+      "answerable_n": 48,
+      "insufficient_n": 12,
+      "answerable_coverage": 0.8958,
+      "false_refusal": 0.1042,
+      "correct_refusal": 0.5,
+      "cited_evidence_recall": 0.3623,
+      "shown_claims": 97,
+      "flagged_claims": 24,
+      "median_ms": 70655.97,
+      "p95_ms": 102916.17,
+      "generation_output_tokens": 6650,
+      "verification_output_tokens": 5380
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 8,
+      "setting": "unchecked",
+      "n": 60,
+      "answerable_n": 48,
+      "insufficient_n": 12,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 0.5,
+      "cited_evidence_recall": 0.4203,
+      "shown_claims": 117,
+      "flagged_claims": 0,
+      "median_ms": 46447.44,
+      "p95_ms": 69459.6,
+      "generation_output_tokens": 6943,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "all",
+      "method": "rrf",
+      "top_k": 8,
+      "setting": "checked",
+      "n": 60,
+      "answerable_n": 48,
+      "insufficient_n": 12,
+      "answerable_coverage": 0.9792,
+      "false_refusal": 0.0208,
+      "correct_refusal": 0.5,
+      "cited_evidence_recall": 0.3913,
+      "shown_claims": 101,
+      "flagged_claims": 16,
+      "median_ms": 73667.8,
+      "p95_ms": 115261.05,
+      "generation_output_tokens": 6943,
+      "verification_output_tokens": 5413
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "unchecked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 0.9583,
+      "false_refusal": 0.0417,
+      "correct_refusal": 0.8333,
+      "cited_evidence_recall": 0.4444,
+      "shown_claims": 51,
+      "flagged_claims": 1,
+      "median_ms": 50548.9,
+      "p95_ms": 75781.01,
+      "generation_output_tokens": 3444,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "checked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 0.7917,
+      "false_refusal": 0.2083,
+      "correct_refusal": 0.8333,
+      "cited_evidence_recall": 0.3889,
+      "shown_claims": 39,
+      "flagged_claims": 13,
+      "median_ms": 76221.45,
+      "p95_ms": 113561.44,
+      "generation_output_tokens": 3444,
+      "verification_output_tokens": 2298
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 8,
+      "setting": "unchecked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 0.8333,
+      "cited_evidence_recall": 0.6111,
+      "shown_claims": 54,
+      "flagged_claims": 0,
+      "median_ms": 46504.86,
+      "p95_ms": 63716.48,
+      "generation_output_tokens": 3147,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 8,
+      "setting": "checked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 0.9583,
+      "false_refusal": 0.0417,
+      "correct_refusal": 0.8333,
+      "cited_evidence_recall": 0.5833,
+      "shown_claims": 49,
+      "flagged_claims": 5,
+      "median_ms": 72652.39,
+      "p95_ms": 106048.14,
+      "generation_output_tokens": 3147,
+      "verification_output_tokens": 2527
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 3,
+      "setting": "unchecked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 0.8333,
+      "cited_evidence_recall": 0.5278,
+      "shown_claims": 56,
+      "flagged_claims": 1,
+      "median_ms": 42705.64,
+      "p95_ms": 61083.76,
+      "generation_output_tokens": 3319,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 3,
+      "setting": "checked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 0.875,
+      "false_refusal": 0.125,
+      "correct_refusal": 0.8333,
+      "cited_evidence_recall": 0.4444,
+      "shown_claims": 42,
+      "flagged_claims": 15,
+      "median_ms": 72136.62,
+      "p95_ms": 106194.74,
+      "generation_output_tokens": 3319,
+      "verification_output_tokens": 2579
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 8,
+      "setting": "unchecked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 0.8333,
+      "cited_evidence_recall": 0.5833,
+      "shown_claims": 55,
+      "flagged_claims": 0,
+      "median_ms": 39681.66,
+      "p95_ms": 59255.42,
+      "generation_output_tokens": 3189,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "django",
+      "method": "rrf",
+      "top_k": 8,
+      "setting": "checked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 0.8333,
+      "cited_evidence_recall": 0.5278,
+      "shown_claims": 46,
+      "flagged_claims": 9,
+      "median_ms": 65469.46,
+      "p95_ms": 95970.39,
+      "generation_output_tokens": 3189,
+      "verification_output_tokens": 2566
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "unchecked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 0.1667,
+      "cited_evidence_recall": 0.2727,
+      "shown_claims": 58,
+      "flagged_claims": 0,
+      "median_ms": 43039.19,
+      "p95_ms": 70245.21,
+      "generation_output_tokens": 3205,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 3,
+      "setting": "checked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 0.9583,
+      "false_refusal": 0.0417,
+      "correct_refusal": 0.3333,
+      "cited_evidence_recall": 0.2727,
+      "shown_claims": 48,
+      "flagged_claims": 10,
+      "median_ms": 72629.49,
+      "p95_ms": 99593.04,
+      "generation_output_tokens": 3205,
+      "verification_output_tokens": 2696
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 8,
+      "setting": "unchecked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 0.0,
+      "cited_evidence_recall": 0.2727,
+      "shown_claims": 63,
+      "flagged_claims": 0,
+      "median_ms": 47052.43,
+      "p95_ms": 77518.02,
+      "generation_output_tokens": 3702,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "flask",
+      "method": "bm25",
+      "top_k": 8,
+      "setting": "checked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 0.9167,
+      "false_refusal": 0.0833,
+      "correct_refusal": 0.1667,
+      "cited_evidence_recall": 0.2727,
+      "shown_claims": 50,
+      "flagged_claims": 13,
+      "median_ms": 72653.23,
+      "p95_ms": 127424.71,
+      "generation_output_tokens": 3702,
+      "verification_output_tokens": 2940
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 3,
+      "setting": "unchecked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 0.9583,
+      "false_refusal": 0.0417,
+      "correct_refusal": 0.1667,
+      "cited_evidence_recall": 0.2727,
+      "shown_claims": 62,
+      "flagged_claims": 2,
+      "median_ms": 36553.57,
+      "p95_ms": 62676.57,
+      "generation_output_tokens": 3331,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 3,
+      "setting": "checked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 0.9167,
+      "false_refusal": 0.0833,
+      "correct_refusal": 0.1667,
+      "cited_evidence_recall": 0.2727,
+      "shown_claims": 55,
+      "flagged_claims": 9,
+      "median_ms": 70154.88,
+      "p95_ms": 100298.89,
+      "generation_output_tokens": 3331,
+      "verification_output_tokens": 2801
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 8,
+      "setting": "unchecked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 1.0,
+      "false_refusal": 0.0,
+      "correct_refusal": 0.1667,
+      "cited_evidence_recall": 0.2424,
+      "shown_claims": 62,
+      "flagged_claims": 0,
+      "median_ms": 49373.17,
+      "p95_ms": 75319.01,
+      "generation_output_tokens": 3754,
+      "verification_output_tokens": 0
+    },
+    {
+      "scope": "flask",
+      "method": "rrf",
+      "top_k": 8,
+      "setting": "checked",
+      "n": 30,
+      "answerable_n": 24,
+      "insufficient_n": 6,
+      "answerable_coverage": 0.9583,
+      "false_refusal": 0.0417,
+      "correct_refusal": 0.1667,
+      "cited_evidence_recall": 0.2424,
+      "shown_claims": 55,
+      "flagged_claims": 7,
+      "median_ms": 81252.4,
+      "p95_ms": 124902.91,
+      "generation_output_tokens": 3754,
+      "verification_output_tokens": 2847
+    }
+  ]
+}

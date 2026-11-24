@@ -1,0 +1,36 @@
+{
+  "snapshots": [
+    {
+      "framework": "django",
+      "version": "5.2.19",
+      "commit_date": "2026-11-03",
+      "upstream_repository": "https://github.com/django/django",
+      "release_tag_url": "https://github.com/django/django/tree/5.2.19",
+      "commit": "060cd4ad20b532a8ba0a446130bebead23cba671",
+      "rendered_documentation": "https://docs.djangoproject.com/en/5.2/",
+      "source_permalink_prefix": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/",
+      "snapshot_path": "raw/django/5.2.19",
+      "document_paths": "docs/**/*.txt",
+      "document_count": 656,
+      "language": "en",
+      "license_file": "LICENSE",
+      "checksum_file": "SHA256SUMS"
+    },
+    {
+      "framework": "flask",
+      "version": "3.1.3",
+      "commit_date": "2026-02-18",
+      "upstream_repository": "https://github.com/pallets/flask",
+      "release_tag_url": "https://github.com/pallets/flask/tree/3.1.3",
+      "commit": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "rendered_documentation": "https://flask.palletsprojects.com/en/3.1.x/",
+      "source_permalink_prefix": "https://github.com/pallets/flask/blob/22d924701a6ae2e4cd01e9a15bbaf3946094af65/",
+      "snapshot_path": "raw/flask/3.1.3",
+      "document_paths": "docs/**/*.rst",
+      "document_count": 76,
+      "language": "en",
+      "license_file": "LICENSE.txt",
+      "checksum_file": "SHA256SUMS"
+    }
+  ]
+}

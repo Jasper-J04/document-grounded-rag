@@ -1,0 +1,14 @@
+[project]
+name = "document-grounded-rag"
+version = "0.1.0"
+description = "Document-grounded QA with citations and evidence checking"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.141.1",
+    "httpx==0.28.1",
+    "numpy==2.3.5",
+    "uvicorn==0.52.1",
+]
+
+[tool.uv]
+package = false

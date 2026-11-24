@@ -1,0 +1,2 @@
+{"question_id": "django-18", "scope": "django", "category": "multi_passage", "method": "bm25", "top_k": 3, "expected_answerable": true, "error": "The model returned an invalid answer structure."}
+{"question_id": "django-18", "scope": "django", "category": "multi_passage", "method": "rrf", "top_k": 3, "expected_answerable": true, "error": "The model returned an invalid answer structure."}
