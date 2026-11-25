@@ -78,6 +78,8 @@ uv run --locked --python 3.12 python -m rag serve --port 3000
 
 ## 验收与内部实验
 
+按手动验收指引可复查服务就绪状态、带引文问答、检索与核验对照，以及本地聊天。 [手动验收指引](docs/manual-verification.md)
+
 ```sh
 uv run --locked --python 3.12 python -m unittest discover -s tests -v
 ```
