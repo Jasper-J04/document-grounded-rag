@@ -42,7 +42,7 @@ class RAGTests(unittest.TestCase):
         self.assertTrue(any("topics/http/urls.txt" in h.chunk.path for h in hits))
         for hit in hits:
             self.assertEqual(hit.chunk.framework, "django")
-            raw = (ROOT / hit.chunk.path).read_text().splitlines()
+            raw = (ROOT / hit.chunk.path).read_text(encoding="utf-8").splitlines()
             self.assertEqual(hit.chunk.text, "\n".join(raw[hit.chunk.start_line - 1:hit.chunk.end_line]))
             self.assertTrue(hit.chunk.source_url.endswith(f"#L{hit.chunk.start_line}-L{hit.chunk.end_line}"))
         both = self.index.retrieve("How should Django and Flask deploy to production?", "both", "bm25", 3)
@@ -51,7 +51,7 @@ class RAGTests(unittest.TestCase):
         clipped = context_for(ROUTING, [hit.public(i) for i, hit in enumerate(hits, 1)])
         self.assertEqual(len(clipped), 5)
         for excerpt in clipped:
-            lines = (ROOT / excerpt["path"]).read_text().splitlines()
+            lines = (ROOT / excerpt["path"]).read_text(encoding="utf-8").splitlines()
             self.assertEqual(excerpt["text"], "\n".join(lines[excerpt["start_line"] - 1:excerpt["end_line"]]))
             self.assertTrue(excerpt["source_url"].endswith(f'#L{excerpt["start_line"]}-L{excerpt["end_line"]}'))
 

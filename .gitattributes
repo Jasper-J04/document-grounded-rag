@@ -1,0 +1,2 @@
+# Preserve the byte-verified document snapshots and frozen evaluation inputs.
+data/** -text

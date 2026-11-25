@@ -4,29 +4,48 @@ AIMS5701 文档问答原型。语料固定为 Django 5.2.19 和 Flask 3.1.3 的 
 
 ## 启动
 
-运行环境为 Linux x86-64、Python 3.12 或更新版本、`uv` 和 SQLite FTS5。首次安装需要访问 PyPI、GitHub Releases 和 Docker Hub，模型和 CPU 运行时的下载总量约为 2.8 GB。安装脚本会校验制品，权重存放在本地 `.local-model/`。本地模型服务可以直接使用公开权重运行。
+### 一键启动
+
+| 平台 | 安装条件 |
+| --- | --- |
+| Linux x86-64 / ARM64 | 使用与官方 Ubuntu CPU 发布包兼容的环境 |
+| macOS Apple Silicon | 使用原生 arm64 的 `uv` 和 Python |
+| Windows x64 / ARM64 | 安装对应架构的 [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) |
+
+安装 `uv` 后，在仓库根目录运行同一条命令。`uv` 会准备 Python 3.12 和锁定依赖，Python 需要支持 SQLite FTS5。 [uv 安装说明](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```sh
-UV_CACHE_DIR=/tmp/dgr-uv-cache uv sync --locked
-.venv/bin/python scripts/local_model.py install
-.venv/bin/python scripts/local_model.py install-embedding
+uv run --locked --python 3.12 python scripts/start.py
+```
+
+启动器会选择并校验官方 CPU 运行时，下载 Qwen 和 Nomic 权重，启动两个模型服务，复用或重建索引，最后启动网页。首次部署需要访问 PyPI、GitHub Releases 和 Docker Hub，下载约 2.8 GB。稠密索引的首次构建耗时取决于 CPU。出现 `Open http://127.0.0.1:3000` 后在本机浏览器打开该地址。按 `Ctrl+C` 停止这一键启动的服务。
+
+默认端口为网页 `3000`、聊天 `8081`、嵌入 `8082`，都绑定本机回环地址。端口占用时可给启动命令附加 `--port`、`--model-port` 或 `--embedding-port`。模型和服务日志在 `.local-model/`，索引在 `.rag/`。
+
+### 分步启动
+
+安装运行时和权重。
+
+```sh
+uv run --locked --python 3.12 python scripts/local_model.py install
+uv run --locked --python 3.12 python scripts/local_model.py install-embedding
 ```
 
 在各自的终端启动聊天与嵌入服务。两个模型服务分别绑定本机 8081 和 8082。 [模型部署与制品校验](docs/local-model.md)
 
 ```sh
-.venv/bin/python scripts/local_model.py serve
+uv run --locked --python 3.12 python scripts/local_model.py serve
 ```
 
 ```sh
-.venv/bin/python scripts/local_model.py serve-embedding
+uv run --locked --python 3.12 python scripts/local_model.py serve-embedding
 ```
 
 先建立稠密索引，再启动问答页面。有 BM25 需求时可直接启动，应用会自动建立文本索引。完成稠密索引后，界面中的 Semantic 与 Hybrid 选项可用。
 
 ```sh
-.venv/bin/python -m rag index --dense
-.venv/bin/python -m rag serve --port 3000
+uv run --locked --python 3.12 python -m rag index --dense
+uv run --locked --python 3.12 python -m rag serve --port 3000
 ```
 
 在运行服务器的机器上打开 `http://127.0.0.1:3000`。云机预览可用时，在平台中转发应用端口，并用 `--host 0.0.0.0` 启动应用。模型端口保持本机绑定。
@@ -60,7 +79,7 @@ UV_CACHE_DIR=/tmp/dgr-uv-cache uv sync --locked
 ## 验收与内部实验
 
 ```sh
-.venv/bin/python -m unittest discover -s tests -v
+uv run --locked --python 3.12 python -m unittest discover -s tests -v
 ```
 
 安装 Playwright 与 Chromium 后，可在服务空闲时运行 `python tests/browser_check.py`。浏览器复核截图保存在 `.rag/screenshots/`。

@@ -8,7 +8,7 @@ from .benchmark import ratio
 
 
 def score(worksheet: Path, keyfile: Path):
-    keys = {row["item"]: row for row in json.loads(keyfile.read_text())}
+    keys = {row["item"]: row for row in json.loads(keyfile.read_text(encoding="utf-8"))}
     groups = defaultdict(list)
     seen = set()
     with worksheet.open(encoding="utf-8-sig", newline="") as source:

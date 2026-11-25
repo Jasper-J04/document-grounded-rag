@@ -98,8 +98,8 @@ class CorpusIndex:
     def __init__(self, state: Path = STATE):
         self.state = state
         self.state.mkdir(parents=True, exist_ok=True)
-        config = json.loads(CORPUS.read_text())
-        snapshots = {item["framework"]: item for item in json.loads(SOURCES.read_text())["snapshots"]}
+        config = json.loads(CORPUS.read_text(encoding="utf-8"))
+        snapshots = {item["framework"]: item for item in json.loads(SOURCES.read_text(encoding="utf-8"))["snapshots"]}
         self.collections = {
             framework: {"version": snapshots[framework]["version"], "documents": len(config["documents"][framework])}
             for framework in SCOPES
@@ -150,7 +150,7 @@ class CorpusIndex:
                             source_url = f'{snapshot["source_permalink_prefix"]}{quote(document)}#L{low}-L{high}'
                             db.execute(
                                 "INSERT INTO chunks VALUES (?,?,?,?,?,?,?,?,?)",
-                                (identifier, framework, snapshot["version"], str(source.relative_to(ROOT)),
+                                (identifier, framework, snapshot["version"], source.relative_to(ROOT).as_posix(),
                                  heading, low, high, body, source_url),
                             )
                 db.execute("INSERT INTO search(search) VALUES ('rebuild')")

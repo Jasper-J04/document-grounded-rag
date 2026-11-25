@@ -4,7 +4,7 @@
 
 ## 安装和启动
 
-从仓库根目录运行。安装需要 Linux x86-64、Python 3.12 或更高版本，以及到 GitHub Releases 和 Docker Hub 模型制品的 HTTPS 访问。
+从仓库根目录运行。安装脚本根据 Python 所在平台选择官方 `llama.cpp` 包，支持 Linux x86-64 与 ARM64、Apple Silicon macOS，以及 Windows x64 与 ARM64。安装需要 Python 3.12 或更高版本及到 GitHub Releases、Docker Hub 的 HTTPS 访问。Windows 使用相应架构的 Visual C++ Redistributable。 [一键启动与系统依赖](../README.md#一键启动)
 
 ```sh
 python scripts/local_model.py install
@@ -51,6 +51,6 @@ curl --noproxy 127.0.0.1 -fsS http://127.0.0.1:8081/v1/chat/completions \
 
 ## 制品来源
 
-- `llama.cpp` 来自 b12359 的官方 Ubuntu x64 CPU 发布包。SHA-256 为 `0bc1f091e8916102b6d8f2cf944233a620e90a0f856c72d0ce41150c65c2e72e`。 [官方发布包](https://github.com/ggml-org/llama.cpp/releases/tag/b12359)
+- `llama.cpp` 来自 b12359 官方发布包。安装器按平台固定包名和 SHA-256，Windows 使用包含 `llama-server.exe` 与配套 DLL 的 CPU ZIP 包，Linux 和 macOS 使用相应的 tar.gz 包。 [官方发布包](https://github.com/ggml-org/llama.cpp/releases/tag/b12359) · [包名与 SHA-256](../scripts/local_model.py)
 - 默认 GGUF 来自 Docker Model Runner 的公开 `ai/qwen3:4b-instruct-2507-q4_K_M` 制品。清单标明量化源为 Unsloth，许可证为 Apache-2.0。清单摘要为 `sha256:8cd2927dc3a33531aa57f2479e2dcfb16e3bf53e31de561a612fcbc3cf6a6893`，GGUF 层摘要为 `sha256:3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597`。 [Docker 模型制品](https://hub.docker.com/r/ai/qwen3) · [量化模型](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF)
 - 嵌入 GGUF 来自 `ai/nomic-embed-text-v1.5:137M-F16`。清单摘要为 `sha256:653017dd060f5cd345118ff90382ceb213d383de2887820d2f303893d32ef40d`，权重摘要为 `sha256:f7af6f66802f4df86eda10fe9bbcfc75c39562bed48ef6ace719a251cf1c2fdb`。安装保留制品随附的许可证。 [嵌入模型](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5)

@@ -12,7 +12,7 @@ GOLD = ROOT / "data" / "annotations" / "test.jsonl"
 def reference_questions():
     if not GOLD.is_file():
         return {}
-    rows = [json.loads(line) for line in GOLD.read_text().splitlines()]
+    rows = [json.loads(line) for line in GOLD.read_text(encoding="utf-8").splitlines()]
     return {(row["question"], frozenset(row["scope"])): row for row in rows}
 
 

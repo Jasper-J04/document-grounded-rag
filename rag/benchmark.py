@@ -1,6 +1,5 @@
 import argparse
 import csv
-import fcntl
 import hashlib
 import json
 import platform
@@ -12,6 +11,8 @@ from tempfile import NamedTemporaryFile
 from time import perf_counter
 
 import numpy as np
+
+from scripts._lock import file_lock
 
 from .index import CANDIDATES, CORPUS, METHODS, ROOT, RRF_CONSTANT, TOP_K, CorpusIndex
 from .models import ServiceError, configured_clients
@@ -38,7 +39,7 @@ def write_lines(path: Path, rows: list[dict]):
 
 
 def read_questions(path: Path, index: CorpusIndex) -> list[dict]:
-    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     allowed = {chunk.path: (chunk.framework, chunk.version) for chunk in index.chunks.values()}
     known = set()
     for row in rows:
@@ -58,7 +59,7 @@ def read_questions(path: Path, index: CorpusIndex) -> list[dict]:
                 framework, revision = allowed[span["path"]]
                 if f"{framework}@{revision}" not in row["scope"]:
                     raise ValueError(f"Evidence outside selected scope: {row['id']}")
-                lines = (ROOT / span["path"]).read_text().splitlines()
+                lines = (ROOT / span["path"]).read_text(encoding="utf-8").splitlines()
                 start, stop = span["start_line"], span["end_line"]
                 if not (1 <= start <= stop <= len(lines)) or "\n".join(lines[start - 1:stop]) != span["quote"]:
                     raise ValueError(f"Evidence text or line mismatch: {row['id']}")
@@ -224,7 +225,7 @@ def blind_review(path: Path, rows: list[dict], pairs: list[dict]):
             for claim in claims:
                 for reference in claim["evidence_ids"]:
                     source = refs[reference]
-                    lines = (ROOT / source["path"]).read_text().splitlines()
+                    lines = (ROOT / source["path"]).read_text(encoding="utf-8").splitlines()
                     span = "\n".join(lines[source["start_line"] - 1:source["end_line"]])
                     excerpts.append(f'{claim["claim_id"]} [{reference}] {source["source_url"]}\n{span}')
             writer.writerow({
@@ -255,7 +256,7 @@ def run(output: Path, dataset: Path, backend: str, retrieval_only: bool, workers
             raise ServiceError(f"The {backend} backend is not configured.")
         manifest = {
             "corpus_sha256": index.fingerprint, "dataset_sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),
-            "dataset": str(dataset.relative_to(ROOT)), "chunking": json.loads(CORPUS.read_text()),
+            "dataset": dataset.relative_to(ROOT).as_posix(), "chunking": json.loads(CORPUS.read_text(encoding="utf-8")),
             "backend": backend, "generator_and_verifier": clients[backend].model, "temperature": 0,
             "concurrent_requests": workers, "latency_mode": "warm client requests including service scheduling",
             "context_chars_per_passage": CONTEXT_CHARS_PER_PASSAGE,
@@ -269,12 +270,12 @@ def run(output: Path, dataset: Path, backend: str, retrieval_only: bool, workers
         }
         manifest = json.loads(json.dumps(manifest))
         metadata = output / "manifest.json"
-        if metadata.is_file() and json.loads(metadata.read_text()) != manifest:
+        if metadata.is_file() and json.loads(metadata.read_text(encoding="utf-8")) != manifest:
             raise ValueError("This output folder belongs to a different fixed run configuration.")
         write_json(metadata, manifest)
         retrieval_path = output / "retrieval.jsonl"
         if retrieval_path.is_file():
-            retrieval = [json.loads(line) for line in retrieval_path.read_text().splitlines()]
+            retrieval = [json.loads(line) for line in retrieval_path.read_text(encoding="utf-8").splitlines()]
         else:
             retrieval = retrieval_experiment(rows, pipeline)
             write_lines(retrieval_path, retrieval)
@@ -287,7 +288,7 @@ def run(output: Path, dataset: Path, backend: str, retrieval_only: bool, workers
         paired_path = output / "paired.jsonl"
         completed = {
             (record["question_id"], record["method"], record["top_k"]): record
-            for record in (map(json.loads, paired_path.read_text().splitlines()) if paired_path.is_file() else ())
+            for record in (map(json.loads, paired_path.read_text(encoding="utf-8").splitlines()) if paired_path.is_file() else ())
         }
         pilot_configs = (("bm25", 3),)
         single_scope = pilot_configs if dataset == PILOT else MAIN_CONFIGS
@@ -301,7 +302,7 @@ def run(output: Path, dataset: Path, backend: str, retrieval_only: bool, workers
             if key in completed:
                 return completed[key]
             if target.is_file():
-                return json.loads(target.read_text())
+                return json.loads(target.read_text(encoding="utf-8"))
             try:
                 record = measure(row, method, k, pipeline, backend)
             except ServiceError as error:
@@ -343,13 +344,12 @@ def main():
         parser.error("--workers must be greater than zero")
     options.output.mkdir(parents=True, exist_ok=True)
     try:
-        with (options.output / ".run.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with file_lock(options.output / ".run.lock", wait=False):
             if options.prepare_review:
                 if options.review_output is None or options.review_output.exists():
                     raise ValueError("Choose a new review directory with --review-output.")
                 rows = read_questions(GOLD, CorpusIndex())
-                paired = [json.loads(line) for line in (options.output / "paired.jsonl").read_text().splitlines()]
+                paired = [json.loads(line) for line in (options.output / "paired.jsonl").read_text(encoding="utf-8").splitlines()]
                 options.review_output.mkdir(parents=True)
                 blind_review(options.review_output, rows, paired)
                 print(f"Review worksheet ready in {options.review_output}")
