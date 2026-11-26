@@ -1,0 +1,81 @@
+critical_path_started_at=2026-11-26T06:41:49+00:00
+unit_tests_rc=0 finished_at=2026-11-26T06:42:26+00:00
+browser_rc=1 finished_at=2026-11-26T06:42:59+00:00
+browser_retry_rc=0 finished_at=2026-11-26T07:11:17+00:00
+rebuild_rc=0 finished_at=2026-11-26T07:11:17+00:00
+cross_retrieval_rc=0 finished_at=2026-11-26T07:11:20+00:00
+pilot_rc=0 finished_at=2026-11-26T07:25:14+00:00
+formal_rc=0 finished_at=2026-11-26T12:19:08+00:00
+supplement_attempt=1
+Measured django-11 dense/3
+Measured django-11 dense/5
+Measured django-11 dense/8
+Measured django-11 bm25/5
+Measured django-11 rrf/5
+Measured django-09 bm25/5
+Measured django-09 dense/3
+Measured django-09 dense/5
+Measured django-09 dense/8
+Measured django-09 rrf/5
+Measured django-18 bm25/5
+Measured django-18 dense/3
+Measured django-18 dense/5
+Measured django-18 dense/8
+Measured django-18 rrf/5
+Measured django-22 bm25/5
+Measured django-22 dense/3
+Measured django-22 dense/5
+Measured django-22 dense/8
+Measured django-22 rrf/5
+Measured django-26 bm25/5
+Measured django-26 dense/3
+Measured django-26 dense/8
+Measured django-26 dense/5
+Measured django-29 bm25/5
+Measured django-29 dense/3
+Measured django-29 dense/5
+Measured django-29 dense/8
+Measured django-26 rrf/5
+Measured django-29 rrf/5
+Measured flask-13 bm25/5
+Measured flask-13 dense/3
+Measured flask-13 dense/5
+Measured flask-13 dense/8
+Measured flask-13 rrf/5
+Measured flask-16 bm25/5
+Measured flask-16 dense/3
+Measured flask-16 dense/5
+Measured flask-16 dense/8
+Measured flask-16 rrf/5
+Measured flask-17 dense/3
+Measured flask-17 dense/5
+Measured flask-17 bm25/5
+Measured flask-17 dense/8
+Measured flask-17 rrf/5
+Measured flask-20 bm25/5
+Measured flask-20 dense/3
+Measured flask-20 dense/5
+Measured flask-20 dense/8
+Measured flask-30 bm25/5
+Measured flask-20 rrf/5
+Measured flask-30 dense/3
+Measured flask-30 dense/5
+Measured flask-30 dense/8
+Measured flask-30 rrf/5
+Measured flask-27 dense/3
+Measured flask-27 dense/5
+Measured flask-27 dense/8
+Measured flask-27 rrf/5
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/document-grounded-rag/output/tools/supplement.py", line 126, in <module>
+    run(options.retrieval_only)
+  File "/workspace/document-grounded-rag/output/tools/supplement.py", line 112, in run
+    raise ServiceError(f"{len(pairs)} of {len(cases)} extra QA pairs finished. Re-run the missing cases.")
+rag.models.ServiceError: 59 of 60 extra QA pairs finished. Re-run the missing cases.
+supplement_attempt=2
+Measured flask-27 bm25/5
+Completed all 60 supplemental QA pairs.
+supplement_rc=0 finished_at=2026-11-26T13:19:27+00:00
+after_core_finished_at=2026-11-26T13:19:27+00:00

@@ -1,0 +1,1730 @@
+[
+  {
+    "item": "review-001",
+    "question_id": "flask-21",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 3,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-002",
+    "question_id": "flask-30",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-003",
+    "question_id": "django-22",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-004",
+    "question_id": "django-11",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-005",
+    "question_id": "django-25",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-006",
+    "question_id": "django-09",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-007",
+    "question_id": "flask-17",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-008",
+    "question_id": "flask-30",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-009",
+    "question_id": "flask-27",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-010",
+    "question_id": "flask-05",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-011",
+    "question_id": "flask-13",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-012",
+    "question_id": "flask-30",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-013",
+    "question_id": "django-09",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-014",
+    "question_id": "django-21",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-015",
+    "question_id": "django-21",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-016",
+    "question_id": "flask-26",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-017",
+    "question_id": "flask-26",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-018",
+    "question_id": "django-26",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-019",
+    "question_id": "django-26",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-020",
+    "question_id": "django-11",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-021",
+    "question_id": "django-27",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-022",
+    "question_id": "flask-20",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-023",
+    "question_id": "django-04",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-024",
+    "question_id": "flask-21",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-025",
+    "question_id": "flask-26",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-026",
+    "question_id": "django-26",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-027",
+    "question_id": "flask-24",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-028",
+    "question_id": "django-29",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-029",
+    "question_id": "django-27",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-030",
+    "question_id": "flask-13",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-031",
+    "question_id": "django-04",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-032",
+    "question_id": "flask-21",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-033",
+    "question_id": "flask-16",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-034",
+    "question_id": "django-04",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-035",
+    "question_id": "flask-10",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-036",
+    "question_id": "flask-20",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-037",
+    "question_id": "flask-13",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-038",
+    "question_id": "django-11",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-039",
+    "question_id": "flask-20",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-040",
+    "question_id": "django-21",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-041",
+    "question_id": "flask-27",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 4,
+    "citation_pairs": 8
+  },
+  {
+    "item": "review-042",
+    "question_id": "flask-10",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-043",
+    "question_id": "flask-05",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-044",
+    "question_id": "django-19",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 3,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-045",
+    "question_id": "flask-20",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-046",
+    "question_id": "django-18",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-047",
+    "question_id": "flask-26",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-048",
+    "question_id": "django-04",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-049",
+    "question_id": "django-21",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 3,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-050",
+    "question_id": "flask-17",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-051",
+    "question_id": "django-25",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-052",
+    "question_id": "django-16",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-053",
+    "question_id": "flask-27",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-054",
+    "question_id": "flask-24",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-055",
+    "question_id": "flask-26",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-056",
+    "question_id": "flask-30",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-057",
+    "question_id": "django-11",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-058",
+    "question_id": "django-26",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-059",
+    "question_id": "flask-16",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-060",
+    "question_id": "flask-21",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-061",
+    "question_id": "flask-29",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-062",
+    "question_id": "django-21",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-063",
+    "question_id": "django-09",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-064",
+    "question_id": "django-11",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-065",
+    "question_id": "django-27",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-066",
+    "question_id": "flask-26",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-067",
+    "question_id": "django-25",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-068",
+    "question_id": "django-25",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-069",
+    "question_id": "django-19",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-070",
+    "question_id": "django-26",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-071",
+    "question_id": "django-18",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-072",
+    "question_id": "flask-27",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-073",
+    "question_id": "django-16",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-074",
+    "question_id": "django-18",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-075",
+    "question_id": "django-27",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-076",
+    "question_id": "django-25",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-077",
+    "question_id": "flask-05",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-078",
+    "question_id": "flask-13",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-079",
+    "question_id": "flask-13",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-080",
+    "question_id": "django-16",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-081",
+    "question_id": "flask-16",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-082",
+    "question_id": "flask-30",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-083",
+    "question_id": "flask-24",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-084",
+    "question_id": "flask-10",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-085",
+    "question_id": "flask-17",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-086",
+    "question_id": "django-04",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-087",
+    "question_id": "flask-16",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-088",
+    "question_id": "django-16",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-089",
+    "question_id": "flask-24",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-090",
+    "question_id": "django-22",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-091",
+    "question_id": "flask-29",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-092",
+    "question_id": "flask-30",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-093",
+    "question_id": "flask-16",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-094",
+    "question_id": "django-29",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-095",
+    "question_id": "django-29",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-096",
+    "question_id": "django-19",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-097",
+    "question_id": "django-09",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-098",
+    "question_id": "django-29",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-099",
+    "question_id": "flask-29",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-100",
+    "question_id": "django-27",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-101",
+    "question_id": "flask-10",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-102",
+    "question_id": "flask-27",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-103",
+    "question_id": "django-25",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-104",
+    "question_id": "django-22",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-105",
+    "question_id": "flask-27",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-106",
+    "question_id": "django-04",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-107",
+    "question_id": "flask-21",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-108",
+    "question_id": "django-16",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-109",
+    "question_id": "django-18",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-110",
+    "question_id": "flask-16",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-111",
+    "question_id": "flask-05",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-112",
+    "question_id": "flask-17",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-113",
+    "question_id": "flask-30",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-114",
+    "question_id": "flask-29",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-115",
+    "question_id": "flask-21",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 3,
+    "citation_pairs": 5
+  },
+  {
+    "item": "review-116",
+    "question_id": "flask-29",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-117",
+    "question_id": "django-19",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-118",
+    "question_id": "django-18",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-119",
+    "question_id": "flask-24",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-120",
+    "question_id": "flask-10",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-121",
+    "question_id": "flask-05",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-122",
+    "question_id": "flask-17",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-123",
+    "question_id": "django-16",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-124",
+    "question_id": "django-19",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-125",
+    "question_id": "flask-17",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-126",
+    "question_id": "django-09",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-127",
+    "question_id": "django-11",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-128",
+    "question_id": "flask-17",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-129",
+    "question_id": "django-22",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-130",
+    "question_id": "flask-05",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-131",
+    "question_id": "flask-16",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-132",
+    "question_id": "flask-24",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-133",
+    "question_id": "django-29",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-134",
+    "question_id": "flask-26",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-135",
+    "question_id": "django-18",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-136",
+    "question_id": "django-27",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-137",
+    "question_id": "flask-20",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-138",
+    "question_id": "flask-10",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-139",
+    "question_id": "django-25",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-140",
+    "question_id": "django-26",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-141",
+    "question_id": "django-22",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-142",
+    "question_id": "django-29",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-143",
+    "question_id": "flask-30",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-144",
+    "question_id": "flask-10",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-145",
+    "question_id": "django-19",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-146",
+    "question_id": "django-21",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-147",
+    "question_id": "flask-20",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-148",
+    "question_id": "django-21",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-149",
+    "question_id": "django-22",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-150",
+    "question_id": "django-29",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-151",
+    "question_id": "django-19",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-152",
+    "question_id": "django-21",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-153",
+    "question_id": "django-04",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-154",
+    "question_id": "flask-20",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-155",
+    "question_id": "flask-29",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-156",
+    "question_id": "flask-17",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-157",
+    "question_id": "django-27",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-158",
+    "question_id": "flask-26",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 5
+  },
+  {
+    "item": "review-159",
+    "question_id": "django-09",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-160",
+    "question_id": "flask-27",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-161",
+    "question_id": "flask-10",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-162",
+    "question_id": "django-25",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-163",
+    "question_id": "django-11",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-164",
+    "question_id": "flask-05",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-165",
+    "question_id": "flask-05",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-166",
+    "question_id": "django-29",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-167",
+    "question_id": "django-18",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-168",
+    "question_id": "django-04",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-169",
+    "question_id": "django-26",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-170",
+    "question_id": "flask-16",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  },
+  {
+    "item": "review-171",
+    "question_id": "flask-13",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-172",
+    "question_id": "django-27",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-173",
+    "question_id": "django-19",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-174",
+    "question_id": "django-22",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-175",
+    "question_id": "flask-29",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-176",
+    "question_id": "flask-21",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-177",
+    "question_id": "django-16",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-178",
+    "question_id": "flask-27",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 0,
+    "citation_pairs": 0
+  },
+  {
+    "item": "review-179",
+    "question_id": "flask-29",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-180",
+    "question_id": "flask-20",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-181",
+    "question_id": "flask-21",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 3,
+    "citation_pairs": 5
+  },
+  {
+    "item": "review-182",
+    "question_id": "flask-24",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-183",
+    "question_id": "django-11",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-184",
+    "question_id": "django-16",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-185",
+    "question_id": "django-18",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-186",
+    "question_id": "django-22",
+    "method": "bm25",
+    "top_k": 8,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-187",
+    "question_id": "flask-13",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-188",
+    "question_id": "django-26",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-189",
+    "question_id": "django-09",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 3,
+    "citation_pairs": 3
+  },
+  {
+    "item": "review-190",
+    "question_id": "django-09",
+    "method": "rrf",
+    "top_k": 8,
+    "setting": "checked",
+    "shown_claims": 3,
+    "citation_pairs": 4
+  },
+  {
+    "item": "review-191",
+    "question_id": "flask-13",
+    "method": "bm25",
+    "top_k": 3,
+    "setting": "unchecked",
+    "shown_claims": 2,
+    "citation_pairs": 2
+  },
+  {
+    "item": "review-192",
+    "question_id": "flask-24",
+    "method": "rrf",
+    "top_k": 3,
+    "setting": "checked",
+    "shown_claims": 1,
+    "citation_pairs": 1
+  }
+]

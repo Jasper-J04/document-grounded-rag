@@ -1,0 +1,119 @@
+{
+  "corpus_sha256": "fafe9b13ba325a5e1d390b9760e996886278af69a19203f97096589e75fe2675",
+  "dataset_sha256": "6fce04cfdef21e6b4ffa194af8d038bcd2eaa1534e8a09a39e6429fe9a85ad8e",
+  "dataset": "data/annotations/pilot.jsonl",
+  "chunking": {
+    "target_tokens": 350,
+    "overlap_tokens": 40,
+    "documents": {
+      "django": [
+        "docs/intro/tutorial01.txt",
+        "docs/intro/tutorial02.txt",
+        "docs/intro/tutorial03.txt",
+        "docs/intro/tutorial04.txt",
+        "docs/intro/tutorial05.txt",
+        "docs/ref/applications.txt",
+        "docs/ref/databases.txt",
+        "docs/ref/request-response.txt",
+        "docs/ref/settings.txt",
+        "docs/topics/auth/default.txt",
+        "docs/topics/cache.txt",
+        "docs/topics/db/models.txt",
+        "docs/topics/db/queries.txt",
+        "docs/topics/db/transactions.txt",
+        "docs/topics/forms/modelforms.txt",
+        "docs/topics/http/middleware.txt",
+        "docs/topics/http/sessions.txt",
+        "docs/topics/http/urls.txt",
+        "docs/topics/http/views.txt",
+        "docs/topics/templates.txt",
+        "docs/topics/testing/overview.txt",
+        "docs/howto/deployment/checklist.txt",
+        "docs/howto/deployment/wsgi/index.txt",
+        "docs/howto/deployment/asgi/index.txt"
+      ],
+      "flask": [
+        "docs/quickstart.rst",
+        "docs/appcontext.rst",
+        "docs/blueprints.rst",
+        "docs/cli.rst",
+        "docs/config.rst",
+        "docs/errorhandling.rst",
+        "docs/lifecycle.rst",
+        "docs/logging.rst",
+        "docs/reqcontext.rst",
+        "docs/templating.rst",
+        "docs/testing.rst",
+        "docs/web-security.rst",
+        "docs/patterns/appfactories.rst",
+        "docs/patterns/sqlite3.rst",
+        "docs/tutorial/factory.rst",
+        "docs/tutorial/database.rst",
+        "docs/tutorial/views.rst",
+        "docs/tutorial/blog.rst",
+        "docs/tutorial/templates.rst",
+        "docs/deploying/index.rst",
+        "docs/deploying/gunicorn.rst",
+        "docs/deploying/proxy_fix.rst",
+        "docs/deploying/waitress.rst"
+      ]
+    }
+  },
+  "backend": "local",
+  "generator_and_verifier": "qwen3-4b-instruct-2507-q4-k-m",
+  "temperature": 0,
+  "concurrent_requests": 2,
+  "latency_mode": "warm client requests including service scheduling",
+  "context_chars_per_passage": 650,
+  "embedding": {
+    "model": "nomic-embed-text-v1.5",
+    "fingerprint": "8806895ec549a1b9"
+  },
+  "retrieval_settings": {
+    "methods": [
+      "bm25",
+      "dense",
+      "rrf"
+    ],
+    "top_k": [
+      3,
+      5,
+      8
+    ],
+    "candidate_pool": 30,
+    "rrf_constant": 60
+  },
+  "main_configs": [
+    [
+      "bm25",
+      3
+    ],
+    [
+      "bm25",
+      8
+    ],
+    [
+      "rrf",
+      3
+    ],
+    [
+      "rrf",
+      8
+    ]
+  ],
+  "cross_config": [
+    "rrf",
+    5
+  ],
+  "prompt_versions": [
+    "grounded-claims-v4",
+    "cited-entailment-v3"
+  ],
+  "machine": "x86_64",
+  "python": "3.12.14",
+  "dependencies": {
+    "httpx": "0.28.1",
+    "numpy": "2.3.5",
+    "pydantic": "2.14.4"
+  }
+}

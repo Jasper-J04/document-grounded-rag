@@ -1,0 +1,1 @@
+{"question_id": "flask-27", "scope": "flask", "category": "insufficient_evidence", "method": "bm25", "top_k": 5, "expected_answerable": false, "error": "The local model timed out.", "output": null}

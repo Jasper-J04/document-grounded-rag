@@ -1,0 +1,492 @@
+[
+  {
+    "url": "http://127.0.0.1:3000/api/ask?compare_checking=true",
+    "request": {
+      "question": "A Django page renders differently by User-Agent. How should the view tell caches about that without erasing an existing Vary entry, and where should UpdateCacheMiddleware be listed relative to middleware that also adds Vary values?",
+      "scope": "django",
+      "backend": "local",
+      "method": "bm25",
+      "top_k": 3,
+      "verify": true
+    },
+    "status": 200,
+    "content_type": "text/event-stream; charset=utf-8",
+    "browser_timing_ms": {
+      "startTime": 1795676982578.624,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 0.28,
+      "responseStart": 2.827,
+      "responseEnd": 89444.254
+    },
+    "events": [
+      {
+        "type": "stage",
+        "request_id": "7835ca1fdcbb",
+        "stage": "retrieval",
+        "status": "started",
+        "title": "Searching the selected manuals",
+        "input": {
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "question": "A Django page renders differently by User-Agent. How should the view tell caches about that without erasing an existing Vary entry, and where should UpdateCacheMiddleware be listed relative to middleware that also adds Vary values?"
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "7835ca1fdcbb",
+        "stage": "retrieval",
+        "status": "complete",
+        "title": "Retrieved 3 passages",
+        "duration_ms": 13.12,
+        "output": [
+          {
+            "evidence_id": "S1",
+            "rank": 1,
+            "score": 32.369738,
+            "id": "c3bbfdb6927458e426ff",
+            "framework": "django",
+            "version": "5.2.19",
+            "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+            "section": "Using ``Vary`` headers",
+            "start_line": 1349,
+            "end_line": 1362,
+            "text": "    def my_view(request): ...\n\nIn this case, a caching mechanism (such as Django's own cache middleware) will\ncache a separate version of the page for each unique user-agent.\n\nThe advantage to using the ``vary_on_headers`` decorator rather than manually\nsetting the ``Vary`` header (using something like ``response.headers['Vary'] =\n'user-agent'``) is that the decorator *adds* to the ``Vary`` header (which may\nalready exist), rather than setting it from scratch and potentially overriding\nanything that was already in there.\n\nYou can pass multiple headers to ``vary_on_headers()``::\n\n    @vary_on_headers(\"User-Agent\", \"Cookie\")",
+            "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1349-L1362",
+            "retrieved_start_line": 1349,
+            "retrieved_end_line": 1380
+          },
+          {
+            "evidence_id": "S2",
+            "rank": 2,
+            "score": 30.116218,
+            "id": "253e966d346182a1a056",
+            "framework": "django",
+            "version": "5.2.19",
+            "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+            "section": "Using ``Vary`` headers",
+            "start_line": 1337,
+            "end_line": 1351,
+            "text": "differences such as cookies or language preferences. However, if this page\nproduces different content based on some difference in request headers -- such\nas a cookie, or a language, or a user-agent -- you'll need to use the ``Vary``\nheader to tell caching mechanisms that the page output depends on those things.\n\nTo do this in Django, use the convenient\n:func:`django.views.decorators.vary.vary_on_headers` view decorator, like so::\n\n    from django.views.decorators.vary import vary_on_headers\n\n\n    @vary_on_headers(\"User-Agent\")\n    def my_view(request): ...\n\nIn this case, a caching mechanism (such as Django's own cache middleware) will",
+            "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1337-L1351",
+            "retrieved_start_line": 1325,
+            "retrieved_end_line": 1352
+          },
+          {
+            "evidence_id": "S3",
+            "rank": 3,
+            "score": 27.591155,
+            "id": "850e8b4c5ca70c176827",
+            "framework": "django",
+            "version": "5.2.19",
+            "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+            "section": "Using ``Vary`` headers",
+            "start_line": 1372,
+            "end_line": 1393,
+            "text": ":func:`django.views.decorators.vary.vary_on_cookie` decorator. These two views\nare equivalent::\n\n    @vary_on_cookie\n    def my_view(request): ...\n\n\n    @vary_on_headers(\"Cookie\")\n    def my_view(request): ...\n\nThe headers you pass to ``vary_on_headers`` are not case sensitive;\n``\"User-Agent\"`` is the same thing as ``\"user-agent\"``.\n\nYou can also use a helper function, :func:`django.utils.cache.patch_vary_headers`,\ndirectly. This function sets, or adds to, the ``Vary header``. For example::\n\n    from django.shortcuts import render\n    from django.utils.cache import patch_vary_headers\n\n\n    def my_view(request):\n        ...",
+            "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1372-L1393",
+            "retrieved_start_line": 1372,
+            "retrieved_end_line": 1410
+          }
+        ],
+        "settings": {
+          "question": "A Django page renders differently by User-Agent. How should the view tell caches about that without erasing an existing Vary entry, and where should UpdateCacheMiddleware be listed relative to middleware that also adds Vary values?",
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "backend": "local",
+          "verify": true,
+          "collections": {
+            "django": "5.2.19"
+          },
+          "model": "qwen3-4b-instruct-2507-q4-k-m",
+          "candidate_limit": 30,
+          "context_chars_per_passage": 650,
+          "embedding_model": null,
+          "rrf_constant": null
+        },
+        "timings": {
+          "embedding_ms": 0.0,
+          "retrieval_ms": 13.12
+        },
+        "reference": {
+          "question_id": "django-24",
+          "answer": "Decorate the view with vary_on_headers('User-Agent'). The decorator adds to Vary. List UpdateCacheMiddleware before middleware that adds Vary values so it runs after that middleware on the response.",
+          "answerable": true,
+          "spans": 3,
+          "retrieved_spans": 2,
+          "context_spans": 2
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "7835ca1fdcbb",
+        "stage": "generation",
+        "status": "started",
+        "title": "Generating a cited draft",
+        "input": {
+          "backend": "local",
+          "model": "qwen3-4b-instruct-2507-q4-k-m",
+          "evidence_ids": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "7835ca1fdcbb",
+        "stage": "generation",
+        "status": "complete",
+        "title": "Draft received",
+        "duration_ms": 44163.85,
+        "output": {
+          "response": {
+            "model": "qwen3-4b-instruct-2507-q4-k-m",
+            "content": "{\"claims\":[{\"text\":\"The `vary_on_headers` decorator adds to the `Vary` header without erasing existing entries, ensuring that caching mechanisms can distinguish between different User-Agent values while preserving prior `Vary` headers.\",\"evidence_ids\":[\"S1\"]},{\"text\":\"The `vary_on_headers` decorator should be used in views to indicate that content varies by User-Agent, and it supports passing multiple headers such as `User-Agent` and `Cookie`.\",\"evidence_ids\":[\"S1\",\"S2\"]},{\"text\":\"The `vary_on_headers(\\\"User-Agent\\\")` decorator is functionally equivalent to `vary_on_cookie` when used to vary content based on headers, though they serve different purposes.\",\"evidence_ids\":[\"S3\"]}], \"missing_information\":\"\"}",
+            "finish_reason": "stop",
+            "prompt_tokens": 832,
+            "completion_tokens": 157,
+            "elapsed_ms": 44162.46
+          },
+          "draft": {
+            "claims": [
+              {
+                "text": "The `vary_on_headers` decorator adds to the `Vary` header without erasing existing entries, ensuring that caching mechanisms can distinguish between different User-Agent values while preserving prior `Vary` headers.",
+                "evidence_ids": [
+                  "S1"
+                ]
+              },
+              {
+                "text": "The `vary_on_headers` decorator should be used in views to indicate that content varies by User-Agent, and it supports passing multiple headers such as `User-Agent` and `Cookie`.",
+                "evidence_ids": [
+                  "S1",
+                  "S2"
+                ]
+              },
+              {
+                "text": "The `vary_on_headers(\"User-Agent\")` decorator is functionally equivalent to `vary_on_cookie` when used to vary content based on headers, though they serve different purposes.",
+                "evidence_ids": [
+                  "S3"
+                ]
+              }
+            ],
+            "missing_information": ""
+          }
+        }
+      },
+      {
+        "type": "baseline",
+        "request_id": "7835ca1fdcbb",
+        "duration_ms": 44181.05,
+        "answer": {
+          "status": "answered",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "text": "The `vary_on_headers` decorator adds to the `Vary` header without erasing existing entries, ensuring that caching mechanisms can distinguish between different User-Agent values while preserving prior `Vary` headers.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "status": "unverified",
+              "reason": ""
+            },
+            {
+              "claim_id": "C2",
+              "text": "The `vary_on_headers` decorator should be used in views to indicate that content varies by User-Agent, and it supports passing multiple headers such as `User-Agent` and `Cookie`.",
+              "evidence_ids": [
+                "S1",
+                "S2"
+              ],
+              "status": "unverified",
+              "reason": ""
+            },
+            {
+              "claim_id": "C3",
+              "text": "The `vary_on_headers(\"User-Agent\")` decorator is functionally equivalent to `vary_on_cookie` when used to vary content based on headers, though they serve different purposes.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "status": "unverified",
+              "reason": ""
+            }
+          ],
+          "issues": [],
+          "missing_information": "",
+          "verify": false,
+          "evidence": [
+            {
+              "evidence_id": "S1",
+              "rank": 1,
+              "score": 32.369738,
+              "id": "c3bbfdb6927458e426ff",
+              "framework": "django",
+              "version": "5.2.19",
+              "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+              "section": "Using ``Vary`` headers",
+              "start_line": 1349,
+              "end_line": 1362,
+              "text": "    def my_view(request): ...\n\nIn this case, a caching mechanism (such as Django's own cache middleware) will\ncache a separate version of the page for each unique user-agent.\n\nThe advantage to using the ``vary_on_headers`` decorator rather than manually\nsetting the ``Vary`` header (using something like ``response.headers['Vary'] =\n'user-agent'``) is that the decorator *adds* to the ``Vary`` header (which may\nalready exist), rather than setting it from scratch and potentially overriding\nanything that was already in there.\n\nYou can pass multiple headers to ``vary_on_headers()``::\n\n    @vary_on_headers(\"User-Agent\", \"Cookie\")",
+              "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1349-L1362",
+              "retrieved_start_line": 1349,
+              "retrieved_end_line": 1380
+            },
+            {
+              "evidence_id": "S2",
+              "rank": 2,
+              "score": 30.116218,
+              "id": "253e966d346182a1a056",
+              "framework": "django",
+              "version": "5.2.19",
+              "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+              "section": "Using ``Vary`` headers",
+              "start_line": 1337,
+              "end_line": 1351,
+              "text": "differences such as cookies or language preferences. However, if this page\nproduces different content based on some difference in request headers -- such\nas a cookie, or a language, or a user-agent -- you'll need to use the ``Vary``\nheader to tell caching mechanisms that the page output depends on those things.\n\nTo do this in Django, use the convenient\n:func:`django.views.decorators.vary.vary_on_headers` view decorator, like so::\n\n    from django.views.decorators.vary import vary_on_headers\n\n\n    @vary_on_headers(\"User-Agent\")\n    def my_view(request): ...\n\nIn this case, a caching mechanism (such as Django's own cache middleware) will",
+              "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1337-L1351",
+              "retrieved_start_line": 1325,
+              "retrieved_end_line": 1352
+            },
+            {
+              "evidence_id": "S3",
+              "rank": 3,
+              "score": 27.591155,
+              "id": "850e8b4c5ca70c176827",
+              "framework": "django",
+              "version": "5.2.19",
+              "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+              "section": "Using ``Vary`` headers",
+              "start_line": 1372,
+              "end_line": 1393,
+              "text": ":func:`django.views.decorators.vary.vary_on_cookie` decorator. These two views\nare equivalent::\n\n    @vary_on_cookie\n    def my_view(request): ...\n\n\n    @vary_on_headers(\"Cookie\")\n    def my_view(request): ...\n\nThe headers you pass to ``vary_on_headers`` are not case sensitive;\n``\"User-Agent\"`` is the same thing as ``\"user-agent\"``.\n\nYou can also use a helper function, :func:`django.utils.cache.patch_vary_headers`,\ndirectly. This function sets, or adds to, the ``Vary header``. For example::\n\n    from django.shortcuts import render\n    from django.utils.cache import patch_vary_headers\n\n\n    def my_view(request):\n        ...",
+              "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1372-L1393",
+              "retrieved_start_line": 1372,
+              "retrieved_end_line": 1410
+            }
+          ]
+        },
+        "settings": {
+          "question": "A Django page renders differently by User-Agent. How should the view tell caches about that without erasing an existing Vary entry, and where should UpdateCacheMiddleware be listed relative to middleware that also adds Vary values?",
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "backend": "local",
+          "verify": false,
+          "collections": {
+            "django": "5.2.19"
+          },
+          "model": "qwen3-4b-instruct-2507-q4-k-m",
+          "candidate_limit": 30,
+          "context_chars_per_passage": 650,
+          "embedding_model": null,
+          "rrf_constant": null
+        },
+        "timings": {
+          "embedding_ms": 0.0,
+          "retrieval_ms": 13.12,
+          "generation_ms": 44163.85,
+          "verification_ms": 0.0
+        },
+        "reference": {
+          "question_id": "django-24",
+          "answer": "Decorate the view with vary_on_headers('User-Agent'). The decorator adds to Vary. List UpdateCacheMiddleware before middleware that adds Vary values so it runs after that middleware on the response.",
+          "answerable": true,
+          "spans": 3,
+          "retrieved_spans": 2,
+          "context_spans": 2,
+          "cited_spans": 2
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "7835ca1fdcbb",
+        "stage": "verification",
+        "status": "started",
+        "title": "Checking each claim against its citations",
+        "input": {
+          "backend": "local",
+          "claims": 3
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "7835ca1fdcbb",
+        "stage": "verification",
+        "status": "complete",
+        "title": "Claim checks complete",
+        "duration_ms": 45243.67,
+        "output": {
+          "response": {
+            "model": "qwen3-4b-instruct-2507-q4-k-m",
+            "content": "{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C1\",\n      \"status\": \"supported\",\n      \"reason\": \"The decorator adds to Vary header, preserving existing entries.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"status\": \"supported\",\n      \"reason\": \"Supports multiple headers like User-Agent and Cookie as shown in examples.\"\n    },\n    {\n      \"claim_id\": \"C3\",\n      \"status\": \"conflicting\",\n      \"reason\": \"The excerpts state the decorators are equivalent only when varying on Cookie, not functionally equivalent in purpose.\"\n    }\n  ]\n}",
+            "finish_reason": "stop",
+            "prompt_tokens": 948,
+            "completion_tokens": 134,
+            "elapsed_ms": 45242.1
+          },
+          "shown": [
+            {
+              "claim_id": "C1",
+              "text": "The `vary_on_headers` decorator adds to the `Vary` header without erasing existing entries, ensuring that caching mechanisms can distinguish between different User-Agent values while preserving prior `Vary` headers.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "status": "supported",
+              "reason": "The decorator adds to Vary header, preserving existing entries."
+            },
+            {
+              "claim_id": "C2",
+              "text": "The `vary_on_headers` decorator should be used in views to indicate that content varies by User-Agent, and it supports passing multiple headers such as `User-Agent` and `Cookie`.",
+              "evidence_ids": [
+                "S1",
+                "S2"
+              ],
+              "status": "supported",
+              "reason": "Supports multiple headers like User-Agent and Cookie as shown in examples."
+            }
+          ],
+          "flagged": [
+            {
+              "claim_id": "C3",
+              "text": "The `vary_on_headers(\"User-Agent\")` decorator is functionally equivalent to `vary_on_cookie` when used to vary content based on headers, though they serve different purposes.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "status": "conflicting",
+              "reason": "The excerpts state the decorators are equivalent only when varying on Cookie, not functionally equivalent in purpose."
+            }
+          ]
+        }
+      },
+      {
+        "type": "result",
+        "request_id": "7835ca1fdcbb",
+        "duration_ms": 89429.57,
+        "answer": {
+          "status": "partial",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "text": "The `vary_on_headers` decorator adds to the `Vary` header without erasing existing entries, ensuring that caching mechanisms can distinguish between different User-Agent values while preserving prior `Vary` headers.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "status": "supported",
+              "reason": "The decorator adds to Vary header, preserving existing entries."
+            },
+            {
+              "claim_id": "C2",
+              "text": "The `vary_on_headers` decorator should be used in views to indicate that content varies by User-Agent, and it supports passing multiple headers such as `User-Agent` and `Cookie`.",
+              "evidence_ids": [
+                "S1",
+                "S2"
+              ],
+              "status": "supported",
+              "reason": "Supports multiple headers like User-Agent and Cookie as shown in examples."
+            }
+          ],
+          "issues": [
+            {
+              "claim_id": "C3",
+              "text": "The `vary_on_headers(\"User-Agent\")` decorator is functionally equivalent to `vary_on_cookie` when used to vary content based on headers, though they serve different purposes.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "status": "conflicting",
+              "reason": "The excerpts state the decorators are equivalent only when varying on Cookie, not functionally equivalent in purpose."
+            }
+          ],
+          "missing_information": "",
+          "verify": true,
+          "evidence": [
+            {
+              "evidence_id": "S1",
+              "rank": 1,
+              "score": 32.369738,
+              "id": "c3bbfdb6927458e426ff",
+              "framework": "django",
+              "version": "5.2.19",
+              "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+              "section": "Using ``Vary`` headers",
+              "start_line": 1349,
+              "end_line": 1362,
+              "text": "    def my_view(request): ...\n\nIn this case, a caching mechanism (such as Django's own cache middleware) will\ncache a separate version of the page for each unique user-agent.\n\nThe advantage to using the ``vary_on_headers`` decorator rather than manually\nsetting the ``Vary`` header (using something like ``response.headers['Vary'] =\n'user-agent'``) is that the decorator *adds* to the ``Vary`` header (which may\nalready exist), rather than setting it from scratch and potentially overriding\nanything that was already in there.\n\nYou can pass multiple headers to ``vary_on_headers()``::\n\n    @vary_on_headers(\"User-Agent\", \"Cookie\")",
+              "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1349-L1362",
+              "retrieved_start_line": 1349,
+              "retrieved_end_line": 1380
+            },
+            {
+              "evidence_id": "S2",
+              "rank": 2,
+              "score": 30.116218,
+              "id": "253e966d346182a1a056",
+              "framework": "django",
+              "version": "5.2.19",
+              "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+              "section": "Using ``Vary`` headers",
+              "start_line": 1337,
+              "end_line": 1351,
+              "text": "differences such as cookies or language preferences. However, if this page\nproduces different content based on some difference in request headers -- such\nas a cookie, or a language, or a user-agent -- you'll need to use the ``Vary``\nheader to tell caching mechanisms that the page output depends on those things.\n\nTo do this in Django, use the convenient\n:func:`django.views.decorators.vary.vary_on_headers` view decorator, like so::\n\n    from django.views.decorators.vary import vary_on_headers\n\n\n    @vary_on_headers(\"User-Agent\")\n    def my_view(request): ...\n\nIn this case, a caching mechanism (such as Django's own cache middleware) will",
+              "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1337-L1351",
+              "retrieved_start_line": 1325,
+              "retrieved_end_line": 1352
+            },
+            {
+              "evidence_id": "S3",
+              "rank": 3,
+              "score": 27.591155,
+              "id": "850e8b4c5ca70c176827",
+              "framework": "django",
+              "version": "5.2.19",
+              "path": "data/raw/django/5.2.19/docs/topics/cache.txt",
+              "section": "Using ``Vary`` headers",
+              "start_line": 1372,
+              "end_line": 1393,
+              "text": ":func:`django.views.decorators.vary.vary_on_cookie` decorator. These two views\nare equivalent::\n\n    @vary_on_cookie\n    def my_view(request): ...\n\n\n    @vary_on_headers(\"Cookie\")\n    def my_view(request): ...\n\nThe headers you pass to ``vary_on_headers`` are not case sensitive;\n``\"User-Agent\"`` is the same thing as ``\"user-agent\"``.\n\nYou can also use a helper function, :func:`django.utils.cache.patch_vary_headers`,\ndirectly. This function sets, or adds to, the ``Vary header``. For example::\n\n    from django.shortcuts import render\n    from django.utils.cache import patch_vary_headers\n\n\n    def my_view(request):\n        ...",
+              "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/cache.txt#L1372-L1393",
+              "retrieved_start_line": 1372,
+              "retrieved_end_line": 1410
+            }
+          ]
+        },
+        "settings": {
+          "question": "A Django page renders differently by User-Agent. How should the view tell caches about that without erasing an existing Vary entry, and where should UpdateCacheMiddleware be listed relative to middleware that also adds Vary values?",
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "backend": "local",
+          "verify": true,
+          "collections": {
+            "django": "5.2.19"
+          },
+          "model": "qwen3-4b-instruct-2507-q4-k-m",
+          "candidate_limit": 30,
+          "context_chars_per_passage": 650,
+          "embedding_model": null,
+          "rrf_constant": null
+        },
+        "timings": {
+          "embedding_ms": 0.0,
+          "retrieval_ms": 13.12,
+          "generation_ms": 44163.85,
+          "verification_ms": 45243.67
+        },
+        "reference": {
+          "question_id": "django-24",
+          "answer": "Decorate the view with vary_on_headers('User-Agent'). The decorator adds to Vary. List UpdateCacheMiddleware before middleware that adds Vary values so it runs after that middleware on the response.",
+          "answerable": true,
+          "spans": 3,
+          "retrieved_spans": 2,
+          "context_spans": 2,
+          "cited_spans": 2
+        }
+      }
+    ],
+    "heartbeat_count": 8
+  }
+]

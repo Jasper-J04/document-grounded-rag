@@ -1,0 +1,61 @@
+{
+  "snapshot_checksums_verified": {
+    "django/5.2.19": 657,
+    "flask/3.1.3": 77
+  },
+  "annotations_checked": {
+    "test": {
+      "questions": 66,
+      "by_category": {
+        "single_passage": 32,
+        "multi_passage": 16,
+        "insufficient_evidence": 12,
+        "cross_framework": 6
+      },
+      "exact_evidence_quotes": 111
+    },
+    "pilot": {
+      "questions": 12,
+      "by_category": {
+        "single_passage": 6,
+        "multi_passage": 2,
+        "cross_framework": 1,
+        "insufficient_evidence": 3
+      },
+      "exact_evidence_quotes": 20
+    }
+  },
+  "corpus_sha256": "fafe9b13ba325a5e1d390b9760e996886278af69a19203f97096589e75fe2675",
+  "collections": {
+    "django": {
+      "version": "5.2.19",
+      "documents": 24
+    },
+    "flask": {
+      "version": "3.1.3",
+      "documents": 23
+    }
+  },
+  "passages": {
+    "flask": 259,
+    "django": 1091
+  },
+  "fresh_text_index_s": 3.532,
+  "fresh_dense_index_s": 1245.357,
+  "identical_chunk_text_and_locators": true,
+  "vector_shape": [
+    1350,
+    768
+  ],
+  "minimum_old_new_cosine": 1.0,
+  "maximum_element_delta": 0.0,
+  "equal_within_1e-5": true,
+  "warm_index_files": {
+    "index-fafe9b13ba325a5e.sqlite3": "854d12e472f73873d3eed346130b0a62a0bb05a393d8e0525d5e50de53ead2b5",
+    "vectors-fafe9b13ba325a5e-8806895ec549a1b9.npy": "396b0905e1be0b5284d9df3b44aa2354dbca794fa313a0717234298fa850a2ab"
+  },
+  "rebuilt_index_files": {
+    "index-fafe9b13ba325a5e.sqlite3": "854d12e472f73873d3eed346130b0a62a0bb05a393d8e0525d5e50de53ead2b5",
+    "vectors-fafe9b13ba325a5e-8806895ec549a1b9.npy": "396b0905e1be0b5284d9df3b44aa2354dbca794fa313a0717234298fa850a2ab"
+  }
+}

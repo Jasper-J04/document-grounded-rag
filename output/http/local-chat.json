@@ -1,0 +1,107 @@
+[
+  {
+    "url": "http://127.0.0.1:3000/api/chat",
+    "request": {
+      "message": "For this chat, the project codename is LANTERN-73. Reply only with the word Recorded.",
+      "history": []
+    },
+    "status": 200,
+    "content_type": "text/event-stream; charset=utf-8",
+    "browser_timing_ms": {
+      "startTime": 1795677072978.1033,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 0.238,
+      "responseStart": 3.119,
+      "responseEnd": 1773.877
+    },
+    "events": [
+      {
+        "type": "context",
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "history_turns": 0,
+        "input_tokens": 53,
+        "input_budget": 7000
+      },
+      {
+        "type": "delta",
+        "text": "Record"
+      },
+      {
+        "type": "delta",
+        "text": "ed"
+      },
+      {
+        "type": "done",
+        "finish_reason": "stop"
+      }
+    ],
+    "heartbeat_count": 0
+  },
+  {
+    "url": "http://127.0.0.1:3000/api/chat",
+    "request": {
+      "message": "What project codename did I ask you to remember? Reply with the codename only.",
+      "history": [
+        {
+          "user": "For this chat, the project codename is LANTERN-73. Reply only with the word Recorded.",
+          "assistant": "Recorded"
+        }
+      ]
+    },
+    "status": 200,
+    "content_type": "text/event-stream; charset=utf-8",
+    "browser_timing_ms": {
+      "startTime": 1795677074807.4639,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 0.247,
+      "responseStart": 5.012,
+      "responseEnd": 1832.078
+    },
+    "events": [
+      {
+        "type": "context",
+        "model": "qwen3-4b-instruct-2507-q4-k-m",
+        "history_turns": 1,
+        "input_tokens": 83,
+        "input_budget": 7000
+      },
+      {
+        "type": "delta",
+        "text": "L"
+      },
+      {
+        "type": "delta",
+        "text": "ANT"
+      },
+      {
+        "type": "delta",
+        "text": "ERN"
+      },
+      {
+        "type": "delta",
+        "text": "-"
+      },
+      {
+        "type": "delta",
+        "text": "7"
+      },
+      {
+        "type": "delta",
+        "text": "3"
+      },
+      {
+        "type": "done",
+        "finish_reason": "stop"
+      }
+    ],
+    "heartbeat_count": 0
+  }
+]

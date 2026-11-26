@@ -1,0 +1,136 @@
+[
+  {
+    "url": "http://127.0.0.1:3000/api/ask",
+    "request": {
+      "question": "zzqvqxspork zznoframework zznonexistentfact",
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 3,
+      "backend": "local",
+      "verify": true
+    },
+    "status": 200,
+    "content_type": "text/event-stream; charset=utf-8",
+    "browser_timing_ms": {
+      "startTime": 1795676748387.871,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 0.366,
+      "responseStart": 9.158,
+      "responseEnd": 20.99
+    },
+    "events": [
+      {
+        "type": "stage",
+        "request_id": "5a544de1e42c",
+        "stage": "retrieval",
+        "status": "started",
+        "title": "Searching the selected manuals",
+        "input": {
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "question": "zzqvqxspork zznoframework zznonexistentfact"
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "5a544de1e42c",
+        "stage": "retrieval",
+        "status": "complete",
+        "title": "Retrieved 0 passages",
+        "duration_ms": 1.68,
+        "output": [],
+        "settings": {
+          "question": "zzqvqxspork zznoframework zznonexistentfact",
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "backend": "local",
+          "verify": true,
+          "collections": {
+            "django": "5.2.19"
+          },
+          "model": "qwen3-4b-instruct-2507-q4-k-m",
+          "candidate_limit": 30,
+          "context_chars_per_passage": 650,
+          "embedding_model": null,
+          "rrf_constant": null
+        },
+        "timings": {
+          "embedding_ms": 0.0,
+          "retrieval_ms": 1.68
+        },
+        "reference": null
+      },
+      {
+        "type": "stage",
+        "request_id": "5a544de1e42c",
+        "stage": "generation",
+        "status": "skipped",
+        "title": "No excerpts to send",
+        "duration_ms": 0.0,
+        "output": {
+          "response": {},
+          "draft": {
+            "claims": [],
+            "missing_information": "No matching excerpts were found in this manual."
+          }
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "5a544de1e42c",
+        "stage": "verification",
+        "status": "skipped",
+        "title": "No semantic check was needed",
+        "duration_ms": 0.0,
+        "output": {
+          "response": {},
+          "shown": [],
+          "flagged": []
+        }
+      },
+      {
+        "type": "result",
+        "request_id": "5a544de1e42c",
+        "duration_ms": 6.29,
+        "answer": {
+          "status": "insufficient_evidence",
+          "claims": [],
+          "issues": [],
+          "missing_information": "No matching excerpts were found in this manual.",
+          "verify": true,
+          "evidence": []
+        },
+        "settings": {
+          "question": "zzqvqxspork zznoframework zznonexistentfact",
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "backend": "local",
+          "verify": true,
+          "collections": {
+            "django": "5.2.19"
+          },
+          "model": "qwen3-4b-instruct-2507-q4-k-m",
+          "candidate_limit": 30,
+          "context_chars_per_passage": 650,
+          "embedding_model": null,
+          "rrf_constant": null
+        },
+        "timings": {
+          "embedding_ms": 0.0,
+          "retrieval_ms": 1.68,
+          "generation_ms": 0.0,
+          "verification_ms": 0.0
+        },
+        "reference": null
+      }
+    ],
+    "heartbeat_count": 0
+  }
+]

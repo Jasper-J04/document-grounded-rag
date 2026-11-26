@@ -1,0 +1,322 @@
+[
+  {
+    "url": "http://127.0.0.1:3000/api/ask",
+    "request": {
+      "question": "In Django 5.2.19, if two URL patterns both match an incoming request, which pattern wins and which request attribute does the URL dispatcher match against?",
+      "scope": "django",
+      "method": "bm25",
+      "top_k": 3,
+      "backend": "local",
+      "verify": true
+    },
+    "status": 200,
+    "content_type": "text/event-stream; charset=utf-8",
+    "browser_timing_ms": {
+      "startTime": 1795676640046.265,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 0.435,
+      "responseStart": 9.979,
+      "responseEnd": 107643.837
+    },
+    "events": [
+      {
+        "type": "stage",
+        "request_id": "7c84ef76a9ad",
+        "stage": "retrieval",
+        "status": "started",
+        "title": "Searching the selected manuals",
+        "input": {
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "question": "In Django 5.2.19, if two URL patterns both match an incoming request, which pattern wins and which request attribute does the URL dispatcher match against?"
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "7c84ef76a9ad",
+        "stage": "retrieval",
+        "status": "complete",
+        "title": "Retrieved 3 passages",
+        "duration_ms": 7.13,
+        "output": [
+          {
+            "evidence_id": "S1",
+            "rank": 1,
+            "score": 19.640956,
+            "id": "6508850620ad59732e7d",
+            "framework": "django",
+            "version": "5.2.19",
+            "path": "data/raw/django/5.2.19/docs/topics/http/urls.txt",
+            "section": "How Django processes a request",
+            "start_line": 38,
+            "end_line": 50,
+            "text": "   this is the value of the :setting:`ROOT_URLCONF` setting, but if the incoming\n   ``HttpRequest`` object has a :attr:`~django.http.HttpRequest.urlconf`\n   attribute (set by middleware), its value will be used in place of the\n   :setting:`ROOT_URLCONF` setting.\n\n#. Django loads that Python module and looks for the variable\n   ``urlpatterns``. This should be a :term:`sequence` of\n   :func:`django.urls.path` and/or :func:`django.urls.re_path` instances.\n\n#. Django runs through each URL pattern, in order, and stops at the first\n   one that matches the requested URL, matching against\n   :attr:`~django.http.HttpRequest.path_info`.\n",
+            "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/http/urls.txt#L38-L50",
+            "retrieved_start_line": 31,
+            "retrieved_end_line": 54
+          },
+          {
+            "evidence_id": "S2",
+            "rank": 2,
+            "score": 18.506732,
+            "id": "8719c192614a2e85e8f5",
+            "framework": "django",
+            "version": "5.2.19",
+            "path": "data/raw/django/5.2.19/docs/topics/http/urls.txt",
+            "section": "Example",
+            "start_line": 97,
+            "end_line": 109,
+            "text": "* A request to ``/articles/2005/03/`` would match the third entry in the\n  list. Django would call the function\n  ``views.month_archive(request, year=2005, month=3)``.\n\n* ``/articles/2003/`` would match the first pattern in the list, not the\n  second one, because the patterns are tested in order, and the first one\n  is the first test to pass. Feel free to exploit the ordering to insert\n  special cases like this. Here, Django would call the function\n  ``views.special_case_2003(request)``\n\n* ``/articles/2003`` would not match any of these patterns, because each\n  pattern requires that the URL end with a slash.\n",
+            "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/http/urls.txt#L97-L109",
+            "retrieved_start_line": 97,
+            "retrieved_end_line": 112
+          },
+          {
+            "evidence_id": "S3",
+            "rank": 3,
+            "score": 15.055883,
+            "id": "27bfcd1088bb2bf7966b",
+            "framework": "django",
+            "version": "5.2.19",
+            "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+            "section": "``LOGOUT_REDIRECT_URL``",
+            "start_line": 3100,
+            "end_line": 3112,
+            "text": "``LOGOUT_REDIRECT_URL``\n-----------------------\n\nDefault: ``None``\n\nThe URL or :ref:`named URL pattern <naming-url-patterns>` where requests are\nredirected after logout if :class:`~django.contrib.auth.views.LogoutView`\ndoesn't have a ``next_page`` attribute.\n\nIf ``None``, no redirect will be performed and the logout view will be\nrendered.\n\n.. setting:: PASSWORD_RESET_TIMEOUT",
+            "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L3100-L3112"
+          }
+        ],
+        "settings": {
+          "question": "In Django 5.2.19, if two URL patterns both match an incoming request, which pattern wins and which request attribute does the URL dispatcher match against?",
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "backend": "local",
+          "verify": true,
+          "collections": {
+            "django": "5.2.19"
+          },
+          "model": "qwen3-4b-instruct-2507-q4-k-m",
+          "candidate_limit": 30,
+          "context_chars_per_passage": 650,
+          "embedding_model": null,
+          "rrf_constant": null
+        },
+        "timings": {
+          "embedding_ms": 0.0,
+          "retrieval_ms": 7.13
+        },
+        "reference": null
+      },
+      {
+        "type": "stage",
+        "request_id": "7c84ef76a9ad",
+        "stage": "generation",
+        "status": "started",
+        "title": "Generating a cited draft",
+        "input": {
+          "backend": "local",
+          "model": "qwen3-4b-instruct-2507-q4-k-m",
+          "evidence_ids": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "7c84ef76a9ad",
+        "stage": "generation",
+        "status": "complete",
+        "title": "Draft received",
+        "duration_ms": 47773.4,
+        "output": {
+          "response": {
+            "model": "qwen3-4b-instruct-2507-q4-k-m",
+            "content": "{\"claims\":[{\"text\":\"In Django 5.2.19, if two URL patterns both match an incoming request, the first one that matches in order wins, and the URL dispatcher matches against :attr:`~django.http.HttpRequest.path_info`.\",\"evidence_ids\":[\"S1\"]},{\"text\":\"The matching is performed in order, with the first matching pattern being selected, as demonstrated by the example where ``/articles/2003/`` matches the first pattern in the list rather than a later one.\",\"evidence_ids\":[\"S2\"]}], \"missing_information\":\"\"}",
+            "finish_reason": "stop",
+            "prompt_tokens": 774,
+            "completion_tokens": 119,
+            "elapsed_ms": 47771.88
+          },
+          "draft": {
+            "claims": [
+              {
+                "text": "In Django 5.2.19, if two URL patterns both match an incoming request, the first one that matches in order wins, and the URL dispatcher matches against :attr:`~django.http.HttpRequest.path_info`.",
+                "evidence_ids": [
+                  "S1"
+                ]
+              },
+              {
+                "text": "The matching is performed in order, with the first matching pattern being selected, as demonstrated by the example where ``/articles/2003/`` matches the first pattern in the list rather than a later one.",
+                "evidence_ids": [
+                  "S2"
+                ]
+              }
+            ],
+            "missing_information": ""
+          }
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "7c84ef76a9ad",
+        "stage": "verification",
+        "status": "started",
+        "title": "Checking each claim against its citations",
+        "input": {
+          "backend": "local",
+          "claims": 2
+        }
+      },
+      {
+        "type": "stage",
+        "request_id": "7c84ef76a9ad",
+        "stage": "verification",
+        "status": "complete",
+        "title": "Claim checks complete",
+        "duration_ms": 59828.74,
+        "output": {
+          "response": {
+            "model": "qwen3-4b-instruct-2507-q4-k-m",
+            "content": "{\n  \"verdicts\": [\n    {\n      \"claim_id\": \"C1\",\n      \"status\": \"supported\",\n      \"reason\": \"Django checks patterns in order and stops at first match against path_info.\"\n    },\n    {\n      \"claim_id\": \"C2\",\n      \"status\": \"supported\",\n      \"reason\": \"Example shows first matching pattern in order is selected.\"\n    }\n  ]\n}",
+            "finish_reason": "stop",
+            "prompt_tokens": 709,
+            "completion_tokens": 87,
+            "elapsed_ms": 59826.98
+          },
+          "shown": [
+            {
+              "claim_id": "C1",
+              "text": "In Django 5.2.19, if two URL patterns both match an incoming request, the first one that matches in order wins, and the URL dispatcher matches against :attr:`~django.http.HttpRequest.path_info`.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "status": "supported",
+              "reason": "Django checks patterns in order and stops at first match against path_info."
+            },
+            {
+              "claim_id": "C2",
+              "text": "The matching is performed in order, with the first matching pattern being selected, as demonstrated by the example where ``/articles/2003/`` matches the first pattern in the list rather than a later one.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "status": "supported",
+              "reason": "Example shows first matching pattern in order is selected."
+            }
+          ],
+          "flagged": []
+        }
+      },
+      {
+        "type": "result",
+        "request_id": "7c84ef76a9ad",
+        "duration_ms": 107622.49,
+        "answer": {
+          "status": "answered",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "text": "In Django 5.2.19, if two URL patterns both match an incoming request, the first one that matches in order wins, and the URL dispatcher matches against :attr:`~django.http.HttpRequest.path_info`.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "status": "supported",
+              "reason": "Django checks patterns in order and stops at first match against path_info."
+            },
+            {
+              "claim_id": "C2",
+              "text": "The matching is performed in order, with the first matching pattern being selected, as demonstrated by the example where ``/articles/2003/`` matches the first pattern in the list rather than a later one.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "status": "supported",
+              "reason": "Example shows first matching pattern in order is selected."
+            }
+          ],
+          "issues": [],
+          "missing_information": "",
+          "verify": true,
+          "evidence": [
+            {
+              "evidence_id": "S1",
+              "rank": 1,
+              "score": 19.640956,
+              "id": "6508850620ad59732e7d",
+              "framework": "django",
+              "version": "5.2.19",
+              "path": "data/raw/django/5.2.19/docs/topics/http/urls.txt",
+              "section": "How Django processes a request",
+              "start_line": 38,
+              "end_line": 50,
+              "text": "   this is the value of the :setting:`ROOT_URLCONF` setting, but if the incoming\n   ``HttpRequest`` object has a :attr:`~django.http.HttpRequest.urlconf`\n   attribute (set by middleware), its value will be used in place of the\n   :setting:`ROOT_URLCONF` setting.\n\n#. Django loads that Python module and looks for the variable\n   ``urlpatterns``. This should be a :term:`sequence` of\n   :func:`django.urls.path` and/or :func:`django.urls.re_path` instances.\n\n#. Django runs through each URL pattern, in order, and stops at the first\n   one that matches the requested URL, matching against\n   :attr:`~django.http.HttpRequest.path_info`.\n",
+              "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/http/urls.txt#L38-L50",
+              "retrieved_start_line": 31,
+              "retrieved_end_line": 54
+            },
+            {
+              "evidence_id": "S2",
+              "rank": 2,
+              "score": 18.506732,
+              "id": "8719c192614a2e85e8f5",
+              "framework": "django",
+              "version": "5.2.19",
+              "path": "data/raw/django/5.2.19/docs/topics/http/urls.txt",
+              "section": "Example",
+              "start_line": 97,
+              "end_line": 109,
+              "text": "* A request to ``/articles/2005/03/`` would match the third entry in the\n  list. Django would call the function\n  ``views.month_archive(request, year=2005, month=3)``.\n\n* ``/articles/2003/`` would match the first pattern in the list, not the\n  second one, because the patterns are tested in order, and the first one\n  is the first test to pass. Feel free to exploit the ordering to insert\n  special cases like this. Here, Django would call the function\n  ``views.special_case_2003(request)``\n\n* ``/articles/2003`` would not match any of these patterns, because each\n  pattern requires that the URL end with a slash.\n",
+              "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/topics/http/urls.txt#L97-L109",
+              "retrieved_start_line": 97,
+              "retrieved_end_line": 112
+            },
+            {
+              "evidence_id": "S3",
+              "rank": 3,
+              "score": 15.055883,
+              "id": "27bfcd1088bb2bf7966b",
+              "framework": "django",
+              "version": "5.2.19",
+              "path": "data/raw/django/5.2.19/docs/ref/settings.txt",
+              "section": "``LOGOUT_REDIRECT_URL``",
+              "start_line": 3100,
+              "end_line": 3112,
+              "text": "``LOGOUT_REDIRECT_URL``\n-----------------------\n\nDefault: ``None``\n\nThe URL or :ref:`named URL pattern <naming-url-patterns>` where requests are\nredirected after logout if :class:`~django.contrib.auth.views.LogoutView`\ndoesn't have a ``next_page`` attribute.\n\nIf ``None``, no redirect will be performed and the logout view will be\nrendered.\n\n.. setting:: PASSWORD_RESET_TIMEOUT",
+              "source_url": "https://github.com/django/django/blob/060cd4ad20b532a8ba0a446130bebead23cba671/docs/ref/settings.txt#L3100-L3112"
+            }
+          ]
+        },
+        "settings": {
+          "question": "In Django 5.2.19, if two URL patterns both match an incoming request, which pattern wins and which request attribute does the URL dispatcher match against?",
+          "scope": "django",
+          "method": "bm25",
+          "top_k": 3,
+          "backend": "local",
+          "verify": true,
+          "collections": {
+            "django": "5.2.19"
+          },
+          "model": "qwen3-4b-instruct-2507-q4-k-m",
+          "candidate_limit": 30,
+          "context_chars_per_passage": 650,
+          "embedding_model": null,
+          "rrf_constant": null
+        },
+        "timings": {
+          "embedding_ms": 0.0,
+          "retrieval_ms": 7.13,
+          "generation_ms": 47773.4,
+          "verification_ms": 59828.74
+        },
+        "reference": null
+      }
+    ],
+    "heartbeat_count": 9
+  }
+]

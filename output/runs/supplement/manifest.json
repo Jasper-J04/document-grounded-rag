@@ -1,0 +1,95 @@
+{
+  "seed": 5701,
+  "selection": "first two of the benchmark's four reviewed cases per framework and category",
+  "qa_question_ids": [
+    "django-11",
+    "django-09",
+    "django-18",
+    "django-22",
+    "django-26",
+    "django-29",
+    "flask-13",
+    "flask-16",
+    "flask-17",
+    "flask-20",
+    "flask-30",
+    "flask-27"
+  ],
+  "review_question_ids": [
+    "django-11",
+    "django-09",
+    "django-04",
+    "django-16",
+    "django-18",
+    "django-22",
+    "django-21",
+    "django-19",
+    "django-26",
+    "django-29",
+    "django-25",
+    "django-27",
+    "flask-13",
+    "flask-16",
+    "flask-05",
+    "flask-10",
+    "flask-17",
+    "flask-20",
+    "flask-24",
+    "flask-21",
+    "flask-30",
+    "flask-27",
+    "flask-26",
+    "flask-29"
+  ],
+  "settings_measured_here": [
+    [
+      "bm25",
+      5
+    ],
+    [
+      "dense",
+      3
+    ],
+    [
+      "dense",
+      5
+    ],
+    [
+      "dense",
+      8
+    ],
+    [
+      "rrf",
+      5
+    ]
+  ],
+  "settings_from_formal_run": [
+    [
+      "bm25",
+      3
+    ],
+    [
+      "bm25",
+      8
+    ],
+    [
+      "rrf",
+      3
+    ],
+    [
+      "rrf",
+      8
+    ]
+  ],
+  "cross_retrieval_question_ids": [
+    "cross-01",
+    "cross-02",
+    "cross-03",
+    "cross-04",
+    "cross-05",
+    "cross-06",
+    "pilot-09"
+  ],
+  "qa_workers": 2,
+  "formal_manifest": "../formal/manifest.json"
+}
