@@ -12,6 +12,7 @@ from time import perf_counter
 
 import numpy as np
 
+from scripts._experiment_paths import DATA
 from scripts._lock import file_lock
 
 from .index import CANDIDATES, CORPUS, METHODS, ROOT, RRF_CONSTANT, TOP_K, CorpusIndex
@@ -332,7 +333,7 @@ def run(output: Path, dataset: Path, backend: str, retrieval_only: bool, workers
 
 def main():
     parser = argparse.ArgumentParser(description="Run reproducible retrieval and paired verification experiments.")
-    parser.add_argument("--output", type=Path, default=ROOT / "results" / "cpu-local")
+    parser.add_argument("--output", type=Path, help="Override the current batch's formal or pilot directory.")
     parser.add_argument("--backend", choices=("local", "hosted"), default="local")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--pilot", action="store_true")
@@ -342,6 +343,7 @@ def main():
     options = parser.parse_args()
     if options.workers < 1:
         parser.error("--workers must be greater than zero")
+    options.output = options.output or DATA / "runs" / ("pilot" if options.pilot else "formal")
     options.output.mkdir(parents=True, exist_ok=True)
     try:
         with file_lock(options.output / ".run.lock", wait=False):

@@ -1,13 +1,12 @@
 """Capture real Compare and local-chat requests through the Chromium UI."""
 
 import json
-from pathlib import Path
 import shutil
 
 from playwright.sync_api import expect, sync_playwright
 
 
-OUTPUT = Path(__file__).resolve().parents[1]
+from scripts._experiment_paths import DATA as OUTPUT
 BASE_URL = "http://127.0.0.1:3000"
 
 
@@ -107,6 +106,8 @@ def chat(page, responses):
 
 
 def main():
+    for directory in ("browser", "http"):
+        (OUTPUT / directory).mkdir(parents=True, exist_ok=True)
     responses, errors = [], []
     with sync_playwright() as tool:
         browser = tool.chromium.launch(executable_path=shutil.which("chromium"))

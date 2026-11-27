@@ -1,0 +1,36 @@
+{
+  "name": "rag-a3-poster-study",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/chivo": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/dm-serif-display": "^5.3.0",
+    "@fontsource/geist": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/public-sans": "^5.3.0",
+    "@fontsource/source-sans-3": "^5.3.1",
+    "@fontsource/work-sans": "^5.3.0",
+    "@tldraw/assets": "5.6.2",
+    "esbuild": "^0.27.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "tldraw": "^5.6.2"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

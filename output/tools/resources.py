@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 from time import sleep
 
+from scripts._experiment_paths import DATA
+
 
 def memory(pid):
     fields = {}
@@ -18,8 +20,8 @@ def memory(pid):
 
 def main(generator, embedding, web):
     cgroup = Path("/sys/fs/cgroup")
-    output = Path(__file__).resolve().parents[1]
-    with (output / "logs" / "resources.csv").open("w", newline="", encoding="utf-8") as file:
+    (DATA / "logs").mkdir(parents=True, exist_ok=True)
+    with (DATA / "logs" / "resources.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow([
             "utc", "cgroup_cpu_us", "cgroup_cpu_throttled_us", "cgroup_bytes", "cgroup_peak_bytes",
@@ -36,7 +38,7 @@ def main(generator, embedding, web):
                 datetime.now(timezone.utc).isoformat(timespec="seconds"), cpu["usage_usec"], cpu["throttled_usec"],
                 (cgroup / "memory.current").read_text().strip(), (cgroup / "memory.peak").read_text().strip(),
                 *(value for process in processes for value in process),
-                *(len(list((output / "runs" / group / ".cases").glob("*.json")))
+                *(len(list((DATA / "runs" / group / ".cases").glob("*.json")))
                   for group in ("formal", "pilot", "supplement")),
             ])
             file.flush()

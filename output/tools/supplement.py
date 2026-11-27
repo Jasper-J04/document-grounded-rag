@@ -2,7 +2,6 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from itertools import product
-from pathlib import Path
 from random import Random
 from time import perf_counter
 import argparse
@@ -19,7 +18,9 @@ from rag.reference import required_spans, span_count
 from scripts._lock import file_lock
 
 
-OUTPUT = Path(__file__).resolve().parents[1] / "runs" / "supplement"
+from scripts._experiment_paths import DATA
+
+OUTPUT = DATA / "runs" / "supplement"
 CATEGORIES = ("single_passage", "multi_passage", "insufficient_evidence")
 EXTRA_SETTINGS = tuple(setting for setting in product(METHODS, TOP_K) if setting not in MAIN_CONFIGS)
 

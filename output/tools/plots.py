@@ -3,7 +3,6 @@
 from datetime import datetime
 import csv
 import json
-from pathlib import Path
 
 import matplotlib
 
@@ -11,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-OUTPUT = Path(__file__).resolve().parents[1]
+from scripts._experiment_paths import DATA as OUTPUT
 FIGURES = OUTPUT / "figures"
 METHODS = {"bm25": ("BM25", "#2F5F9A"), "dense": ("Dense", "#C36228"), "rrf": ("Hybrid RRF", "#177D72")}
 UNCHECKED = "#A5BED6"

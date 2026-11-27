@@ -2,4 +2,4 @@
 data/** -text
 
 # Preserve PDF binary streams across platform-specific checkouts.
-output/pdf/**/*.pdf binary
+output/**/*.pdf binary

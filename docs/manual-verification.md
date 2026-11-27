@@ -23,13 +23,13 @@
 
 | 对照模式 | 载入后的设置 | 核对内容 |
 | --- | --- | --- |
-| Retrieval method | BM25 对 Hybrid RRF，均为 Top-k 3、核验关 | Django 模板题参考证据命中从 `0/1` 变为 `1/1`，RRF 的第 1 名原文支持 `{{ items.0 }}` 和 `{{ page.title }}`。 [截图](../results/comparison/retrieval-method.png) |
-| Top-k | Dense 3 对 Dense 8，核验关 | Flask 默认日志题在 Top-k 8 找到第 4 名的 `Basic Configuration`，正确引用请求外写入 `sys.stderr` 的原文。 [截图](../results/comparison/top-k.png) |
-| Evidence checking | BM25、Top-k 3，A 核验关，B 核验开 | 两列共享检索结果和草稿。观察展示陈述、冲突提示与核验耗时。典型实测中，B 将错误等同 `vary_on_headers("User-Agent")` 和 `vary_on_cookie` 的陈述标为冲突。 [截图](../results/comparison/evidence-checking.png) |
+| Retrieval method | BM25 对 Hybrid RRF，均为 Top-k 3、核验关 | Django 模板题参考证据命中从 `0/1` 变为 `1/1`，RRF 的第 1 名原文支持 `{{ items.0 }}` 和 `{{ page.title }}`。 [截图](../output/2026-11-24-initial-evaluation/data/comparison/retrieval-method.png) |
+| Top-k | Dense 3 对 Dense 8，核验关 | Flask 默认日志题在 Top-k 8 找到第 4 名的 `Basic Configuration`，正确引用请求外写入 `sys.stderr` 的原文。 [截图](../output/2026-11-24-initial-evaluation/data/comparison/top-k.png) |
+| Evidence checking | BM25、Top-k 3，A 核验关，B 核验开 | 两列共享检索结果和草稿。观察展示陈述、冲突提示与核验耗时。典型实测中，B 将错误等同 `vary_on_headers("User-Agent")` 和 `vary_on_cookie` 的陈述标为冲突。 [截图](../output/2026-11-24-initial-evaluation/data/comparison/evidence-checking.png) |
 
 ## 4. 验证证据不足与本地聊天
 
 1. 在 **Ask** 选 **Keyword · BM25**，提交 `zzqvqxspork zznoframework zznonexistentfact`。预期 Evidence 显示 **0 passages**，答案状态显示 **Insufficient evidence**。
 2. 在 **Debug → Local model chat** 打开新标签。先发送 `For this chat, the project codename is LANTERN-73. Reply only with the word Recorded.`，再发送 `What project codename did I ask you to remember? Reply with the codename only.`。预期看到流式回复，第二轮给出 `LANTERN-73`。点击 **Clear chat** 后，对话区恢复为空。
 
-在本机完成验收后，可回到一键启动的终端按 `Ctrl+C` 停止服务。每组对照的实测结果和原文核对见实验报告。 [实验与验收](evaluation.md#交互式对照验收)
+在本机完成验收后，可回到一键启动的终端按 `Ctrl+C` 停止服务。每组对照的实测结果和原文核对见实验报告。 [实验与验收](../output/2026-11-24-initial-evaluation/reports/evaluation.md#交互式对照验收)

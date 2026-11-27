@@ -4,7 +4,6 @@ from collections import Counter
 import csv
 from itertools import product
 import json
-from pathlib import Path
 from unittest.mock import patch
 
 from rag.benchmark import GOLD, MAIN_CONFIGS, PILOT, quantile, ratio, read_questions, write_json
@@ -13,7 +12,7 @@ from rag.pipeline import context_for
 from rag.reference import required_spans, span_count
 
 
-OUTPUT = Path(__file__).resolve().parents[1]
+from scripts._experiment_paths import DATA as OUTPUT
 RUNS = OUTPUT / "runs"
 METRICS = OUTPUT / "metrics"
 SETTINGS = tuple(product(METHODS, TOP_K))

@@ -24,4 +24,4 @@
 
 ## 正式题集
 
-`annotations/test.jsonl` 保存由 `gpt-6.2-sol` 标注的 66 道英文题。Django 与 Flask 各 30 道，每组含 16 道单段题、8 道多段题、6 道证据不足题。另有 6 道跨框架题。全部 111 处证据范围均与冻结文件逐行比对。试标和正式集分别运行。项目成员从两个框架各取 12 道正式题，评分表隐藏系统配置。 [正式题集](annotations/test.jsonl) · [匿名表](../results/cpu-local/blind-review.csv)
+`annotations/test.jsonl` 保存由 `gpt-6.2-sol` 标注的 66 道英文题。Django 与 Flask 各 30 道，每组含 16 道单段题、8 道多段题、6 道证据不足题。另有 6 道跨框架题。全部 111 处证据范围均与冻结文件逐行比对。试标和正式集分别运行。项目成员从两个框架各取 12 道正式题，评分表隐藏系统配置。 [正式题集](annotations/test.jsonl) · [匿名表](../output/2026-11-24-initial-evaluation/data/cpu-local/blind-review.csv)

@@ -59,7 +59,7 @@ uv run --locked --python 3.12 python -m rag serve --port 3000
 
 ### 对照检索与证据核验
 
-在 **Compare** 中选择 **Retrieval method**、**Top-k** 或 **Evidence checking**。输入同一个问题，或点击 **Load study question** 载入标注题，然后运行对比。前两种设置每次改变一个检索参数，核验对照复用同一组检索结果和同一份草稿。结果显示本次的配置、检索排名和分数、原文行号、引文、被标记的陈述及耗时。匹配标注题时，也会显示命中的参考证据范围。 [实测记录](docs/evaluation.md#交互式对照验收)
+在 **Compare** 中选择 **Retrieval method**、**Top-k** 或 **Evidence checking**。输入同一个问题，或点击 **Load study question** 载入标注题，然后运行对比。前两种设置每次改变一个检索参数，核验对照复用同一组检索结果和同一份草稿。结果显示本次的配置、检索排名和分数、原文行号、引文、被标记的陈述及耗时。匹配标注题时，也会显示命中的参考证据范围。 [实测记录](output/2026-11-24-initial-evaluation/reports/evaluation.md#交互式对照验收)
 
 ### 本地模型调试
 
@@ -86,22 +86,23 @@ uv run --locked --python 3.12 python -m unittest discover -s tests -v
 
 安装 Playwright 与 Chromium 后，可在服务空闲时运行 `python tests/browser_check.py`。浏览器复核截图保存在 `.rag/screenshots/`。
 
-正式实验使用同一检查点、两个推理槽位。先单独启动实验模型服务，再运行以下环境变量指向它的命令。线上问答服务仍可使用 8081。
+正式实验使用同一检查点、两个推理槽位。先单独启动实验模型服务，再运行以下环境变量指向它的命令。线上问答服务仍可使用 8081。每次独立复跑使用新的批次名。 [实验归档与完整复跑命令](output/README.md)
 
 ```sh
 .venv/bin/python scripts/local_model.py serve --port 8083 --slots 2
 ```
 
 ```sh
+export RAG_EXPERIMENT_DIR="$PWD/output/YYYY-MM-DD-cloud-rerun"
 RAG_LOCAL_BASE_URL=http://127.0.0.1:8083/v1 OPENBLAS_NUM_THREADS=1 \
-  .venv/bin/python -m rag.benchmark --workers 2 --output results/cpu-local
+  .venv/bin/python -m rag.benchmark --workers 2
 ```
 
-正式实验读取冻结的 60 道英文主测题和 6 道跨框架题。相同运行配置重复执行时会读取已完成的原子检查点。生成一次草稿后分别评估核验开关，结果记录证据范围、原稿、状态、用量和耗时。人审表使用匿名编号并隐藏实验配置。 [正式题集](data/annotations/test.jsonl) · [实验与验收](docs/evaluation.md)
+正式实验读取冻结的 60 道英文主测题和 6 道跨框架题。相同运行配置重复执行时会读取已完成的原子检查点。生成一次草稿后分别评估核验开关，结果记录证据范围、原稿、状态、用量和耗时。人审表使用匿名编号并隐藏实验配置。 [正式题集](data/annotations/test.jsonl) · [实验与验收](output/2026-11-24-initial-evaluation/reports/evaluation.md)
 
 使用相同实验服务可复跑 12 道试标题。
 
 ```sh
 RAG_LOCAL_BASE_URL=http://127.0.0.1:8083/v1 OPENBLAS_NUM_THREADS=1 \
-  .venv/bin/python -m rag.benchmark --pilot --workers 2 --output results/pilot-local
+  .venv/bin/python -m rag.benchmark --pilot --workers 2
 ```

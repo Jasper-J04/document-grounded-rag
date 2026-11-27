@@ -12,6 +12,8 @@ from rag.benchmark import GOLD, PILOT, read_questions, write_json
 from rag.index import ROOT, CorpusIndex
 from rag.models import configured_clients
 
+from scripts._experiment_paths import DATA
+
 
 def verify_snapshot(path):
     checksums = (path / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
@@ -23,6 +25,7 @@ def verify_snapshot(path):
 
 
 def main():
+    DATA.mkdir(parents=True, exist_ok=True)
     raw = ROOT / "data" / "raw"
     snapshots = {name: verify_snapshot(raw / name) for name in ("django/5.2.19", "flask/3.1.3")}
     clients, embedder = configured_clients()
@@ -49,7 +52,7 @@ def main():
                     "questions": len(rows), "by_category": dict(Counter(row["category"] for row in rows)),
                     "exact_evidence_quotes": sum(len(c["evidence"]) for row in rows for c in row["claims"]),
                 }
-            write_json(ROOT / "output" / "index-audit.json", {
+            write_json(DATA / "index-audit.json", {
                 "snapshot_checksums_verified": snapshots, "annotations_checked": checked,
                 "corpus_sha256": fresh.fingerprint, "collections": fresh.collections,
                 "passages": dict(Counter(chunk.framework for chunk in fresh.chunks.values())),

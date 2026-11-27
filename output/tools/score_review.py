@@ -8,6 +8,7 @@ import json
 
 from rag.benchmark import GOLD, MAIN_CONFIGS, ratio, read_questions, write_json
 from rag.index import ROOT, CorpusIndex
+from scripts._experiment_paths import OUTPUT_ROOT
 
 from .metrics import OUTPUT, RUNS, VIEWS, jsonl, key, write_table
 from .supplement import cohorts
@@ -55,7 +56,7 @@ def review_items(pairs):
 def pairs_available(include_historical):
     pairs = {}
     if include_historical:
-        pairs.update((key(row), row) for row in jsonl(ROOT / "results" / "cpu-local" / "paired.jsonl"))
+        pairs.update((key(row), row) for row in jsonl(OUTPUT_ROOT / "2026-11-24-initial-evaluation" / "data" / "cpu-local" / "paired.jsonl"))
     for folder in (RUNS / "formal", RUNS / "supplement"):
         joined = folder / "paired.jsonl"
         if joined.is_file():
