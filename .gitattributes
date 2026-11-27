@@ -1,2 +1,5 @@
 # Preserve the byte-verified document snapshots and frozen evaluation inputs.
 data/** -text
+
+# Preserve PDF binary streams across platform-specific checkouts.
+output/pdf/**/*.pdf binary
