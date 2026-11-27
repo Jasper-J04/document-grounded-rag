@@ -4,7 +4,7 @@
 
 | 文件或目录 | 内容 |
 | --- | --- |
-| [中文实验报告 PDF](pdf/rag-evidence-experiment-report-zh.pdf) | 与海报共用同一批复跑数据，含系统架构、实验设计、逐配置图表、实测截图与结论 |
+| 实验报告 · [中文 PDF](pdf/rag-evidence-experiment-report-zh.pdf) · [English PDF](pdf/rag-evidence-experiment-report-en.pdf) | 两版与海报共用同一批复跑数据，含系统架构、实验设计、逐配置图表、实测截图与结论 |
 | [运行环境](run-environment.json) | 应用提交、模型摘要、服务状态、CPU 配额、推理参数和提示词 |
 | [索引重建](index-audit.json) | 官方快照校验、题集引文校验、全新稀疏与稠密索引的重建时间和向量差异 |
 | [正式实验](runs/formal/) · [试标实验](runs/pilot/) · [补充实验](runs/supplement/) | 检索排名及分数、原文坐标、原稿、核验判定、开关两侧结果、阶段用量和失败记录 |
