@@ -1,0 +1,50 @@
+% Build with tectonic grounded-qa.tex (or XeLaTeX).
+\documentclass{article}
+\usepackage[paperwidth=841mm,paperheight=594mm,margin=28mm]{geometry}
+\usepackage{xcolor,fontspec}
+\setsansfont{Arial}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\definecolor{ink}{HTML}{172F38}
+\definecolor{sea}{HTML}{006A66}
+\definecolor{paper}{HTML}{FAF8F1}
+\pagecolor{paper}\color{ink}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\sectionhead}[1]{{\color{sea}\bfseries\sizeat{46}{52}#1\par}\vspace{6mm}}
+\newcommand{\entry}[2]{\par\vspace{6mm}{\bfseries\sizeat{38}{45}#1\par}\vspace{1mm}#2\par}
+\begin{document}
+{\sizeat{23}{29}\bfseries THE CHINESE UNIVERSITY OF HONG KONG \hfill AIMS5701 \quad / \quad PROJECT PROPOSAL\par}
+\vspace{5mm}\hrule height 2pt\vspace{9mm}
+{\sizeat{83}{92}\bfseries Grounded QA\par}
+{\sizeat{40}{48}Building a question-answering system from two web framework manuals\par}
+\vspace{9mm}
+{\setlength{\fboxsep}{6mm}\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\color{white}\sizeat{36}{44}
+Versioned manuals \quad $\longrightarrow$ \quad Ranked passages \quad $\longrightarrow$ \quad Cited draft \quad $\longrightarrow$ \quad Claim check}}}
+\vspace{10mm}
+
+\noindent\begin{minipage}[t]{.455\linewidth}\raggedright
+\sectionhead{Data sources}
+\sizeat{36}{44}
+Our reference collection draws on the official English documentation in the Django and Flask source repositories.
+\entry{Which documents enter the index?}{
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+Release & Files & Selected\\ \hline
+Django 5.2.19 & 656 & 24\\
+Flask 3.1.3 & 76 & 23\\
+\end{tabular*}}
+\entry{How can a reader trace a citation?}{Each of the 47 selected chapters comes from a fixed release. A retrieved passage carries its repository path and original line range, so a reader can inspect the exact wording.}
+\entry{Where do the questions come from?}{The evaluation set contains 66 English questions annotated by a language model against the manuals: 30 per framework and 6 spanning both. It includes questions with insufficient evidence.}
+\vspace{5mm}{\color{sea}\sizeat{27}{32}Source repositories: github.com/django/django\\and github.com/pallets/flask\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.505\linewidth}\raggedright
+\sectionhead{Model architecture}
+\sizeat{36}{44}
+We propose retrieval-augmented generation (RAG): the model receives excerpts from the selected manual alongside the question.
+\entry{Retrieve \quad BM25 + Nomic Embed Text v1.5}{BM25 matches exact terms such as API names. Nomic encodes questions and passages as vectors to match related wording. Reciprocal rank fusion combines the two rankings when hybrid search is selected.}
+\entry{Generate \quad Qwen3-4B-Instruct-2507}{The instruction model drafts an answer from the retrieved passages and cites them by ID. The Q4\_K\_M quantized weights keep memory requirements manageable for local CPU inference with llama.cpp.}
+\entry{Verify \quad A second pass over the evidence}{The system checks citation IDs and source locations. The model then compares individual claims with their cited text. Unsupported claims can be withheld, and missing evidence can lead to an insufficient-evidence response.}
+\end{minipage}
+\vfill\hrule height 2pt\vspace{5mm}
+{\sizeat{24}{30}\bfseries WANG yuan \normalfont 1155263132 \hfill\bfseries JIN Yupeng \normalfont 1155264846 \hfill\bfseries ZHANG Hongqin \normalfont 1155263110\par}
+\end{document}
+
