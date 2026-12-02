@@ -1,0 +1,62 @@
+% Compile with Tectonic or XeLaTeX. Coordinates are in millimetres from the top left.
+\documentclass{article}
+\usepackage[paperwidth=900mm,paperheight=1200mm,margin=0pt]{geometry}
+\usepackage{xcolor,fontspec}
+\setmainfont{Georgia}
+\setsansfont{Segoe UI}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\definecolor{navy}{HTML}{18466A}\definecolor{teal}{HTML}{117790}
+\definecolor{pale}{HTML}{D8EAF0}\definecolor{ink}{HTML}{162D40}
+\color{ink}\setlength{\unitlength}{1mm}
+\newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\block}[4]{\put(#1,-#2){\makebox(0,0)[lt]{\parbox[t]{#3mm}{\raggedright #4}}}}
+\newcommand{\fillbox}[5]{\put(#1,-#2){\color{#5}\rule[-#4mm]{#3mm}{#4mm}}}
+\newcommand{\sectionband}[3]{\fillbox{#1}{#2}{416}{24}{teal}\block{\the\numexpr#1+6\relax}{\the\numexpr#2+3\relax}{405}{\color{white}\sffamily\bfseries\fs{39}{47}#3}}
+\newcommand{\bodytext}{\fs{47}{56}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{navy}#1}}
+\begin{document}
+\noindent\begin{picture}(0,0)
+\fillbox{0}{0}{900}{160}{navy}
+\block{24}{13}{850}{\color{white}\sffamily\fs{32}{39}THE CHINESE UNIVERSITY OF HONG KONG \hfill AIMS5701}
+\block{23}{38}{850}{\color{white}\sffamily\bfseries\fs{92}{100}Grounded QA}
+\block{25}{89}{850}{\color{white}\sffamily\fs{47}{58}Evidence-based answers from the Django and Flask manuals}
+\block{25}{130}{850}{\color{white}\sffamily\fs{32}{39}WANG yuan \enspace 1155263132 \hfill JIN Yupeng \enspace 1155264846 \hfill ZHANG Hongqin \enspace 1155263110}
+\fillbox{24}{182}{416}{181}{pale}
+\block{34}{193}{395}{\sffamily\bfseries\color{navy}\fs{40}{48}01 \quad Project proposal}
+\block{34}{223}{392}{\bodytext How can a reader tell whether an AI answer follows from a software manual? We propose retrieving version-specific passages, citing them in a draft and checking each claim against its source.}
+\block{34}{321}{392}{\sffamily\bfseries\color{teal}\fs{34}{40}QUESTION \quad $\rightarrow$ \quad PASSAGE \quad $\rightarrow$ \quad CLAIM}
+\sectionband{24}{380}{02 \quad Source collection}
+\block{25}{417}{412}{\bodytext The corpus draws on the official English documentation in two source repositories. The snapshots preserve the original reStructuredText files. The index covers selected chapters on topics such as templates, caching and logging.}
+\block{25}{527}{409}{\sffamily\fs{42}{54}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\bfseries Release &\bfseries Files &\bfseries Chapters\\\hline Django 5.2.19 &656&24\\ Flask 3.1.3 &76&23\end{tabular*}}
+\block{25}{600}{413}{\bodytext\lead{47 chapters, 1,350 passages.} Each passage retains the framework, release, file path and original line range. A citation can link directly to the corresponding lines in the frozen source. SHA-256 checksums let us verify the files against the archived snapshots.}
+\sectionband{24}{713}{03 \quad Question set}
+\block{25}{751}{412}{\bodytext\lead{66 English questions.} A language model annotated 30 questions for each framework and six that span both manuals.}
+\block{25}{823}{412}{\bodytext \lead{Inside each 30-question set}\par\smallskip
+{\sffamily\fs{38}{50}\begin{tabular}{@{}ll}16 \quad Single passage &\color{teal}\rule{144mm}{3mm}\\8 \quad Multiple passages &\color{teal}\rule{72mm}{3mm}\\6 \quad Insufficient evidence &\color{teal}\rule{54mm}{3mm}\end{tabular}}}
+\block{25}{910}{412}{\bodytext\lead{Evidence target.} For answerable questions, the reference pairs each factual statement with a source excerpt and line numbers. Across the full set, 111 annotated ranges identify where to look. Cross-framework questions require the reader to track which manual supports each claim.}
+\block{25}{1042}{412}{\bodytext\lead{What counts as a hit?} A retrieved passage may mention the right topic. To count as evidence, the retrieved text must cover the annotated source lines. For a multi-passage answer, several excerpts may together supply the required evidence.}
+\sectionband{460}{182}{04 \quad Retrieval design}
+\block{461}{219}{413}{\bodytext\lead{BM25} ranks passages by word matches. It suits questions that name an API or setting exactly. A query containing vary\_on\_cookie gives the retriever a distinctive term to match.}
+\block{461}{300}{413}{\bodytext\lead{Nomic Embed Text v1.5} encodes passages and questions as vectors. This lets a paraphrased question match related wording in the manual. Separate query and document prefixes identify their roles.}
+\block{461}{384}{413}{\bodytext\lead{Hybrid search} combines the two ranked lists using reciprocal rank fusion, so a passage can surface through either search method. Comparing the top 3, 5 or 8 passages tests how much evidence fits in the prompt.}
+\block{461}{475}{413}{\bodytext\lead{Controlled comparison.} Fix the question and passage limit to compare methods. Then hold the method fixed and vary the limit.}
+\sectionband{460}{558}{05 \quad Generation and verification}
+\block{461}{594}{413}{\bodytext\lead{Qwen3-4B-Instruct-2507} drafts an answer from the selected excerpts and cites passage IDs. Quantized Q4\_K\_M weights make local CPU inference practical with llama.cpp. The draft links each factual statement to the excerpt it uses.}
+\block{461}{696}{413}{\bodytext\lead{Two local services.} Nomic embeds the corpus once and each question on demand. Qwen receives the question and excerpts within an 8,192-token context. This separates search from the slower work of generating text.}
+\block{461}{797}{413}{\bodytext\lead{Claim check.} After validating citation IDs, a second model pass checks whether each cited passage supports the claim. Unsupported claims can be withheld. Comparing the same draft before and after checking isolates the effect of verification.}
+\block{461}{903}{413}{\bodytext\lead{Coverage gap.} A checker can flag a mix-up between Cookie and User-Agent headers. It can still miss a required middleware step if the draft never mentions it.}
+\fillbox{460}{987}{416}{168}{pale}
+\block{470}{998}{394}{\sffamily\bfseries\color{navy}\fs{38}{46}06 \quad An example from Django}
+\block{470}{1029}{392}{\fs{44}{53}How do I access the first item in a template list? A draft might suggest \texttt{\{\{ items.0 \}\}}. The reader can check numeric index lookup in the manual's \emph{Variables} section.}
+\block{470}{1100}{391}{\sffamily\bfseries\color{navy}\fs{36}{43}Manual example \quad \texttt{\{\{ my\_list.0 \}\}}}
+\block{470}{1126}{392}{\sffamily\color{teal}\fs{32}{38}Django 5.2.19 \quad docs/topics/templates.txt, lines 89--97}
+\fillbox{0}{1172}{900}{28}{navy}
+\block{24}{1175}{852}{\color{white}\sffamily\fs{30}{37}Official sources \quad github.com/django/django \qquad github.com/pallets/flask}
+\end{picture}
+\end{document}
+
+
+
+
+
+
