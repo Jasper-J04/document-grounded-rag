@@ -88,16 +88,18 @@ function comparisonRequests(factor) {
   return [a, b];
 }
 
-function newCompareRun(side, openEvidence) {
+function newCompareRun(side, request, paired) {
   const element = $("compare-run-template").content.firstElementChild.cloneNode(true);
   element.id = "compare-run-" + side.toLowerCase();
   element.querySelector("h3").textContent = "Run " + side;
   const status = element.querySelector(".compare-run-state");
+  status.setAttribute("aria-label", "Run " + side);
   status.textContent = "Waiting";
   const evidence = element.querySelector(".compare-evidence");
-  evidence.open = openEvidence;
+  evidence.open = !paired;
+  const pipeline = createPipeline(element.querySelector(".pipeline"), request);
   $("compare-runs").append(element);
-  return {element, status, evidence, prefix: `run-${side}-evidence-`, passages: null, complete: false};
+  return {element, status, evidence, pipeline, prefix: `run-${side}-evidence-`, passages: null, complete: false};
 }
 
 function showReference(reference) {
@@ -136,6 +138,8 @@ function showCompareMeasures(run, event) {
 }
 
 function receiveCompareEvent(run, event) {
+  run.pipeline(event);
+  if (event.stage === "generation" && event.output?.draft) run.draft = event.output.draft;
   if (event.type === "stage" && event.status === "started") run.status.textContent = event.title + "…";
   if (event.type === "stage" && event.stage === "retrieval" && event.status === "complete") {
     run.passages = event.output;
@@ -148,6 +152,7 @@ function receiveCompareEvent(run, event) {
     run.status.textContent = "Evidence retrieved";
   }
   if (event.type === "baseline" || event.type === "result") {
+    run.answer = event.answer;
     const content = run.element.querySelector(".compare-run-answer");
     content.hidden = false;
     renderClaims(content, event.answer, run.prefix);
@@ -201,12 +206,18 @@ async function runComparison(event) {
   $("compare-ran-question").textContent = requestA.question;
   $("compare-reference").hidden = true;
   $("compare-overlap").hidden = true;
+  $("compare-diff").hidden = true;
+  $("compare-diff").replaceChildren();
   $("compare-runs").replaceChildren();
   $("compare-results").hidden = false;
-  const a = newCompareRun("A", !paired);
-  const b = newCompareRun("B", !paired);
+  const a = newCompareRun("A", requestA, paired);
+  const b = newCompareRun("B", requestB, paired);
   const receive = (run, payload) => {
     receiveCompareEvent(run, payload);
+    if (payload.type === "result") {
+      const target = paired ? $("compare-diff") : run.element.querySelector(".compare-run-diff");
+      renderAnswerDiff(target, run.draft, run.answer, run.prefix, paired ? a.answer : null);
+    }
     showOverlap(a, b, paired);
   };
 
@@ -226,7 +237,7 @@ async function runComparison(event) {
         } else if (!a.complete && payload.type === "stage") {
           if (payload.stage === "retrieval" && payload.status === "complete") {
             receive(a, {...payload, settings: {...payload.settings, verify: false}});
-          } else if (payload.status === "started") {
+          } else {
             receive(a, payload);
           }
           receive(b, payload);

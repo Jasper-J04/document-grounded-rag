@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const tabs = ["ask", "compare", "debug"];
+const tabs = ["ask", "compare", "experiments", "debug"];
 const stages = {request: "Request", embedding: "Embedding", retrieval: "Retrieval", generation: "Generation", verification: "Verification"};
 const methodNames = {bm25: "BM25", dense: "Dense", rrf: "Hybrid RRF"};
 const scoreNames = {bm25: "BM25", dense: "Cosine", rrf: "RRF"};
@@ -23,6 +23,7 @@ function selectTab(name, focus = false) {
     $(tab + "-panel").hidden = !current;
   }
   if (focus) $(name + "-tab").focus();
+  if (name === "experiments") loadExperiments();
 }
 
 for (const [index, tab] of tabs.entries()) {
@@ -82,7 +83,7 @@ function renderPassages(target, sources, method, prefix) {
     link.href = source.source_url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    item.append(summary, excerpt, link);
+    item.append(summary, excerpt, inspectorButton(source, method), link);
     if (source.retrieved_start_line !== undefined) {
       item.append(node("p", "source-meta", `Full retrieved span L${source.retrieved_start_line}–${source.retrieved_end_line}`));
     }
@@ -156,8 +157,21 @@ function renderAnswer(event) {
   const answer = event.answer;
   setAnswerState(`${answerLabel(answer)} · ${durationLabel(event.duration_ms)}`, answer.status);
   renderClaims($("answer-content"), answer, "evidence-");
-  renderSources(answer.evidence, event.settings, event.timings);
+  // Keep any passages the reader has opened during generation in place.
+  const draft = state.events.find((item) => item.stage === "generation" && item.output?.draft)?.output.draft;
+  renderAnswerDiff($("answer-diff"), draft, answer, "evidence-");
 }
+
+function inspectEvent(index) {
+  state.follow = false;
+  $("follow").hidden = false;
+  selectTab("debug");
+  selectEvent(index);
+  $("trace-list").children[index].focus();
+}
+
+createPipeline($("ask-pipeline"), null, inspectEvent);
+createPipeline($("debug-pipeline"), null, inspectEvent);
 
 function selectEvent(index) {
   state.selected = index;
@@ -180,16 +194,15 @@ function addEvent(event) {
   body.append(title, node("span", "trace-meta", label));
   const delay = Number.isFinite(event.duration_ms) ? Math.round(event.duration_ms) + " ms" : "—";
   line.append(node("span", "status-dot"), body, node("span", "trace-ms", delay));
-  line.addEventListener("click", () => {
-    state.follow = false;
-    $("follow").hidden = false;
-    selectEvent(index);
-  });
+  line.addEventListener("click", () => inspectEvent(index));
   $("trace-list").append(line);
   $("event-count").hidden = false;
   $("event-count").textContent = String(state.events.length);
   if (state.follow) selectEvent(index);
-  if (event.stage === "retrieval" && event.status === "complete") renderSources(event.output, event.settings, event.timings);
+  if (event.stage === "retrieval" && event.status === "complete") {
+    renderSources(event.output, event.settings, event.timings);
+    if (event.output.length) $("answer-content").textContent = "You can inspect the passages while the answer is being prepared.";
+  }
   if (event.status === "started") setAnswerState(event.title + "…", "loading");
 }
 
@@ -254,21 +267,32 @@ async function ask(event) {
   $("submit").disabled = true;
   $("submit").textContent = "Working…";
   $("examples").hidden = true;
+  $("answer-diff").hidden = true;
+  $("answer-diff").replaceChildren();
   $("answer-content").replaceChildren(node("p", "", "Waiting for the services to respond."));
   setAnswerState("Starting request…", "loading");
   clearTrace();
   renderSources([]);
+  $("sources").firstChild.textContent = "Waiting for retrieval…";
+  const pipeline = createPipeline($("ask-pipeline"), request, inspectEvent);
+  const debug = createPipeline($("debug-pipeline"), request, inspectEvent);
+  function receive(payload) {
+    pipeline(payload, state.events.length);
+    debug(payload, state.events.length);
+    if (payload.type === "stage") addEvent(payload);
+    if (payload.type === "result") {
+      renderAnswer(payload);
+      $("trace-state").textContent = "Complete";
+    }
+    if (payload.type === "error") {
+      if ($("retrieval-settings").hidden) $("sources").firstChild.textContent = "Retrieval did not complete.";
+      displayError(payload.message);
+    }
+  }
   try {
-    await streamAsk(request, (payload) => {
-      if (payload.type === "stage") addEvent(payload);
-      if (payload.type === "result") {
-        renderAnswer(payload);
-        $("trace-state").textContent = "Complete";
-      }
-      if (payload.type === "error") displayError(payload.message);
-    });
+    await streamAsk(request, receive);
   } catch (error) {
-    displayError(error.message || "Please retry the request.");
+    receive({type: "error", message: error.message || "Please retry the request."});
   } finally {
     state.busy = false;
     $("submit").disabled = false;

@@ -6,8 +6,16 @@
   <meta name="theme-color" content="#f6f7f3">
   <title>Grounded QA · Django and Flask</title>
   <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/pipeline.css">
+  <link rel="stylesheet" href="/assets/inspector.css">
+  <link rel="stylesheet" href="/assets/diff.css">
+  <link rel="stylesheet" href="/assets/experiments.css">
+  <script src="/assets/pipeline.js" defer></script>
+  <script src="/assets/inspector.js" defer></script>
+  <script src="/assets/diff.js" defer></script>
   <script src="/assets/app.js" defer></script>
   <script src="/assets/compare.js" defer></script>
+  <script src="/assets/experiments.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -19,7 +27,8 @@
       <nav class="tabs" role="tablist" aria-label="Workspace">
         <button type="button" role="tab" id="ask-tab" aria-controls="ask-panel" aria-selected="true">Ask</button>
         <button type="button" role="tab" id="compare-tab" aria-controls="compare-panel" aria-selected="false" tabindex="-1">Compare</button>
-        <button type="button" role="tab" id="debug-tab" aria-controls="debug-panel" aria-selected="false" tabindex="-1">Debug <span id="event-count" hidden>0</span></button>
+        <button type="button" role="tab" id="experiments-tab" aria-controls="experiments-panel" aria-selected="false" tabindex="-1">Experiments</button>
+        <button type="button" role="tab" id="debug-tab" aria-controls="debug-panel" aria-selected="false" tabindex="-1">Debug <span id="event-count" aria-hidden="true" hidden>0</span></button>
       </nav>
       <div class="service-status" id="service-status" data-state="loading"><span class="status-dot"></span><span>Checking model</span></div>
     </div>
@@ -78,6 +87,7 @@
               <span id="answer-state" class="answer-state" aria-live="polite"></span>
             </div>
             <div id="answer-content"></div>
+            <div id="answer-diff" hidden></div>
           </section>
 
           <section id="examples" class="examples" aria-labelledby="example-heading">
@@ -90,18 +100,21 @@
           </section>
         </div>
 
-        <aside id="evidence-panel" class="panel evidence-panel" aria-labelledby="evidence-heading">
-          <div class="panel-heading">
-            <h2 id="evidence-heading">Evidence</h2>
-            <span class="count" id="source-count">0 passages</span>
-          </div>
-          <div id="retrieval-settings" class="retrieval-settings" hidden></div>
-          <div id="sources">
-            <div class="evidence-empty">
-              <span aria-hidden="true">§</span>
-              <p>Retrieved passages and their original line links will appear here.</p>
+        <aside class="source-column">
+          <section id="ask-pipeline" class="panel pipeline" aria-label="Ask pipeline"></section>
+          <section id="evidence-panel" class="panel evidence-panel" aria-labelledby="evidence-heading">
+            <div class="panel-heading">
+              <h2 id="evidence-heading">Evidence</h2>
+              <span class="count" id="source-count">0 passages</span>
             </div>
-          </div>
+            <div id="retrieval-settings" class="retrieval-settings" hidden></div>
+            <div id="sources">
+              <div class="evidence-empty">
+                <span aria-hidden="true">§</span>
+                <p>Inspect retrieved passages alongside the exact lines used by the model.</p>
+              </div>
+            </div>
+          </section>
         </aside>
       </div>
     </section>
@@ -160,14 +173,17 @@
           <summary id="compare-reference-label">Annotated reference</summary>
           <p id="compare-reference-answer"></p>
         </details>
+        <div id="compare-diff" hidden></div>
         <div class="compare-grid" id="compare-runs"></div>
       </section>
       <template id="compare-run-template">
         <article class="panel compare-run">
-          <div class="panel-heading"><h3></h3><span class="answer-state compare-run-state"></span></div>
+          <div class="panel-heading"><h3></h3><span class="answer-state compare-run-state" role="status"></span></div>
+          <div class="pipeline"></div>
           <div class="retrieval-settings compare-run-settings" hidden></div>
           <dl class="compare-measures" hidden></dl>
           <div class="compare-run-answer" hidden></div>
+          <div class="compare-run-diff" hidden></div>
           <details class="compare-evidence" hidden>
             <summary></summary>
             <div class="compare-sources"></div>
@@ -176,12 +192,15 @@
       </template>
     </section>
 
+    <section id="experiments-panel" role="tabpanel" aria-labelledby="experiments-tab" hidden></section>
+
     <section id="debug-panel" role="tabpanel" aria-labelledby="debug-tab" hidden>
       <div class="page-title">
         <h1>Request debug.</h1>
         <p>Inspect live retrieval, generation and verification events for the current question.</p>
         <a class="text-button debug-tool" href="/chat" target="_blank" rel="noopener" aria-label="Local model chat (opens in a new tab)">Local model chat <span aria-hidden="true">↗</span></a>
       </div>
+      <section id="debug-pipeline" class="panel pipeline" aria-label="Ask pipeline"></section>
       <div class="debug-grid">
         <section class="panel trace" aria-labelledby="trace-heading">
           <div class="panel-heading"><h2 id="trace-heading">Timeline</h2><span class="count" id="trace-state" aria-live="polite">Idle</span></div>

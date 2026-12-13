@@ -1,0 +1,28 @@
+.inspect-evidence { margin-right: 12px; padding: 5px 10px; border-radius: 6px; background: var(--green-soft); }
+.inspect-evidence:hover { background: #cee4d6; }
+#evidence-inspector {
+  width: min(1180px, 95vw); max-height: 92dvh; padding: 0; border: 0;
+  border-radius: var(--radius); color: var(--ink); background: var(--surface);
+  box-shadow: 0 20px 65px #142c2540; overscroll-behavior: contain;
+}
+#evidence-inspector::backdrop { background: #11282080; }
+#evidence-inspector .panel-heading { position: sticky; top: 0; z-index: 1; background: var(--surface); padding-block: 12px; }
+.inspector-meta { padding: 16px 20px 0; font-size: 14px; overflow-wrap: anywhere; }
+.inspector-meta p, .inspector-status { font-size: 13px; color: var(--muted); }
+.inspector-meta p { margin-top: 4px; }
+.inspector-meta code { font: 12px var(--mono); }
+.inspector-status { margin: 12px 20px; }
+.inspector-panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0 20px 20px; }
+.context-pane { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.context-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 9px 13px; background: var(--background); border-bottom: 1px solid var(--line); }
+.context-heading h3 { margin: 0; font-size: 13px; }
+.context-heading a { font: 12px var(--mono); text-underline-offset: 3px; }
+.context-lines { position: relative; margin: 0; padding: 8px 0; max-height: 52dvh; overflow: auto; font: 12px/1.65 var(--mono); }
+#evidence-inspector .context-lines:focus-visible { outline-offset: -3px; }
+.inspector-line { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); padding-right: 9px; }
+.inspector-line::before { content: attr(data-line); color: var(--muted-soft); text-align: right; margin-right: 12px; user-select: none; }
+.inspector-line[data-included="true"] { background: var(--green-soft); box-shadow: inset 3px 0 var(--green); }
+@media (max-width: 760px) {
+  .inspector-panes { grid-template-columns: minmax(0, 1fr); padding: 0 10px 10px; }
+  .context-lines { max-height: 32dvh; font-size: 11px; }
+}

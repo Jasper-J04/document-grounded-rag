@@ -1,0 +1,52 @@
+.experiment-filters {
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: 16px 20px;
+  gap: 16px;
+}
+.experiment-stats { margin: 13px 2px 18px; color: var(--muted); font-size: 13px; }
+.experiment-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.experiment-chart .panel-heading { flex-wrap: wrap; }
+.experiment-chart label { font-size: 0; }
+.experiment-chart select {
+  padding: 7px 10px;
+  color: var(--green-strong);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--green-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.experiment-note { padding: 16px 20px 0; color: var(--muted); font-size: 13px; }
+.experiment-bars { padding: 12px 20px 20px; }
+.experiment-bar {
+  display: grid;
+  grid-template-columns: 94px 32px minmax(0, 1fr) 75px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  font-size: 12px;
+  font-weight: 650;
+}
+.experiment-bar:not(:first-child).group-start { border-top: 1px solid var(--line); margin-top: 7px; padding-top: 14px; }
+.experiment-bar:not(.group-start) > span:first-child { opacity: 0; }
+.experiment-track { height: 12px; background: #eff3ee; border-radius: 3px; overflow: hidden; }
+.experiment-track span { display: block; height: 100%; background: var(--green); border-radius: inherit; }
+.experiment-bar[data-setting="unchecked"] .experiment-track span { background: #bd824c; }
+.experiment-setting, .experiment-k { font: 12px/1.5 var(--mono); color: var(--muted); }
+.experiment-bar[data-setting="checked"] .experiment-setting { color: var(--green); }
+.experiment-bar[data-setting="unchecked"] .experiment-setting { color: var(--warn); }
+.experiment-value { text-align: right; font: 12px/1.5 var(--mono); }
+.experiment-source { margin: 16px 2px 0; color: var(--muted); font: 11px/1.6 var(--mono); overflow-wrap: anywhere; }
+
+@media (max-width: 925px) {
+  .experiment-charts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 575px) {
+  .experiment-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 9px; }
+  .experiment-filters label:first-child { grid-column: 1 / -1; }
+  .experiment-chart .panel-heading { padding: 12px; }
+  .experiment-note { padding: 12px 12px 0; }
+  .experiment-bars { padding: 8px 12px 12px; }
+  .experiment-bar { grid-template-columns: 86px 25px minmax(0, 1fr) 69px; gap: 5px; font-size: 11px; }
+  .experiment-value, .experiment-setting, .experiment-k { font-size: 11px; }
+}

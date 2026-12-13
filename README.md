@@ -52,14 +52,18 @@ uv run --locked --python 3.12 python -m rag serve --port 3000
 
 ## 使用
 
-1. 在 Ask 选择 Django、Flask 或 Both manuals，填写英文问题，也可从建议问题开始。
-2. 点击 **Ask with evidence**。展开 Evidence 中的片段，或从回答点击证据编号。Open 链接定位到固定上游提交的原文行。
-3. 发出请求后切到 **Debug**，在 Timeline 查看开始、完成、跳过或失败事件。选择一条事件可查看入参摘要及返回。页面区分执行错误、证据不足与相互冲突的陈述。
-4. 对照设置可关闭 **Check claims against evidence**，查看经过引文结构校验的未核验草稿。
+1. 在 **Ask** 选择 Django、Flask 或 Both manuals，填写英文问题，也可从建议问题开始。
+2. 点击 **Ask with evidence**。**Pipeline** 实时显示问题嵌入、检索、生成和核验的状态与耗时。BM25 会跳过嵌入。点击有事件的阶段可在 **Debug** 查看对应的入参摘要和返回结果。
+3. 点击回答中的证据编号，或展开 Evidence 中的片段，点 **Inspect context** 打开 **Evidence Inspector**。对照模型摘录与完整检索片段，高亮行表示送入模型的内容。点击行号范围可打开固定上游提交的原文。
+4. 展开 **Answer Diff**，按陈述查看草稿、引文、核验判定及理由。关闭 **Check claims against evidence** 后，系统仍校验引文编号，保留的陈述标为未核验。
 
 ### 对照检索与证据核验
 
-在 **Compare** 中选择 **Retrieval method**、**Top-k** 或 **Evidence checking**。输入同一个问题，或点击 **Load study question** 载入标注题，然后运行对比。前两种设置每次改变一个检索参数，核验对照复用同一组检索结果和同一份草稿。结果显示本次的配置、检索排名和分数、原文行号、引文、被标记的陈述及耗时。匹配标注题时，也会显示命中的参考证据范围。 [实测记录](output/2026-11-24-initial-evaluation/reports/evaluation.md#交互式对照验收)
+在 **Compare** 中选择 **Retrieval method**、**Top-k** 或 **Evidence checking**。输入同一个问题，或点击 **Load study question** 载入标注题，然后运行对比。前两种设置每次改变一个检索参数。核验对照复用同一组检索结果和同一份草稿，**Answer Diff** 区分 Run A 已标记的陈述与 Run B 核验后新增的标记。两列分别显示阶段进度、配置、检索排名和分数、原文行号、引文及耗时。匹配标注题时，也会显示命中的参考证据范围。 [实测记录](output/2026-11-24-initial-evaluation/reports/evaluation.md#交互式对照验收)
+
+### 查看实验批次
+
+在 **Experiments** 用 **Batch** 切换归档批次，用 **Study** 选择正式集或试标集，再按手册筛选。在两张图中分别切换指标，比较不同检索方式和 Top-k 的证据召回率，以及核验开关对回答覆盖率、正确拒答率和耗时的影响。页面只读取单手册题的汇总数据，图表下方标明来源文件。 [实验归档](output/README.md)
 
 ### 本地模型调试
 
@@ -84,7 +88,10 @@ uv run --locked --python 3.12 python -m rag serve --port 3000
 uv run --locked --python 3.12 python -m unittest discover -s tests -v
 ```
 
-安装 Playwright 与 Chromium 后，可在服务空闲时运行 `python tests/browser_check.py`。浏览器复核截图保存在 `.rag/screenshots/`。
+安装 Playwright 与 Chromium 并启动网页服务后，任选一种方式验收。截图默认保存在 `.rag/screenshots/`。
+
+- 本地模型就绪后运行 `python tests/browser_check.py`，验证实时问答、阶段状态、原文对照、答案差异、实验图表和移动布局。
+- 仅启动网页服务时可运行 `python tests/browser_check.py --replay`。脚本回放归档的 Ask 和 Compare 事件，覆盖三种对照模式，无需模型推理。证据和实验数据仍从当前服务读取。
 
 正式实验使用同一检查点、两个推理槽位。先单独启动实验模型服务，再运行以下环境变量指向它的命令。线上问答服务仍可使用 8081。每次独立复跑使用新的批次名。 [实验归档与完整复跑命令](output/README.md)
 

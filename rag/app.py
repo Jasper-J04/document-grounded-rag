@@ -8,6 +8,8 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from .chat import router as chat_router
+from .evidence import router as evidence_router
+from .experiments import router as experiments_router
 from .index import CorpusIndex
 from .models import configured_clients
 from .pipeline import Ask, Pipeline
@@ -38,6 +40,8 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
     app = FastAPI(title="Document-grounded QA", lifespan=lifespan)
     app.mount("/assets", StaticFiles(directory=WEB), name="assets")
     app.include_router(chat_router)
+    app.include_router(evidence_router)
+    app.include_router(experiments_router)
 
     @app.get("/", include_in_schema=False)
     def home():
