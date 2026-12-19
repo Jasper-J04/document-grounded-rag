@@ -1,0 +1,24 @@
+{
+  "reviewer": "Reviewer B",
+  "model_name": "Gemini",
+  "model_version": "unknown",
+  "review_date": "2026-12-19",
+  "completed_at_utc": "2026-12-19T10:19:21Z",
+  "rubric_source": "00_PROMPT.md",
+  "input_source": "batches.zip",
+  "total_records": 144,
+  "batch_count": 9,
+  "batch_size": 16,
+  "validation_tool": "validate_merge.py",
+  "validation_status": "passed",
+  "anomalies": [
+    "Initial upload of scores_B_001.csv with mime_type text/csv was auto-converted by Google Drive into a Google Sheet. It was renamed to _ignore_converted_sheet_001 (delete permission/tool unavailable) and scores_B_001.csv was re-uploaded as raw CSV (application/octet-stream) and verified byte-identical."
+  ],
+  "retries": [
+    {
+      "file": "scores_B_001.csv",
+      "reason": "Avoid Google Sheets auto-conversion and preserve raw UTF-8 CSV format and .csv extension",
+      "outcome": "succeeded and verified byte-identical"
+    }
+  ]
+}

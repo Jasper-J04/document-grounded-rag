@@ -1,0 +1,22 @@
+{
+  "commit": "9e69cece69bb28de46ac5a03ddcef519f41b4fd4",
+  "questions_sha256": "c82a13bfcd4da3fe49b4e1aa60c571057918a69e5ed690153df13b1a8ea8a714",
+  "script_sha256": "74b358c135a14cc9a83e561e057c1e4fbec2bb3da07fb3cd0c8f9d94b8bdd0d3",
+  "files": {
+    "review-A/00_PROMPT.md": "42bfc1657bbd6ce49e4c74c2473c9b413adbd92f3710912a54dca6b7bd00ca8a",
+    "review-A/batches.zip": "37862b97fe1755e7dae5dc3f2dafde9102466f237d503e6db4a153ae021b3680",
+    "review-A/blind.jsonl": "b4b2936538e442fcc978ac47b40097acb6e0c4b360b096d8e7080faf7acbeffc",
+    "review-A/scores.csv": "ed2051442f5999aa2698e3045ea370986891c774e1bbaeb0868db02b5b929b2b",
+    "review-A/validate_merge.py": "54d60a4d97da2179966862daec8ec7d10694d808037936d7f4a096e4085ae586",
+    "review-B/00_PROMPT.md": "96429a07da5eaacd9f2e7b68159bff40907aab3d8ee29860ce3d539c95553e2d",
+    "review-B/batches.zip": "e4c31c50100ec0ae9808d3d93f1969a2a7321aef8ffe286cfc04e7c7febe8ab0",
+    "review-B/blind.jsonl": "ded0aac3c8ca67c3c2acc764eb08dc45e4a17590bd28fc7f215fe543d75e00cc",
+    "review-B/scores.csv": "36b962c8dece87829839e926cdecb9875a9e22ed360f58a7f97f9d6f1d8b00ad",
+    "review-B/validate_merge.py": "54d60a4d97da2179966862daec8ec7d10694d808037936d7f4a096e4085ae586",
+    "private/README.md": "1b748983f2d71c1a0334824c567d2f493da1db534f73fb2f4259e23921f7b61e",
+    "private/not-reviewed.csv": "b096a97609df8878ef4e5ccf22783e290f6caab9d98ad42819b69ba65af7a62b",
+    "private/overlap.csv": "3da22513dc0aa86cf20a9033df645d503cf9e202fa6056e19645fe25113c485a",
+    "private/private-key-A.csv": "cceda4cd64168898ef29114db8372e7a90aca00e101dc09fcf8ed8f7c68f027f",
+    "private/private-key-B.csv": "6598051237e70d071ae9ea46e3e216dbadfc2d69ce06f38d56722a2c57f6afdf"
+  }
+}

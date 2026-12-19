@@ -1,0 +1,30 @@
+{
+  "reviewer": "A",
+  "model": "GPT-6",
+  "version": "unknown",
+  "parameters": "unknown",
+  "review_date": "2026-12-19",
+  "timezone": "Asia/Shanghai",
+  "rubric": "00_PROMPT.md",
+  "source": "batches.zip",
+  "total_batches": 149,
+  "batch_size_limit": 16,
+  "template": "scores.csv",
+  "validation": "CSV readback, ordered IDs, label domains, array dimensions, byte comparison",
+  "anomalies": [
+    "Batch 131, A2094. Local pre-upload check caught a missing fourth grounded_gold_facts entry. Corrected before upload. Drive readback passed.",
+    "Batch 142. Runtime connection lost after CSV readback while progress still showed batch 141."
+  ],
+  "retries": [
+    "Batch 131 local validation rerun once. No duplicate upload.",
+    "Re-fetched batch 142 and confirmed byte equality, checked remote progress, then synchronized progress. No CSV re-upload."
+  ],
+  "progress_file": "progress.json",
+  "completed_at": "2026-12-19T19:34:26+08:00",
+  "final_records": 2372,
+  "unique_ids": 2372,
+  "unresolved_errors": 0,
+  "final_sha256": "6af166802f279f935d977645601a3f8eac9cca95a6bd793a2e6feba5130926c3",
+  "final_file": "scores_A.csv",
+  "id_validation": "Verified final Drive readback against all 149 batch readbacks, batches.zip and scores.csv in original order. Single data source. No separate blind.jsonl read."
+}
