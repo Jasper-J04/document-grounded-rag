@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | [2026-11-24 初期验收](2026-11-24-initial-evaluation/) | [试标、CPU 批测及浏览器对照](2026-11-24-initial-evaluation/data/) | [初期实验与验收](2026-11-24-initial-evaluation/reports/evaluation.md) | - |
 | [2026-11-26 云环境复跑](2026-11-26-cloud-rerun/) | [检索、问答、评分、日志与截图](2026-11-26-cloud-rerun/data/) | [对比结果](2026-11-26-cloud-rerun/reports/summary.md) · [中文 PDF](2026-11-26-cloud-rerun/reports/rag-evidence-experiment-report-zh.pdf) · [English PDF](2026-11-26-cloud-rerun/reports/rag-evidence-experiment-report-en.pdf) | [A3 PDF、预览与 tldraw 文件](2026-11-26-cloud-rerun/posters/) |
-| [2026-12-19 第二轮全因子与双盲审](2026-12-19-round2-colab/) | [Colab T4 全量 1,186 对、双盲审与揭盲键](2026-12-19-round2-colab/data/) | [中文报告 Markdown](2026-12-19-round2-colab/reports/Round2_Experiment_Report_CN.md) · [中文 PDF](2026-12-19-round2-colab/reports/rag-evidence-round2-report-zh.pdf) | [5 幅矢量 SVG + PNG 图表](2026-12-19-round2-colab/figures/) |
+| [2026-12-19 第二轮全因子与双盲审](2026-12-19-round2-colab/) | [Colab T4 全量 1,186 对、双盲审与揭盲键](2026-12-19-round2-colab/data/) | [English MD](2026-12-19-round2-colab/reports/Round2_Experiment_Report_EN.md) · [English PDF](2026-12-19-round2-colab/reports/rag-evidence-round2-report-en.pdf) · [中文 MD](2026-12-19-round2-colab/reports/Round2_Experiment_Report_CN.md) · [中文 PDF](2026-12-19-round2-colab/reports/rag-evidence-round2-report-zh.pdf) | [English 图表](2026-12-19-round2-colab/figures-en/) · [中文图表](2026-12-19-round2-colab/figures/) |
 
 每次独立复跑使用新的批次目录。批次内的 `data/` 保存生成记录、指标、评分和截图，`reports/` 与 `posters/` 保存基于同批数据制作的成果。
 
